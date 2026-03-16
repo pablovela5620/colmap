@@ -1,0 +1,68 @@
+[workspace]
+name = "colmap"
+version = "4.0.1"
+description = "COLMAP — Structure-from-Motion and Multi-View Stereo"
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+
+[dependencies]
+# Build tools
+cmake = "*"
+ninja = "*"
+ccache = "*"
+git = "*"
+pkg-config = "*"
+c-compiler = "*"
+cxx-compiler = "*"
+
+# Core libraries
+libboost-devel = "*"
+eigen = "*"
+openimageio = "*"
+metis = "*"
+glog = "*"
+gflags = "*"
+sqlite = "*"
+suitesparse = "*"
+ceres-solver = "*"
+
+# Geometry
+cgal-cpp = "*"
+gmp = "*"
+mpfr = "*"
+
+# GUI
+qt6-main = "*"
+glew = "*"
+
+# OpenMP
+llvm-openmp = "*"
+
+# Download support (for FetchContent / runtime model downloads)
+libcurl = "*"
+openssl = "*"
+
+# Compression
+lz4-c = "*"
+
+[tasks]
+configure = { cmd = """
+    export CXXFLAGS="$CXXFLAGS -D_LIBCPP_DISABLE_AVAILABILITY" && \
+    cmake -S . -B build \
+        -GNinja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_PREFIX_PATH=$CONDA_PREFIX \
+        -DCMAKE_INSTALL_PREFIX=$CONDA_PREFIX \
+        -DCUDA_ENABLED=OFF \
+        -DONNX_ENABLED=ON \
+        -DFETCH_ONNX=ON \
+        -DGUI_ENABLED=ON \
+        -DOPENGL_ENABLED=ON \
+        -DCGAL_ENABLED=ON \
+        -DDOWNLOAD_ENABLED=ON \
+        -DCCACHE_ENABLED=ON \
+        -DTESTS_ENABLED=OFF
+""" }
+build = { cmd = "ninja -C build", depends-on = ["configure"] }
+install = { cmd = "ninja -C build install", depends-on = ["build"] }
+clean = { cmd = "rm -rf build" }
