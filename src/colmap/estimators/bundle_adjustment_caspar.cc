@@ -1046,7 +1046,10 @@ CasparBundleAdjustmentSummary::Create(
       VLOG(1) << "Caspar: CONVERGED_DIAG_EXIT after "
               << caspar_summary.iteration_count << " iters"
               << " (diag limit hit -> likely premature termination)";
-      summary->termination_type = BundleAdjustmentTerminationType::CONVERGENCE;
+      // The LM damping grew past diag_exit_value: every recent step went
+      // uphill, so the solver stopped without reaching a minimum.
+      summary->termination_type =
+          BundleAdjustmentTerminationType::NO_CONVERGENCE;
       break;
     case caspar::ExitReason::CONVERGED_SCORE_THRESHOLD:
       VLOG(1) << "Caspar: CONVERGED_SCORE_THRESHOLD after "
