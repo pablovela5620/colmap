@@ -180,6 +180,14 @@ cudaError_t FullOpenCVPoseCasparToStacked(const float *cas_data,
                                           const unsigned int cas_offset,
                                           const unsigned int num_objects);
 
+cudaError_t FullOpenCVSensorFromRigStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t FullOpenCVSensorFromRigCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
 cudaError_t OpenCVFisheyeCalibStackedToCaspar(const float *stacked_data,
                                               float *cas_data,
                                               const unsigned int cas_stride,
@@ -217,6 +225,14 @@ cudaError_t OpenCVFisheyePrincipalPointStackedToCaspar(
     const unsigned int cas_offset, const unsigned int num_objects);
 
 cudaError_t OpenCVFisheyePrincipalPointCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyeSensorFromRigStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyeSensorFromRigCasparToStacked(
     const float *cas_data, float *stacked_data, const unsigned int cas_stride,
     const unsigned int cas_offset, const unsigned int num_objects);
 
@@ -263,6 +279,18 @@ cudaError_t PinholePrincipalPointStackedToCaspar(
 cudaError_t PinholePrincipalPointCasparToStacked(
     const float *cas_data, float *stacked_data, const unsigned int cas_stride,
     const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t PinholeSensorFromRigStackedToCaspar(const float *stacked_data,
+                                                float *cas_data,
+                                                const unsigned int cas_stride,
+                                                const unsigned int cas_offset,
+                                                const unsigned int num_objects);
+
+cudaError_t PinholeSensorFromRigCasparToStacked(const float *cas_data,
+                                                float *stacked_data,
+                                                const unsigned int cas_stride,
+                                                const unsigned int cas_offset,
+                                                const unsigned int num_objects);
 
 cudaError_t PointStackedToCaspar(const float *stacked_data, float *cas_data,
                                  const unsigned int cas_stride,
@@ -311,6 +339,14 @@ cudaError_t SimpleRadialPrincipalPointStackedToCaspar(
     const unsigned int cas_offset, const unsigned int num_objects);
 
 cudaError_t SimpleRadialPrincipalPointCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t SimpleRadialSensorFromRigStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t SimpleRadialSensorFromRigCasparToStacked(
     const float *cas_data, float *stacked_data, const unsigned int cas_stride,
     const unsigned int cas_offset, const unsigned int num_objects);
 

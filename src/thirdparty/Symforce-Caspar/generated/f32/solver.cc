@@ -23,6 +23,19 @@
 #include "kernel_FullOpenCVPose_update_r_first.h"
 #include "kernel_FullOpenCVPose_update_step.h"
 #include "kernel_FullOpenCVPose_update_step_first.h"
+#include "kernel_FullOpenCVSensorFromRig_alpha_denominator_or_beta_numerator.h"
+#include "kernel_FullOpenCVSensorFromRig_alpha_numerator_denominator.h"
+#include "kernel_FullOpenCVSensorFromRig_normalize.h"
+#include "kernel_FullOpenCVSensorFromRig_pred_decrease_times_two.h"
+#include "kernel_FullOpenCVSensorFromRig_retract.h"
+#include "kernel_FullOpenCVSensorFromRig_start_w.h"
+#include "kernel_FullOpenCVSensorFromRig_start_w_contribute.h"
+#include "kernel_FullOpenCVSensorFromRig_update_Mp.h"
+#include "kernel_FullOpenCVSensorFromRig_update_p.h"
+#include "kernel_FullOpenCVSensorFromRig_update_r.h"
+#include "kernel_FullOpenCVSensorFromRig_update_r_first.h"
+#include "kernel_FullOpenCVSensorFromRig_update_step.h"
+#include "kernel_FullOpenCVSensorFromRig_update_step_first.h"
 #include "kernel_OpenCVFisheyeCalib_alpha_denominator_or_beta_numerator.h"
 #include "kernel_OpenCVFisheyeCalib_alpha_numerator_denominator.h"
 #include "kernel_OpenCVFisheyeCalib_normalize.h"
@@ -75,6 +88,19 @@
 #include "kernel_OpenCVFisheyePrincipalPoint_update_r_first.h"
 #include "kernel_OpenCVFisheyePrincipalPoint_update_step.h"
 #include "kernel_OpenCVFisheyePrincipalPoint_update_step_first.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_alpha_denominator_or_beta_numerator.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_alpha_numerator_denominator.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_normalize.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_pred_decrease_times_two.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_retract.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_start_w.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_start_w_contribute.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_update_Mp.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_update_p.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_update_r.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_update_r_first.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_update_step.h"
+#include "kernel_OpenCVFisheyeSensorFromRig_update_step_first.h"
 #include "kernel_PinholeCalib_alpha_denominator_or_beta_numerator.h"
 #include "kernel_PinholeCalib_alpha_numerator_denominator.h"
 #include "kernel_PinholeCalib_normalize.h"
@@ -127,6 +153,19 @@
 #include "kernel_PinholePrincipalPoint_update_r_first.h"
 #include "kernel_PinholePrincipalPoint_update_step.h"
 #include "kernel_PinholePrincipalPoint_update_step_first.h"
+#include "kernel_PinholeSensorFromRig_alpha_denominator_or_beta_numerator.h"
+#include "kernel_PinholeSensorFromRig_alpha_numerator_denominator.h"
+#include "kernel_PinholeSensorFromRig_normalize.h"
+#include "kernel_PinholeSensorFromRig_pred_decrease_times_two.h"
+#include "kernel_PinholeSensorFromRig_retract.h"
+#include "kernel_PinholeSensorFromRig_start_w.h"
+#include "kernel_PinholeSensorFromRig_start_w_contribute.h"
+#include "kernel_PinholeSensorFromRig_update_Mp.h"
+#include "kernel_PinholeSensorFromRig_update_p.h"
+#include "kernel_PinholeSensorFromRig_update_r.h"
+#include "kernel_PinholeSensorFromRig_update_r_first.h"
+#include "kernel_PinholeSensorFromRig_update_step.h"
+#include "kernel_PinholeSensorFromRig_update_step_first.h"
 #include "kernel_Point_alpha_denominator_or_beta_numerator.h"
 #include "kernel_Point_alpha_numerator_denominator.h"
 #include "kernel_Point_normalize.h"
@@ -192,6 +231,35 @@
 #include "kernel_SimpleRadialPrincipalPoint_update_r_first.h"
 #include "kernel_SimpleRadialPrincipalPoint_update_step.h"
 #include "kernel_SimpleRadialPrincipalPoint_update_step_first.h"
+#include "kernel_SimpleRadialSensorFromRig_alpha_denominator_or_beta_numerator.h"
+#include "kernel_SimpleRadialSensorFromRig_alpha_numerator_denominator.h"
+#include "kernel_SimpleRadialSensorFromRig_normalize.h"
+#include "kernel_SimpleRadialSensorFromRig_pred_decrease_times_two.h"
+#include "kernel_SimpleRadialSensorFromRig_retract.h"
+#include "kernel_SimpleRadialSensorFromRig_start_w.h"
+#include "kernel_SimpleRadialSensorFromRig_start_w_contribute.h"
+#include "kernel_SimpleRadialSensorFromRig_update_Mp.h"
+#include "kernel_SimpleRadialSensorFromRig_update_p.h"
+#include "kernel_SimpleRadialSensorFromRig_update_r.h"
+#include "kernel_SimpleRadialSensorFromRig_update_r_first.h"
+#include "kernel_SimpleRadialSensorFromRig_update_step.h"
+#include "kernel_SimpleRadialSensorFromRig_update_step_first.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_score.h"
 #include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
 #include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
 #include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
@@ -215,6 +283,54 @@
 #include "kernel_opencv_fisheye_jtjnjtr_direct.h"
 #include "kernel_opencv_fisheye_res_jac.h"
 #include "kernel_opencv_fisheye_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_fixed_point_score.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_fixed_point_score.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_res_jac.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_fixed_pose_score.h"
+#include "kernel_opencv_fisheye_rig_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_res_jac.h"
+#include "kernel_opencv_fisheye_rig_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_rig_split_fixed_principal_point_score.h"
 #include "kernel_opencv_fisheye_score.h"
 #include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_point_jtjnjtr_direct.h"
 #include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_point_res_jac.h"
@@ -275,6 +391,54 @@
 #include "kernel_pinhole_jtjnjtr_direct.h"
 #include "kernel_pinhole_res_jac.h"
 #include "kernel_pinhole_res_jac_first.h"
+#include "kernel_pinhole_rig_fixed_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_fixed_point_res_jac.h"
+#include "kernel_pinhole_rig_fixed_point_res_jac_first.h"
+#include "kernel_pinhole_rig_fixed_point_score.h"
+#include "kernel_pinhole_rig_fixed_pose_fixed_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_fixed_pose_fixed_point_res_jac.h"
+#include "kernel_pinhole_rig_fixed_pose_fixed_point_res_jac_first.h"
+#include "kernel_pinhole_rig_fixed_pose_fixed_point_score.h"
+#include "kernel_pinhole_rig_fixed_pose_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_fixed_pose_res_jac.h"
+#include "kernel_pinhole_rig_fixed_pose_res_jac_first.h"
+#include "kernel_pinhole_rig_fixed_pose_score.h"
+#include "kernel_pinhole_rig_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_res_jac.h"
+#include "kernel_pinhole_rig_res_jac_first.h"
+#include "kernel_pinhole_rig_score.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_focal_fixed_principal_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_pose_fixed_principal_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_fixed_point_score.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_res_jac.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_res_jac_first.h"
+#include "kernel_pinhole_rig_split_fixed_principal_point_score.h"
 #include "kernel_pinhole_score.h"
 #include "kernel_pinhole_split_fixed_focal_fixed_point_jtjnjtr_direct.h"
 #include "kernel_pinhole_split_fixed_focal_fixed_point_res_jac.h"
@@ -335,6 +499,54 @@
 #include "kernel_simple_radial_jtjnjtr_direct.h"
 #include "kernel_simple_radial_res_jac.h"
 #include "kernel_simple_radial_res_jac_first.h"
+#include "kernel_simple_radial_rig_fixed_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_fixed_point_res_jac.h"
+#include "kernel_simple_radial_rig_fixed_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_fixed_point_score.h"
+#include "kernel_simple_radial_rig_fixed_pose_fixed_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_fixed_pose_fixed_point_res_jac.h"
+#include "kernel_simple_radial_rig_fixed_pose_fixed_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_fixed_pose_fixed_point_score.h"
+#include "kernel_simple_radial_rig_fixed_pose_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_fixed_pose_res_jac.h"
+#include "kernel_simple_radial_rig_fixed_pose_res_jac_first.h"
+#include "kernel_simple_radial_rig_fixed_pose_score.h"
+#include "kernel_simple_radial_rig_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_res_jac.h"
+#include "kernel_simple_radial_rig_res_jac_first.h"
+#include "kernel_simple_radial_rig_score.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_pose_fixed_principal_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_fixed_point_score.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_res_jac.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_res_jac_first.h"
+#include "kernel_simple_radial_rig_split_fixed_principal_point_score.h"
 #include "kernel_simple_radial_score.h"
 #include "kernel_simple_radial_split_fixed_focal_and_extra_fixed_point_jtjnjtr_direct.h"
 #include "kernel_simple_radial_split_fixed_focal_and_extra_fixed_point_res_jac.h"
@@ -409,14 +621,17 @@ namespace caspar {
 
 GraphSolver::GraphSolver(
     const SolverParams<double> &params, size_t FullOpenCVPose_num_max,
-    size_t OpenCVFisheyeCalib_num_max,
+    size_t FullOpenCVSensorFromRig_num_max, size_t OpenCVFisheyeCalib_num_max,
     size_t OpenCVFisheyeFocalAndExtra_num_max, size_t OpenCVFisheyePose_num_max,
-    size_t OpenCVFisheyePrincipalPoint_num_max, size_t PinholeCalib_num_max,
+    size_t OpenCVFisheyePrincipalPoint_num_max,
+    size_t OpenCVFisheyeSensorFromRig_num_max, size_t PinholeCalib_num_max,
     size_t PinholeFocal_num_max, size_t PinholePose_num_max,
-    size_t PinholePrincipalPoint_num_max, size_t Point_num_max,
-    size_t SimpleRadialCalib_num_max, size_t SimpleRadialFocalAndExtra_num_max,
-    size_t SimpleRadialPose_num_max, size_t SimpleRadialPrincipalPoint_num_max,
-    size_t simple_radial_num_max, size_t simple_radial_fixed_pose_num_max,
+    size_t PinholePrincipalPoint_num_max, size_t PinholeSensorFromRig_num_max,
+    size_t Point_num_max, size_t SimpleRadialCalib_num_max,
+    size_t SimpleRadialFocalAndExtra_num_max, size_t SimpleRadialPose_num_max,
+    size_t SimpleRadialPrincipalPoint_num_max,
+    size_t SimpleRadialSensorFromRig_num_max, size_t simple_radial_num_max,
+    size_t simple_radial_fixed_pose_num_max,
     size_t simple_radial_fixed_point_num_max,
     size_t simple_radial_fixed_pose_fixed_point_num_max, size_t pinhole_num_max,
     size_t pinhole_fixed_pose_num_max, size_t pinhole_fixed_point_num_max,
@@ -471,10 +686,69 @@ GraphSolver::GraphSolver(
         full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max,
     size_t
         full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t simple_radial_rig_num_max,
+    size_t simple_radial_rig_fixed_point_num_max,
+    size_t simple_radial_rig_fixed_pose_num_max,
+    size_t simple_radial_rig_fixed_pose_fixed_point_num_max,
+    size_t pinhole_rig_num_max, size_t pinhole_rig_fixed_point_num_max,
+    size_t pinhole_rig_fixed_pose_num_max,
+    size_t pinhole_rig_fixed_pose_fixed_point_num_max,
+    size_t opencv_fisheye_rig_num_max,
+    size_t opencv_fisheye_rig_fixed_point_num_max,
+    size_t opencv_fisheye_rig_fixed_pose_num_max,
+    size_t opencv_fisheye_rig_fixed_pose_fixed_point_num_max,
+    size_t simple_radial_rig_split_fixed_principal_point_num_max,
+    size_t simple_radial_rig_split_fixed_principal_point_fixed_point_num_max,
+    size_t simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max,
+    size_t
+        simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
+    size_t
+        simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+    size_t
+        simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+    size_t pinhole_rig_split_fixed_principal_point_num_max,
+    size_t pinhole_rig_split_fixed_principal_point_fixed_point_num_max,
+    size_t pinhole_rig_split_fixed_pose_fixed_principal_point_num_max,
+    size_t
+        pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
+    size_t pinhole_rig_split_fixed_focal_fixed_principal_point_num_max,
+    size_t
+        pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max,
+    size_t
+        pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max,
+    size_t
+        pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max,
+    size_t opencv_fisheye_rig_split_fixed_principal_point_num_max,
+    size_t opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max,
+    size_t opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max,
+    size_t
+        opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
+    size_t
+        opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+    size_t
+        opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+    size_t
+        full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+    size_t
+        full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
     int device_id)
     : params_(params), device_id_(device_id),
       FullOpenCVPose_num_(FullOpenCVPose_num_max),
       FullOpenCVPose_num_max_(FullOpenCVPose_num_max),
+      FullOpenCVSensorFromRig_num_(FullOpenCVSensorFromRig_num_max),
+      FullOpenCVSensorFromRig_num_max_(FullOpenCVSensorFromRig_num_max),
       OpenCVFisheyeCalib_num_(OpenCVFisheyeCalib_num_max),
       OpenCVFisheyeCalib_num_max_(OpenCVFisheyeCalib_num_max),
       OpenCVFisheyeFocalAndExtra_num_(OpenCVFisheyeFocalAndExtra_num_max),
@@ -483,6 +757,8 @@ GraphSolver::GraphSolver(
       OpenCVFisheyePose_num_max_(OpenCVFisheyePose_num_max),
       OpenCVFisheyePrincipalPoint_num_(OpenCVFisheyePrincipalPoint_num_max),
       OpenCVFisheyePrincipalPoint_num_max_(OpenCVFisheyePrincipalPoint_num_max),
+      OpenCVFisheyeSensorFromRig_num_(OpenCVFisheyeSensorFromRig_num_max),
+      OpenCVFisheyeSensorFromRig_num_max_(OpenCVFisheyeSensorFromRig_num_max),
       PinholeCalib_num_(PinholeCalib_num_max),
       PinholeCalib_num_max_(PinholeCalib_num_max),
       PinholeFocal_num_(PinholeFocal_num_max),
@@ -491,6 +767,8 @@ GraphSolver::GraphSolver(
       PinholePose_num_max_(PinholePose_num_max),
       PinholePrincipalPoint_num_(PinholePrincipalPoint_num_max),
       PinholePrincipalPoint_num_max_(PinholePrincipalPoint_num_max),
+      PinholeSensorFromRig_num_(PinholeSensorFromRig_num_max),
+      PinholeSensorFromRig_num_max_(PinholeSensorFromRig_num_max),
       Point_num_(Point_num_max), Point_num_max_(Point_num_max),
       SimpleRadialCalib_num_(SimpleRadialCalib_num_max),
       SimpleRadialCalib_num_max_(SimpleRadialCalib_num_max),
@@ -500,6 +778,8 @@ GraphSolver::GraphSolver(
       SimpleRadialPose_num_max_(SimpleRadialPose_num_max),
       SimpleRadialPrincipalPoint_num_(SimpleRadialPrincipalPoint_num_max),
       SimpleRadialPrincipalPoint_num_max_(SimpleRadialPrincipalPoint_num_max),
+      SimpleRadialSensorFromRig_num_(SimpleRadialSensorFromRig_num_max),
+      SimpleRadialSensorFromRig_num_max_(SimpleRadialSensorFromRig_num_max),
       simple_radial_num_(simple_radial_num_max),
       simple_radial_num_max_(simple_radial_num_max),
       simple_radial_fixed_pose_num_(simple_radial_fixed_pose_num_max),
@@ -666,7 +946,154 @@ GraphSolver::GraphSolver(
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_(
           full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_(
-          full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max) {
+          full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      simple_radial_rig_num_(simple_radial_rig_num_max),
+      simple_radial_rig_num_max_(simple_radial_rig_num_max),
+      simple_radial_rig_fixed_point_num_(simple_radial_rig_fixed_point_num_max),
+      simple_radial_rig_fixed_point_num_max_(
+          simple_radial_rig_fixed_point_num_max),
+      simple_radial_rig_fixed_pose_num_(simple_radial_rig_fixed_pose_num_max),
+      simple_radial_rig_fixed_pose_num_max_(
+          simple_radial_rig_fixed_pose_num_max),
+      simple_radial_rig_fixed_pose_fixed_point_num_(
+          simple_radial_rig_fixed_pose_fixed_point_num_max),
+      simple_radial_rig_fixed_pose_fixed_point_num_max_(
+          simple_radial_rig_fixed_pose_fixed_point_num_max),
+      pinhole_rig_num_(pinhole_rig_num_max),
+      pinhole_rig_num_max_(pinhole_rig_num_max),
+      pinhole_rig_fixed_point_num_(pinhole_rig_fixed_point_num_max),
+      pinhole_rig_fixed_point_num_max_(pinhole_rig_fixed_point_num_max),
+      pinhole_rig_fixed_pose_num_(pinhole_rig_fixed_pose_num_max),
+      pinhole_rig_fixed_pose_num_max_(pinhole_rig_fixed_pose_num_max),
+      pinhole_rig_fixed_pose_fixed_point_num_(
+          pinhole_rig_fixed_pose_fixed_point_num_max),
+      pinhole_rig_fixed_pose_fixed_point_num_max_(
+          pinhole_rig_fixed_pose_fixed_point_num_max),
+      opencv_fisheye_rig_num_(opencv_fisheye_rig_num_max),
+      opencv_fisheye_rig_num_max_(opencv_fisheye_rig_num_max),
+      opencv_fisheye_rig_fixed_point_num_(
+          opencv_fisheye_rig_fixed_point_num_max),
+      opencv_fisheye_rig_fixed_point_num_max_(
+          opencv_fisheye_rig_fixed_point_num_max),
+      opencv_fisheye_rig_fixed_pose_num_(opencv_fisheye_rig_fixed_pose_num_max),
+      opencv_fisheye_rig_fixed_pose_num_max_(
+          opencv_fisheye_rig_fixed_pose_num_max),
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_(
+          opencv_fisheye_rig_fixed_pose_fixed_point_num_max),
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_(
+          opencv_fisheye_rig_fixed_pose_fixed_point_num_max),
+      simple_radial_rig_split_fixed_principal_point_num_(
+          simple_radial_rig_split_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_principal_point_num_max_(
+          simple_radial_rig_split_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_(
+          simple_radial_rig_split_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_(
+          simple_radial_rig_split_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_(
+          simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_(
+          simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_(
+          simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_(
+          simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_(
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_(
+          simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_principal_point_num_(
+          pinhole_rig_split_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_principal_point_num_max_(
+          pinhole_rig_split_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_(
+          pinhole_rig_split_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_(
+          pinhole_rig_split_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_(
+          pinhole_rig_split_fixed_pose_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_(
+          pinhole_rig_split_fixed_pose_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_(
+          pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_(
+          pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_(
+          pinhole_rig_split_fixed_focal_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_(
+          pinhole_rig_split_fixed_focal_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_(
+          pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_(
+          pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_(
+          pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_(
+          pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_(
+          pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max),
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_(
+          pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_principal_point_num_(
+          opencv_fisheye_rig_split_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_(
+          opencv_fisheye_rig_split_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_(
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_(
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_(
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max) {
   indices_valid_ = false;
   if (params.pcg_rel_error_exit <= 0.0f) {
     throw std::runtime_error("params.pcg_rel_error_exit must be positive");
@@ -701,6 +1128,14 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 8 * FullOpenCVPose_num_, 4);
   nodes__FullOpenCVPose__storage_new_best_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVSensorFromRig__storage_current_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * FullOpenCVSensorFromRig_num_, 4);
+  nodes__FullOpenCVSensorFromRig__storage_check_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * FullOpenCVSensorFromRig_num_, 4);
+  nodes__FullOpenCVSensorFromRig__storage_new_best_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * FullOpenCVSensorFromRig_num_, 4);
   nodes__OpenCVFisheyeCalib__storage_current_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
   nodes__OpenCVFisheyeCalib__storage_check_ = assign_and_increment<float>(
@@ -731,6 +1166,15 @@ GraphSolver::GraphSolver(
   nodes__OpenCVFisheyePrincipalPoint__storage_new_best_ =
       assign_and_increment<float>(origin_ptr_, offset,
                                   2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__storage_current_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * OpenCVFisheyeSensorFromRig_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__storage_check_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * OpenCVFisheyeSensorFromRig_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__storage_new_best_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * OpenCVFisheyeSensorFromRig_num_, 4);
   nodes__PinholeCalib__storage_current_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__storage_check_ = assign_and_increment<float>(
@@ -755,6 +1199,12 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
   nodes__PinholePrincipalPoint__storage_new_best_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
+  nodes__PinholeSensorFromRig__storage_current_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * PinholeSensorFromRig_num_, 4);
+  nodes__PinholeSensorFromRig__storage_check_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * PinholeSensorFromRig_num_, 4);
+  nodes__PinholeSensorFromRig__storage_new_best_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * PinholeSensorFromRig_num_, 4);
   nodes__Point__storage_current_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
   nodes__Point__storage_check_ =
@@ -791,6 +1241,15 @@ GraphSolver::GraphSolver(
   nodes__SimpleRadialPrincipalPoint__storage_new_best_ =
       assign_and_increment<float>(origin_ptr_, offset,
                                   2 * SimpleRadialPrincipalPoint_num_, 4);
+  nodes__SimpleRadialSensorFromRig__storage_current_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * SimpleRadialSensorFromRig_num_, 4);
+  nodes__SimpleRadialSensorFromRig__storage_check_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * SimpleRadialSensorFromRig_num_, 4);
+  nodes__SimpleRadialSensorFromRig__storage_new_best_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * SimpleRadialSensorFromRig_num_, 4);
   facs__simple_radial__args__pose__idx_shared_ =
       assign_and_increment<SharedIndex>(origin_ptr_, offset,
                                         1 * simple_radial_num_, 4);
@@ -1890,6 +2349,994 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
           4);
+  facs__simple_radial_rig__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__pixel__data_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__point__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  4 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__pose__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset, 2 * pinhole_rig_num_, 4);
+  facs__pinhole_rig_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_point__args__point__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  4 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__pose__data_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 8 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 4 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__pixel__data_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__point__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  4 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__pose__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__focal__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__focal__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__focal__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
   marker__scratch_inout_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   facs__simple_radial__res_ = assign_and_increment<float>(
@@ -2070,6 +3517,167 @@ GraphSolver::GraphSolver(
       assign_and_increment<float>(
           origin_ptr_, offset,
           2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig_fixed_point__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig__res_ =
+      assign_and_increment<float>(origin_ptr_, offset, 2 * pinhole_rig_num_, 4);
+  facs__pinhole_rig_fixed_point__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
           4);
   facs__simple_radial__args__pose__jac_ = assign_and_increment<float>(
       origin_ptr_, offset, 12 * simple_radial_num_, 4);
@@ -2403,9 +4011,455 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           6 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
           4);
+  facs__simple_radial_rig__args__pose__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 12 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__calib__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 4 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig__args__point__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  4 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  4 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose__args__point__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig__args__pose__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 12 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__sensor_from_rig__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 10 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset, 2 * pinhole_rig_num_, 4);
+  facs__pinhole_rig__args__point__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset, 6 * pinhole_rig_num_, 4);
+  facs__pinhole_rig_fixed_point__args__pose__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 12 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  10 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  10 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__calib__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose__args__point__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 10 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig__args__pose__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 12 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__calib__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 10 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig__args__point__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  10 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  10 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__args__point__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point__args__focal__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 6 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
   nodes__FullOpenCVPose__z_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
   nodes__FullOpenCVPose__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVSensorFromRig__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
+  nodes__FullOpenCVSensorFromRig__z_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__OpenCVFisheyeCalib__z_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
@@ -2423,6 +4477,10 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__z_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeSensorFromRig__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__PinholeCalib__z_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__z_end__ =
@@ -2438,6 +4496,10 @@ GraphSolver::GraphSolver(
   nodes__PinholePrincipalPoint__z_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
   nodes__PinholePrincipalPoint__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__PinholeSensorFromRig__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
+  nodes__PinholeSensorFromRig__z_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__Point__z_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
@@ -2459,9 +4521,17 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   nodes__SimpleRadialPrincipalPoint__z_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__SimpleRadialSensorFromRig__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  nodes__SimpleRadialSensorFromRig__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__FullOpenCVPose__p_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
   nodes__FullOpenCVPose__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVSensorFromRig__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
+  nodes__FullOpenCVSensorFromRig__p_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__OpenCVFisheyeCalib__p_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
@@ -2479,6 +4549,10 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__p_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeSensorFromRig__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__PinholeCalib__p_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__p_end__ =
@@ -2494,6 +4568,10 @@ GraphSolver::GraphSolver(
   nodes__PinholePrincipalPoint__p_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
   nodes__PinholePrincipalPoint__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__PinholeSensorFromRig__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
+  nodes__PinholeSensorFromRig__p_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__Point__p_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
@@ -2515,9 +4593,17 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   nodes__SimpleRadialPrincipalPoint__p_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__SimpleRadialSensorFromRig__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  nodes__SimpleRadialSensorFromRig__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__FullOpenCVPose__step_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
   nodes__FullOpenCVPose__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVSensorFromRig__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
+  nodes__FullOpenCVSensorFromRig__step_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__OpenCVFisheyeCalib__step_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
@@ -2535,6 +4621,10 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__step_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeSensorFromRig__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__PinholeCalib__step_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__step_end__ =
@@ -2550,6 +4640,10 @@ GraphSolver::GraphSolver(
   nodes__PinholePrincipalPoint__step_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
   nodes__PinholePrincipalPoint__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__PinholeSensorFromRig__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
+  nodes__PinholeSensorFromRig__step_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__Point__step_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
@@ -2571,9 +4665,15 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   nodes__SimpleRadialPrincipalPoint__step_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__SimpleRadialSensorFromRig__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  nodes__SimpleRadialSensorFromRig__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__w_start_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__FullOpenCVPose__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVSensorFromRig__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   nodes__OpenCVFisheyeCalib__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
   nodes__OpenCVFisheyeFocalAndExtra__w_ = assign_and_increment<float>(
@@ -2582,6 +4682,8 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   nodes__PinholeCalib__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__w_ = assign_and_increment<float>(
@@ -2590,6 +4692,8 @@ GraphSolver::GraphSolver(
       assign_and_increment<float>(origin_ptr_, offset, 6 * PinholePose_num_, 4);
   nodes__PinholePrincipalPoint__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
+  nodes__PinholeSensorFromRig__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
   nodes__Point__w_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
   nodes__SimpleRadialCalib__w_ = assign_and_increment<float>(
@@ -2600,11 +4704,15 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * SimpleRadialPose_num_, 4);
   nodes__SimpleRadialPrincipalPoint__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  nodes__SimpleRadialSensorFromRig__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   marker__w_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 1);
   marker__r_0_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__FullOpenCVPose__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVSensorFromRig__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   nodes__OpenCVFisheyeCalib__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
   nodes__OpenCVFisheyeFocalAndExtra__r_0_ = assign_and_increment<float>(
@@ -2613,6 +4721,8 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   nodes__PinholeCalib__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__r_0_ = assign_and_increment<float>(
@@ -2621,6 +4731,8 @@ GraphSolver::GraphSolver(
       assign_and_increment<float>(origin_ptr_, offset, 6 * PinholePose_num_, 4);
   nodes__PinholePrincipalPoint__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
+  nodes__PinholeSensorFromRig__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
   nodes__Point__r_0_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
   nodes__SimpleRadialCalib__r_0_ = assign_and_increment<float>(
@@ -2631,11 +4743,15 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * SimpleRadialPose_num_, 4);
   nodes__SimpleRadialPrincipalPoint__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  nodes__SimpleRadialSensorFromRig__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   marker__r_0_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__r_k_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__FullOpenCVPose__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVSensorFromRig__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   nodes__OpenCVFisheyeCalib__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
   nodes__OpenCVFisheyeFocalAndExtra__r_k_ = assign_and_increment<float>(
@@ -2644,6 +4760,8 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   nodes__PinholeCalib__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__r_k_ = assign_and_increment<float>(
@@ -2652,6 +4770,8 @@ GraphSolver::GraphSolver(
       assign_and_increment<float>(origin_ptr_, offset, 6 * PinholePose_num_, 4);
   nodes__PinholePrincipalPoint__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
+  nodes__PinholeSensorFromRig__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
   nodes__Point__r_k_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
   nodes__SimpleRadialCalib__r_k_ = assign_and_increment<float>(
@@ -2662,11 +4782,15 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * SimpleRadialPose_num_, 4);
   nodes__SimpleRadialPrincipalPoint__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  nodes__SimpleRadialSensorFromRig__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   marker__r_k_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__Mp_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__FullOpenCVPose__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVSensorFromRig__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   nodes__OpenCVFisheyeCalib__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
   nodes__OpenCVFisheyeFocalAndExtra__Mp_ = assign_and_increment<float>(
@@ -2675,6 +4799,8 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
   nodes__OpenCVFisheyePrincipalPoint__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   nodes__PinholeCalib__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__Mp_ = assign_and_increment<float>(
@@ -2683,6 +4809,8 @@ GraphSolver::GraphSolver(
       assign_and_increment<float>(origin_ptr_, offset, 6 * PinholePose_num_, 4);
   nodes__PinholePrincipalPoint__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
+  nodes__PinholeSensorFromRig__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
   nodes__Point__Mp_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
   nodes__SimpleRadialCalib__Mp_ = assign_and_increment<float>(
@@ -2693,6 +4821,8 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * SimpleRadialPose_num_, 4);
   nodes__SimpleRadialPrincipalPoint__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  nodes__SimpleRadialSensorFromRig__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   marker__Mp_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__precond_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
@@ -2700,6 +4830,10 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
   nodes__FullOpenCVPose__precond_tril_ = assign_and_increment<float>(
       origin_ptr_, offset, 16 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVSensorFromRig__precond_diag_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVSensorFromRig_num_, 4);
+  nodes__FullOpenCVSensorFromRig__precond_tril_ = assign_and_increment<float>(
+      origin_ptr_, offset, 16 * FullOpenCVSensorFromRig_num_, 4);
   nodes__OpenCVFisheyeCalib__precond_diag_ = assign_and_increment<float>(
       origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
   nodes__OpenCVFisheyeCalib__precond_tril_ = assign_and_increment<float>(
@@ -2720,6 +4854,12 @@ GraphSolver::GraphSolver(
   nodes__OpenCVFisheyePrincipalPoint__precond_tril_ =
       assign_and_increment<float>(origin_ptr_, offset,
                                   1 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__precond_diag_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  nodes__OpenCVFisheyeSensorFromRig__precond_tril_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  16 * OpenCVFisheyeSensorFromRig_num_, 4);
   nodes__PinholeCalib__precond_diag_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__precond_tril_ = assign_and_increment<float>(
@@ -2736,6 +4876,10 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * PinholePrincipalPoint_num_, 4);
   nodes__PinholePrincipalPoint__precond_tril_ = assign_and_increment<float>(
       origin_ptr_, offset, 1 * PinholePrincipalPoint_num_, 4);
+  nodes__PinholeSensorFromRig__precond_diag_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * PinholeSensorFromRig_num_, 4);
+  nodes__PinholeSensorFromRig__precond_tril_ = assign_and_increment<float>(
+      origin_ptr_, offset, 16 * PinholeSensorFromRig_num_, 4);
   nodes__Point__precond_diag_ =
       assign_and_increment<float>(origin_ptr_, offset, 4 * Point_num_, 4);
   nodes__Point__precond_tril_ =
@@ -2758,6 +4902,10 @@ GraphSolver::GraphSolver(
   nodes__SimpleRadialPrincipalPoint__precond_tril_ =
       assign_and_increment<float>(origin_ptr_, offset,
                                   1 * SimpleRadialPrincipalPoint_num_, 4);
+  nodes__SimpleRadialSensorFromRig__precond_diag_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  nodes__SimpleRadialSensorFromRig__precond_tril_ = assign_and_increment<float>(
+      origin_ptr_, offset, 16 * SimpleRadialSensorFromRig_num_, 4);
   marker__precond_end_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 1);
   marker__jp_start_ =
@@ -2937,6 +5085,167 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
           4);
+  facs__simple_radial_rig__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_num_, 4);
+  facs__simple_radial_rig_fixed_point__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_fixed_point_num_, 4);
+  facs__simple_radial_rig_fixed_pose__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * simple_radial_rig_fixed_pose_num_, 4);
+  facs__simple_radial_rig_fixed_pose_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  facs__pinhole_rig__jp_ =
+      assign_and_increment<float>(origin_ptr_, offset, 2 * pinhole_rig_num_, 4);
+  facs__pinhole_rig_fixed_point__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_point_num_, 4);
+  facs__pinhole_rig_fixed_pose__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  facs__pinhole_rig_fixed_pose_fixed_point__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_num_, 4);
+  facs__opencv_fisheye_rig_fixed_point__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_fixed_point_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  facs__opencv_fisheye_rig_fixed_pose_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * pinhole_rig_split_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+          4);
+  facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
   marker__jp_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 1);
   solver__current_diag_ =
       assign_and_increment<float>(origin_ptr_, offset, 1 * 1, 1);
@@ -3068,6 +5377,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
         }
         std::swap(nodes__FullOpenCVPose__storage_check_,
                   nodes__FullOpenCVPose__storage_new_best_);
+        std::swap(nodes__FullOpenCVSensorFromRig__storage_check_,
+                  nodes__FullOpenCVSensorFromRig__storage_new_best_);
         std::swap(nodes__OpenCVFisheyeCalib__storage_check_,
                   nodes__OpenCVFisheyeCalib__storage_new_best_);
         std::swap(nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
@@ -3076,6 +5387,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                   nodes__OpenCVFisheyePose__storage_new_best_);
         std::swap(nodes__OpenCVFisheyePrincipalPoint__storage_check_,
                   nodes__OpenCVFisheyePrincipalPoint__storage_new_best_);
+        std::swap(nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+                  nodes__OpenCVFisheyeSensorFromRig__storage_new_best_);
         std::swap(nodes__PinholeCalib__storage_check_,
                   nodes__PinholeCalib__storage_new_best_);
         std::swap(nodes__PinholeFocal__storage_check_,
@@ -3084,6 +5397,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                   nodes__PinholePose__storage_new_best_);
         std::swap(nodes__PinholePrincipalPoint__storage_check_,
                   nodes__PinholePrincipalPoint__storage_new_best_);
+        std::swap(nodes__PinholeSensorFromRig__storage_check_,
+                  nodes__PinholeSensorFromRig__storage_new_best_);
         std::swap(nodes__Point__storage_check_,
                   nodes__Point__storage_new_best_);
         std::swap(nodes__SimpleRadialCalib__storage_check_,
@@ -3094,6 +5409,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                   nodes__SimpleRadialPose__storage_new_best_);
         std::swap(nodes__SimpleRadialPrincipalPoint__storage_check_,
                   nodes__SimpleRadialPrincipalPoint__storage_new_best_);
+        std::swap(nodes__SimpleRadialSensorFromRig__storage_check_,
+                  nodes__SimpleRadialSensorFromRig__storage_new_best_);
         score_best_pcg = score_new_pcg;
         if (params_.pcg_rel_score_exit != -1.0f &&
             score_best_pcg < score_best * params_.pcg_rel_score_exit) {
@@ -3121,6 +5438,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
       score_best_pcg = DoRetractScore();
       std::swap(nodes__FullOpenCVPose__storage_check_,
                 nodes__FullOpenCVPose__storage_new_best_);
+      std::swap(nodes__FullOpenCVSensorFromRig__storage_check_,
+                nodes__FullOpenCVSensorFromRig__storage_new_best_);
       std::swap(nodes__OpenCVFisheyeCalib__storage_check_,
                 nodes__OpenCVFisheyeCalib__storage_new_best_);
       std::swap(nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
@@ -3129,6 +5448,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                 nodes__OpenCVFisheyePose__storage_new_best_);
       std::swap(nodes__OpenCVFisheyePrincipalPoint__storage_check_,
                 nodes__OpenCVFisheyePrincipalPoint__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+                nodes__OpenCVFisheyeSensorFromRig__storage_new_best_);
       std::swap(nodes__PinholeCalib__storage_check_,
                 nodes__PinholeCalib__storage_new_best_);
       std::swap(nodes__PinholeFocal__storage_check_,
@@ -3137,6 +5458,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                 nodes__PinholePose__storage_new_best_);
       std::swap(nodes__PinholePrincipalPoint__storage_check_,
                 nodes__PinholePrincipalPoint__storage_new_best_);
+      std::swap(nodes__PinholeSensorFromRig__storage_check_,
+                nodes__PinholeSensorFromRig__storage_new_best_);
       std::swap(nodes__Point__storage_check_, nodes__Point__storage_new_best_);
       std::swap(nodes__SimpleRadialCalib__storage_check_,
                 nodes__SimpleRadialCalib__storage_new_best_);
@@ -3146,6 +5469,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                 nodes__SimpleRadialPose__storage_new_best_);
       std::swap(nodes__SimpleRadialPrincipalPoint__storage_check_,
                 nodes__SimpleRadialPrincipalPoint__storage_new_best_);
+      std::swap(nodes__SimpleRadialSensorFromRig__storage_check_,
+                nodes__SimpleRadialSensorFromRig__storage_new_best_);
     }
 
     const float diag_current = diag;
@@ -3162,6 +5487,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
       score_best = score_best_pcg;
       std::swap(nodes__FullOpenCVPose__storage_current_,
                 nodes__FullOpenCVPose__storage_new_best_);
+      std::swap(nodes__FullOpenCVSensorFromRig__storage_current_,
+                nodes__FullOpenCVSensorFromRig__storage_new_best_);
       std::swap(nodes__OpenCVFisheyeCalib__storage_current_,
                 nodes__OpenCVFisheyeCalib__storage_new_best_);
       std::swap(nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
@@ -3170,6 +5497,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                 nodes__OpenCVFisheyePose__storage_new_best_);
       std::swap(nodes__OpenCVFisheyePrincipalPoint__storage_current_,
                 nodes__OpenCVFisheyePrincipalPoint__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+                nodes__OpenCVFisheyeSensorFromRig__storage_new_best_);
       std::swap(nodes__PinholeCalib__storage_current_,
                 nodes__PinholeCalib__storage_new_best_);
       std::swap(nodes__PinholeFocal__storage_current_,
@@ -3178,6 +5507,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                 nodes__PinholePose__storage_new_best_);
       std::swap(nodes__PinholePrincipalPoint__storage_current_,
                 nodes__PinholePrincipalPoint__storage_new_best_);
+      std::swap(nodes__PinholeSensorFromRig__storage_current_,
+                nodes__PinholeSensorFromRig__storage_new_best_);
       std::swap(nodes__Point__storage_current_,
                 nodes__Point__storage_new_best_);
       std::swap(nodes__SimpleRadialCalib__storage_current_,
@@ -3188,6 +5519,8 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                 nodes__SimpleRadialPose__storage_new_best_);
       std::swap(nodes__SimpleRadialPrincipalPoint__storage_current_,
                 nodes__SimpleRadialPrincipalPoint__storage_new_best_);
+      std::swap(nodes__SimpleRadialSensorFromRig__storage_current_,
+                nodes__SimpleRadialSensorFromRig__storage_new_best_);
 
     } else {
       quality = 0.0f;
@@ -4468,6 +6801,1307 @@ float GraphSolver::DoResJacFirst() {
       nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
       Point_num_,
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  SimpleRadialRigResJacFirst(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig__args__point__idx_shared_,
+      facs__simple_radial_rig__args__pixel__data_, simple_radial_rig_num_max_,
+
+      facs__simple_radial_rig__res_, simple_radial_rig_num_, solver__res_tot_,
+      facs__simple_radial_rig__args__pose__jac_, simple_radial_rig_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig__args__sensor_from_rig__jac_,
+      simple_radial_rig_num_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig__args__calib__jac_, simple_radial_rig_num_,
+      nodes__SimpleRadialCalib__r_k_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_diag_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_tril_, SimpleRadialCalib_num_,
+      facs__simple_radial_rig__args__point__jac_, simple_radial_rig_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, simple_radial_rig_num_);
+
+  SimpleRadialRigFixedPointResJacFirst(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_point_num_max_,
+
+      facs__simple_radial_rig_fixed_point__res_,
+      simple_radial_rig_fixed_point_num_, solver__res_tot_,
+      facs__simple_radial_rig_fixed_point__args__pose__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialPose__r_k_,
+      SimpleRadialPose_num_, nodes__SimpleRadialPose__precond_diag_,
+      SimpleRadialPose_num_, nodes__SimpleRadialPose__precond_tril_,
+      SimpleRadialPose_num_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_point__args__calib__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialCalib__r_k_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_diag_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_tril_,
+      SimpleRadialCalib_num_, simple_radial_rig_fixed_point_num_);
+
+  SimpleRadialRigFixedPoseResJacFirst(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__point__idx_shared_,
+      facs__simple_radial_rig_fixed_pose__args__pixel__data_,
+      simple_radial_rig_fixed_pose_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__pose__data_,
+      simple_radial_rig_fixed_pose_num_max_,
+
+      facs__simple_radial_rig_fixed_pose__res_,
+      simple_radial_rig_fixed_pose_num_, solver__res_tot_,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_pose__args__calib__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__SimpleRadialCalib__r_k_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_diag_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_tril_,
+      SimpleRadialCalib_num_,
+      facs__simple_radial_rig_fixed_pose__args__point__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, simple_radial_rig_fixed_pose_num_);
+
+  SimpleRadialRigFixedPoseFixedPointResJacFirst(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pose__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+
+      facs__simple_radial_rig_fixed_pose_fixed_point__res_,
+      simple_radial_rig_fixed_pose_fixed_point_num_, solver__res_tot_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__jac_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+      nodes__SimpleRadialCalib__r_k_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_diag_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_tril_, SimpleRadialCalib_num_,
+      simple_radial_rig_fixed_pose_fixed_point_num_);
+
+  PinholeRigResJacFirst(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig__args__point__idx_shared_,
+      facs__pinhole_rig__args__pixel__data_, pinhole_rig_num_max_,
+
+      facs__pinhole_rig__res_, pinhole_rig_num_, solver__res_tot_,
+      facs__pinhole_rig__args__pose__jac_, pinhole_rig_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig__args__sensor_from_rig__jac_, pinhole_rig_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig__args__calib__jac_, pinhole_rig_num_,
+      nodes__PinholeCalib__r_k_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      facs__pinhole_rig__args__point__jac_, pinhole_rig_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, pinhole_rig_num_);
+
+  PinholeRigFixedPointResJacFirst(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_point__args__point__data_,
+      pinhole_rig_fixed_point_num_max_,
+
+      facs__pinhole_rig_fixed_point__res_, pinhole_rig_fixed_point_num_,
+      solver__res_tot_, facs__pinhole_rig_fixed_point__args__pose__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_diag_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_tril_,
+      PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_point__args__calib__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholeCalib__r_k_,
+      PinholeCalib_num_, nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      pinhole_rig_fixed_point_num_);
+
+  PinholeRigFixedPoseResJacFirst(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_fixed_pose__args__point__idx_shared_,
+      facs__pinhole_rig_fixed_pose__args__pixel__data_,
+      pinhole_rig_fixed_pose_num_max_,
+      facs__pinhole_rig_fixed_pose__args__pose__data_,
+      pinhole_rig_fixed_pose_num_max_,
+
+      facs__pinhole_rig_fixed_pose__res_, pinhole_rig_fixed_pose_num_,
+      solver__res_tot_,
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_diag_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_tril_,
+      PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_pose__args__calib__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__PinholeCalib__r_k_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      facs__pinhole_rig_fixed_pose__args__point__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, pinhole_rig_fixed_pose_num_);
+
+  PinholeRigFixedPoseFixedPointResJacFirst(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pose__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__point__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+
+      facs__pinhole_rig_fixed_pose_fixed_point__res_,
+      pinhole_rig_fixed_pose_fixed_point_num_, solver__res_tot_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_pose_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__jac_,
+      pinhole_rig_fixed_pose_fixed_point_num_, nodes__PinholeCalib__r_k_,
+      PinholeCalib_num_, nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      pinhole_rig_fixed_pose_fixed_point_num_);
+
+  OpencvFisheyeRigResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig__args__point__idx_shared_,
+      facs__opencv_fisheye_rig__args__pixel__data_, opencv_fisheye_rig_num_max_,
+
+      facs__opencv_fisheye_rig__res_, opencv_fisheye_rig_num_, solver__res_tot_,
+      facs__opencv_fisheye_rig__args__pose__jac_, opencv_fisheye_rig_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_num_, nodes__OpenCVFisheyeSensorFromRig__r_k_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig__args__calib__jac_, opencv_fisheye_rig_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig__args__point__jac_, opencv_fisheye_rig_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, opencv_fisheye_rig_num_);
+
+  OpencvFisheyeRigFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_fixed_point__res_,
+      opencv_fisheye_rig_fixed_point_num_, solver__res_tot_,
+      facs__opencv_fisheye_rig_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_fixed_point_num_, nodes__OpenCVFisheyePose__r_k_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_diag_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_tril_,
+      OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__jac_,
+      opencv_fisheye_rig_fixed_point_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_, opencv_fisheye_rig_fixed_point_num_);
+
+  OpencvFisheyeRigFixedPoseResJacFirst(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_,
+
+      facs__opencv_fisheye_rig_fixed_pose__res_,
+      opencv_fisheye_rig_fixed_pose_num_, solver__res_tot_,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_pose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, opencv_fisheye_rig_fixed_pose_num_);
+
+  OpencvFisheyeRigFixedPoseFixedPointResJacFirst(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__res_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_, solver__res_tot_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__jac_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedPrincipalPointResJacFirst(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_principal_point_num_, solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedPrincipalPointFixedPointResJacFirst(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointResJacFirst(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointResJacFirst(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedPrincipalPointResJacFirst(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_principal_point_num_, solver__res_tot_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__PinholePose__r_k_,
+      PinholePose_num_, nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__PinholeFocal__r_k_,
+      PinholeFocal_num_, nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedPrincipalPointFixedPointResJacFirst(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeFocal__r_k_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedPoseFixedPrincipalPointResJacFirst(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_, solver__res_tot_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__PinholeFocal__r_k_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedPoseFixedPrincipalPointFixedPointResJacFirst(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeFocal__r_k_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedFocalFixedPrincipalPointResJacFirst(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedFocalFixedPrincipalPointFixedPointResJacFirst(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointResJacFirst(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointResJacFirst(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_diag_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_tril_,
+      PinholeSensorFromRig_num_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedPrincipalPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_, solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedPrincipalPointFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointResJacFirst(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointResJacFirst(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_, nodes__OpenCVFisheyeSensorFromRig__r_k_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__FullOpenCVPose__storage_current_, FullOpenCVPose_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__FullOpenCVPose__storage_current_, FullOpenCVPose_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_, nodes__FullOpenCVSensorFromRig__r_k_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__r_0_start_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__Mp_start_);
   return 0.5 * ReadCuMem(solver__res_tot_);
@@ -5726,6 +9360,1322 @@ void GraphSolver::DoResJac() {
       nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
       nodes__Point__precond_tril_, Point_num_,
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  SimpleRadialRigResJac(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig__args__point__idx_shared_,
+      facs__simple_radial_rig__args__pixel__data_, simple_radial_rig_num_max_,
+
+      facs__simple_radial_rig__res_, simple_radial_rig_num_,
+
+      facs__simple_radial_rig__args__pose__jac_, simple_radial_rig_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig__args__sensor_from_rig__jac_,
+      simple_radial_rig_num_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig__args__calib__jac_, simple_radial_rig_num_,
+      nodes__SimpleRadialCalib__r_k_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_diag_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_tril_, SimpleRadialCalib_num_,
+      facs__simple_radial_rig__args__point__jac_, simple_radial_rig_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, simple_radial_rig_num_);
+
+  SimpleRadialRigFixedPointResJac(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_point_num_max_,
+
+      facs__simple_radial_rig_fixed_point__res_,
+      simple_radial_rig_fixed_point_num_,
+
+      facs__simple_radial_rig_fixed_point__args__pose__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialPose__r_k_,
+      SimpleRadialPose_num_, nodes__SimpleRadialPose__precond_diag_,
+      SimpleRadialPose_num_, nodes__SimpleRadialPose__precond_tril_,
+      SimpleRadialPose_num_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_point__args__calib__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialCalib__r_k_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_diag_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_tril_,
+      SimpleRadialCalib_num_, simple_radial_rig_fixed_point_num_);
+
+  SimpleRadialRigFixedPoseResJac(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__point__idx_shared_,
+      facs__simple_radial_rig_fixed_pose__args__pixel__data_,
+      simple_radial_rig_fixed_pose_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__pose__data_,
+      simple_radial_rig_fixed_pose_num_max_,
+
+      facs__simple_radial_rig_fixed_pose__res_,
+      simple_radial_rig_fixed_pose_num_,
+
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_pose__args__calib__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__SimpleRadialCalib__r_k_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_diag_,
+      SimpleRadialCalib_num_, nodes__SimpleRadialCalib__precond_tril_,
+      SimpleRadialCalib_num_,
+      facs__simple_radial_rig_fixed_pose__args__point__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, simple_radial_rig_fixed_pose_num_);
+
+  SimpleRadialRigFixedPoseFixedPointResJac(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_current_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pose__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+
+      facs__simple_radial_rig_fixed_pose_fixed_point__res_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__jac_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+      nodes__SimpleRadialCalib__r_k_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_diag_, SimpleRadialCalib_num_,
+      nodes__SimpleRadialCalib__precond_tril_, SimpleRadialCalib_num_,
+      simple_radial_rig_fixed_pose_fixed_point_num_);
+
+  PinholeRigResJac(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig__args__point__idx_shared_,
+      facs__pinhole_rig__args__pixel__data_, pinhole_rig_num_max_,
+
+      facs__pinhole_rig__res_, pinhole_rig_num_,
+
+      facs__pinhole_rig__args__pose__jac_, pinhole_rig_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig__args__sensor_from_rig__jac_, pinhole_rig_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig__args__calib__jac_, pinhole_rig_num_,
+      nodes__PinholeCalib__r_k_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      facs__pinhole_rig__args__point__jac_, pinhole_rig_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, pinhole_rig_num_);
+
+  PinholeRigFixedPointResJac(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_point__args__point__data_,
+      pinhole_rig_fixed_point_num_max_,
+
+      facs__pinhole_rig_fixed_point__res_, pinhole_rig_fixed_point_num_,
+
+      facs__pinhole_rig_fixed_point__args__pose__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_diag_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_tril_,
+      PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_point__args__calib__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholeCalib__r_k_,
+      PinholeCalib_num_, nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      pinhole_rig_fixed_point_num_);
+
+  PinholeRigFixedPoseResJac(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_fixed_pose__args__point__idx_shared_,
+      facs__pinhole_rig_fixed_pose__args__pixel__data_,
+      pinhole_rig_fixed_pose_num_max_,
+      facs__pinhole_rig_fixed_pose__args__pose__data_,
+      pinhole_rig_fixed_pose_num_max_,
+
+      facs__pinhole_rig_fixed_pose__res_, pinhole_rig_fixed_pose_num_,
+
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_diag_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__precond_tril_,
+      PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_pose__args__calib__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__PinholeCalib__r_k_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      facs__pinhole_rig_fixed_pose__args__point__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, pinhole_rig_fixed_pose_num_);
+
+  PinholeRigFixedPoseFixedPointResJac(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_current_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pose__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__point__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+
+      facs__pinhole_rig_fixed_pose_fixed_point__res_,
+      pinhole_rig_fixed_pose_fixed_point_num_,
+
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_pose_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__jac_,
+      pinhole_rig_fixed_pose_fixed_point_num_, nodes__PinholeCalib__r_k_,
+      PinholeCalib_num_, nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
+      nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
+      pinhole_rig_fixed_pose_fixed_point_num_);
+
+  OpencvFisheyeRigResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig__args__point__idx_shared_,
+      facs__opencv_fisheye_rig__args__pixel__data_, opencv_fisheye_rig_num_max_,
+
+      facs__opencv_fisheye_rig__res_, opencv_fisheye_rig_num_,
+
+      facs__opencv_fisheye_rig__args__pose__jac_, opencv_fisheye_rig_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_num_, nodes__OpenCVFisheyeSensorFromRig__r_k_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig__args__calib__jac_, opencv_fisheye_rig_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig__args__point__jac_, opencv_fisheye_rig_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, opencv_fisheye_rig_num_);
+
+  OpencvFisheyeRigFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_fixed_point__res_,
+      opencv_fisheye_rig_fixed_point_num_,
+
+      facs__opencv_fisheye_rig_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_fixed_point_num_, nodes__OpenCVFisheyePose__r_k_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_diag_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_tril_,
+      OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__jac_,
+      opencv_fisheye_rig_fixed_point_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_, opencv_fisheye_rig_fixed_point_num_);
+
+  OpencvFisheyeRigFixedPoseResJac(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_,
+
+      facs__opencv_fisheye_rig_fixed_pose__res_,
+      opencv_fisheye_rig_fixed_pose_num_,
+
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_pose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, opencv_fisheye_rig_fixed_pose_num_);
+
+  OpencvFisheyeRigFixedPoseFixedPointResJac(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__res_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__jac_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedPrincipalPointResJac(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedPrincipalPointFixedPointResJac(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointResJac(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointResJac(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_current_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialFocalAndExtra__r_k_, SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_diag_,
+      SimpleRadialFocalAndExtra_num_,
+      nodes__SimpleRadialFocalAndExtra__precond_tril_,
+      SimpleRadialFocalAndExtra_num_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialPose__r_k_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_diag_, SimpleRadialPose_num_,
+      nodes__SimpleRadialPose__precond_tril_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedPrincipalPointResJac(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_principal_point_num_,
+
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__PinholePose__r_k_,
+      PinholePose_num_, nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__PinholeFocal__r_k_,
+      PinholeFocal_num_, nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedPrincipalPointFixedPointResJac(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeFocal__r_k_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedPoseFixedPrincipalPointResJac(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__PinholeFocal__r_k_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedPoseFixedPrincipalPointFixedPointResJac(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_current_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeFocal__r_k_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_diag_, PinholeFocal_num_,
+      nodes__PinholeFocal__precond_tril_, PinholeFocal_num_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedFocalFixedPrincipalPointResJac(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedFocalFixedPrincipalPointFixedPointResJac(
+      nodes__PinholePose__storage_current_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      nodes__PinholePose__r_k_, PinholePose_num_,
+      nodes__PinholePose__precond_diag_, PinholePose_num_,
+      nodes__PinholePose__precond_tril_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointResJac(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_);
+
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointResJac(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__res_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedPrincipalPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedPrincipalPointFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointResJac(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointResJac(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__FullOpenCVPose__storage_current_, FullOpenCVPose_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__FullOpenCVPose__storage_current_, FullOpenCVPose_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__r_0_start_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__Mp_start_);
 }
@@ -5739,6 +10689,15 @@ void GraphSolver::DoNormalize() {
       nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
       nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_, solver__current_diag_,
       z, FullOpenCVPose_num_, FullOpenCVPose_num_);
+  z = pcg_iter_ == 0 ? nodes__FullOpenCVSensorFromRig__p_
+                     : nodes__FullOpenCVSensorFromRig__z_;
+  FullOpenCVSensorFromRigNormalize(
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_tril_,
+      FullOpenCVSensorFromRig_num_, nodes__FullOpenCVSensorFromRig__r_k_,
+      FullOpenCVSensorFromRig_num_, solver__current_diag_, z,
+      FullOpenCVSensorFromRig_num_, FullOpenCVSensorFromRig_num_);
   z = pcg_iter_ == 0 ? nodes__OpenCVFisheyeCalib__p_
                      : nodes__OpenCVFisheyeCalib__z_;
   OpenCVFisheyeCalibNormalize(
@@ -5773,6 +10732,15 @@ void GraphSolver::DoNormalize() {
       nodes__OpenCVFisheyePrincipalPoint__r_k_,
       OpenCVFisheyePrincipalPoint_num_, solver__current_diag_, z,
       OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
+  z = pcg_iter_ == 0 ? nodes__OpenCVFisheyeSensorFromRig__p_
+                     : nodes__OpenCVFisheyeSensorFromRig__z_;
+  OpenCVFisheyeSensorFromRigNormalize(
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_tril_,
+      OpenCVFisheyeSensorFromRig_num_, nodes__OpenCVFisheyeSensorFromRig__r_k_,
+      OpenCVFisheyeSensorFromRig_num_, solver__current_diag_, z,
+      OpenCVFisheyeSensorFromRig_num_, OpenCVFisheyeSensorFromRig_num_);
   z = pcg_iter_ == 0 ? nodes__PinholeCalib__p_ : nodes__PinholeCalib__z_;
   PinholeCalibNormalize(nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
                         nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
@@ -5799,6 +10767,14 @@ void GraphSolver::DoNormalize() {
       nodes__PinholePrincipalPoint__r_k_, PinholePrincipalPoint_num_,
       solver__current_diag_, z, PinholePrincipalPoint_num_,
       PinholePrincipalPoint_num_);
+  z = pcg_iter_ == 0 ? nodes__PinholeSensorFromRig__p_
+                     : nodes__PinholeSensorFromRig__z_;
+  PinholeSensorFromRigNormalize(
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_tril_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      solver__current_diag_, z, PinholeSensorFromRig_num_,
+      PinholeSensorFromRig_num_);
   z = pcg_iter_ == 0 ? nodes__Point__p_ : nodes__Point__z_;
   PointNormalize(nodes__Point__precond_diag_, Point_num_,
                  nodes__Point__precond_tril_, Point_num_, nodes__Point__r_k_,
@@ -5835,6 +10811,15 @@ void GraphSolver::DoNormalize() {
       SimpleRadialPrincipalPoint_num_, nodes__SimpleRadialPrincipalPoint__r_k_,
       SimpleRadialPrincipalPoint_num_, solver__current_diag_, z,
       SimpleRadialPrincipalPoint_num_, SimpleRadialPrincipalPoint_num_);
+  z = pcg_iter_ == 0 ? nodes__SimpleRadialSensorFromRig__p_
+                     : nodes__SimpleRadialSensorFromRig__z_;
+  SimpleRadialSensorFromRigNormalize(
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_tril_,
+      SimpleRadialSensorFromRig_num_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_, solver__current_diag_, z,
+      SimpleRadialSensorFromRig_num_, SimpleRadialSensorFromRig_num_);
 }
 
 void GraphSolver::DoUpdateMp() {
@@ -5843,6 +10828,12 @@ void GraphSolver::DoUpdateMp() {
                          solver__beta_, nodes__FullOpenCVPose__Mp_,
                          FullOpenCVPose_num_, nodes__FullOpenCVPose__w_,
                          FullOpenCVPose_num_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigUpdateMp(
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__Mp_, FullOpenCVSensorFromRig_num_,
+      solver__beta_, nodes__FullOpenCVSensorFromRig__Mp_,
+      FullOpenCVSensorFromRig_num_, nodes__FullOpenCVSensorFromRig__w_,
+      FullOpenCVSensorFromRig_num_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibUpdateMp(
       nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__Mp_, OpenCVFisheyeCalib_num_, solver__beta_,
@@ -5868,6 +10859,12 @@ void GraphSolver::DoUpdateMp() {
       nodes__OpenCVFisheyePrincipalPoint__Mp_, OpenCVFisheyePrincipalPoint_num_,
       nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
       OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigUpdateMp(
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__Mp_, OpenCVFisheyeSensorFromRig_num_,
+      solver__beta_, nodes__OpenCVFisheyeSensorFromRig__Mp_,
+      OpenCVFisheyeSensorFromRig_num_, nodes__OpenCVFisheyeSensorFromRig__w_,
+      OpenCVFisheyeSensorFromRig_num_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibUpdateMp(nodes__PinholeCalib__r_k_, PinholeCalib_num_,
                        nodes__PinholeCalib__Mp_, PinholeCalib_num_,
                        solver__beta_, nodes__PinholeCalib__Mp_,
@@ -5889,6 +10886,12 @@ void GraphSolver::DoUpdateMp() {
       solver__beta_, nodes__PinholePrincipalPoint__Mp_,
       PinholePrincipalPoint_num_, nodes__PinholePrincipalPoint__w_,
       PinholePrincipalPoint_num_, PinholePrincipalPoint_num_);
+  PinholeSensorFromRigUpdateMp(
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__Mp_, PinholeSensorFromRig_num_,
+      solver__beta_, nodes__PinholeSensorFromRig__Mp_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, PinholeSensorFromRig_num_);
   PointUpdateMp(nodes__Point__r_k_, Point_num_, nodes__Point__Mp_, Point_num_,
                 solver__beta_, nodes__Point__Mp_, Point_num_, nodes__Point__w_,
                 Point_num_, Point_num_);
@@ -5915,6 +10918,12 @@ void GraphSolver::DoUpdateMp() {
       solver__beta_, nodes__SimpleRadialPrincipalPoint__Mp_,
       SimpleRadialPrincipalPoint_num_, nodes__SimpleRadialPrincipalPoint__w_,
       SimpleRadialPrincipalPoint_num_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigUpdateMp(
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__Mp_, SimpleRadialSensorFromRig_num_,
+      solver__beta_, nodes__SimpleRadialSensorFromRig__Mp_,
+      SimpleRadialSensorFromRig_num_, nodes__SimpleRadialSensorFromRig__w_,
+      SimpleRadialSensorFromRig_num_, SimpleRadialSensorFromRig_num_);
 }
 
 void GraphSolver::DoJtjpDirect() {
@@ -6296,6 +11305,544 @@ void GraphSolver::DoJtjpDirect() {
       nodes__FullOpenCVPose__w_, FullOpenCVPose_num_, nodes__Point__w_,
       Point_num_,
       full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  SimpleRadialRigJtjnjtrDirect(
+      nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
+      facs__simple_radial_rig__args__pose__idx_shared_,
+      facs__simple_radial_rig__args__pose__jac_, simple_radial_rig_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig__args__sensor_from_rig__jac_,
+      simple_radial_rig_num_, nodes__SimpleRadialCalib__p_,
+      SimpleRadialCalib_num_, facs__simple_radial_rig__args__calib__idx_shared_,
+      facs__simple_radial_rig__args__calib__jac_, simple_radial_rig_num_,
+      nodes__Point__p_, Point_num_,
+      facs__simple_radial_rig__args__point__idx_shared_,
+      facs__simple_radial_rig__args__point__jac_, simple_radial_rig_num_,
+      nodes__SimpleRadialPose__w_, SimpleRadialPose_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialCalib__w_, SimpleRadialCalib_num_, nodes__Point__w_,
+      Point_num_, simple_radial_rig_num_);
+  SimpleRadialRigFixedPointJtjnjtrDirect(
+      nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_fixed_point__args__pose__idx_shared_,
+      facs__simple_radial_rig_fixed_point__args__pose__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialSensorFromRig__p_,
+      SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialCalib__p_,
+      SimpleRadialCalib_num_,
+      facs__simple_radial_rig_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_point__args__calib__jac_,
+      simple_radial_rig_fixed_point_num_, nodes__SimpleRadialPose__w_,
+      SimpleRadialPose_num_, nodes__SimpleRadialSensorFromRig__w_,
+      SimpleRadialSensorFromRig_num_, nodes__SimpleRadialCalib__w_,
+      SimpleRadialCalib_num_, simple_radial_rig_fixed_point_num_);
+  SimpleRadialRigFixedPoseJtjnjtrDirect(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__SimpleRadialCalib__p_,
+      SimpleRadialCalib_num_,
+      facs__simple_radial_rig_fixed_pose__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_pose__args__calib__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__Point__p_, Point_num_,
+      facs__simple_radial_rig_fixed_pose__args__point__idx_shared_,
+      facs__simple_radial_rig_fixed_pose__args__point__jac_,
+      simple_radial_rig_fixed_pose_num_, nodes__SimpleRadialSensorFromRig__w_,
+      SimpleRadialSensorFromRig_num_, nodes__SimpleRadialCalib__w_,
+      SimpleRadialCalib_num_, nodes__Point__w_, Point_num_,
+      simple_radial_rig_fixed_pose_num_);
+  SimpleRadialRigFixedPoseFixedPointJtjnjtrDirect(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+      nodes__SimpleRadialCalib__p_, SimpleRadialCalib_num_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__jac_,
+      simple_radial_rig_fixed_pose_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialCalib__w_, SimpleRadialCalib_num_,
+      simple_radial_rig_fixed_pose_fixed_point_num_);
+  PinholeRigJtjnjtrDirect(
+      nodes__PinholePose__p_, PinholePose_num_,
+      facs__pinhole_rig__args__pose__idx_shared_,
+      facs__pinhole_rig__args__pose__jac_, pinhole_rig_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig__args__sensor_from_rig__jac_, pinhole_rig_num_,
+      nodes__PinholeCalib__p_, PinholeCalib_num_,
+      facs__pinhole_rig__args__calib__idx_shared_,
+      facs__pinhole_rig__args__calib__jac_, pinhole_rig_num_, nodes__Point__p_,
+      Point_num_, facs__pinhole_rig__args__point__idx_shared_,
+      facs__pinhole_rig__args__point__jac_, pinhole_rig_num_,
+      nodes__PinholePose__w_, PinholePose_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, nodes__PinholeCalib__w_, PinholeCalib_num_,
+      nodes__Point__w_, Point_num_, pinhole_rig_num_);
+  PinholeRigFixedPointJtjnjtrDirect(
+      nodes__PinholePose__p_, PinholePose_num_,
+      facs__pinhole_rig_fixed_point__args__pose__idx_shared_,
+      facs__pinhole_rig_fixed_point__args__pose__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholeSensorFromRig__p_,
+      PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholeCalib__p_, PinholeCalib_num_,
+      facs__pinhole_rig_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_point__args__calib__jac_,
+      pinhole_rig_fixed_point_num_, nodes__PinholePose__w_, PinholePose_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      nodes__PinholeCalib__w_, PinholeCalib_num_, pinhole_rig_fixed_point_num_);
+  PinholeRigFixedPoseJtjnjtrDirect(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__PinholeCalib__p_, PinholeCalib_num_,
+      facs__pinhole_rig_fixed_pose__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_pose__args__calib__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__Point__p_, Point_num_,
+      facs__pinhole_rig_fixed_pose__args__point__idx_shared_,
+      facs__pinhole_rig_fixed_pose__args__point__jac_,
+      pinhole_rig_fixed_pose_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, nodes__PinholeCalib__w_, PinholeCalib_num_,
+      nodes__Point__w_, Point_num_, pinhole_rig_fixed_pose_num_);
+  PinholeRigFixedPoseFixedPointJtjnjtrDirect(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_fixed_pose_fixed_point_num_, nodes__PinholeCalib__p_,
+      PinholeCalib_num_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__jac_,
+      pinhole_rig_fixed_pose_fixed_point_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, nodes__PinholeCalib__w_, PinholeCalib_num_,
+      pinhole_rig_fixed_pose_fixed_point_num_);
+  OpencvFisheyeRigJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig__args__pose__idx_shared_,
+      facs__opencv_fisheye_rig__args__pose__jac_, opencv_fisheye_rig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_num_, nodes__OpenCVFisheyeCalib__p_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig__args__calib__jac_, opencv_fisheye_rig_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_rig__args__point__idx_shared_,
+      facs__opencv_fisheye_rig__args__point__jac_, opencv_fisheye_rig_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_, nodes__Point__w_,
+      Point_num_, opencv_fisheye_rig_num_);
+  OpencvFisheyeRigFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_point_num_, nodes__OpenCVFisheyeCalib__p_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__jac_,
+      opencv_fisheye_rig_fixed_point_num_, nodes__OpenCVFisheyePose__w_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyeSensorFromRig__w_,
+      OpenCVFisheyeSensorFromRig_num_, nodes__OpenCVFisheyeCalib__w_,
+      OpenCVFisheyeCalib_num_, opencv_fisheye_rig_fixed_point_num_);
+  OpencvFisheyeRigFixedPoseJtjnjtrDirect(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__OpenCVFisheyeCalib__p_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__jac_,
+      opencv_fisheye_rig_fixed_pose_num_, nodes__OpenCVFisheyeSensorFromRig__w_,
+      OpenCVFisheyeSensorFromRig_num_, nodes__OpenCVFisheyeCalib__w_,
+      OpenCVFisheyeCalib_num_, nodes__Point__w_, Point_num_,
+      opencv_fisheye_rig_fixed_pose_num_);
+  OpencvFisheyeRigFixedPoseFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__jac_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_);
+  SimpleRadialRigSplitFixedPrincipalPointJtjnjtrDirect(
+      nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialFocalAndExtra__p_, SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_, nodes__Point__p_,
+      Point_num_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_principal_point_num_,
+      nodes__SimpleRadialPose__w_, SimpleRadialPose_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialFocalAndExtra__w_, SimpleRadialFocalAndExtra_num_,
+      nodes__Point__w_, Point_num_,
+      simple_radial_rig_split_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialFocalAndExtra__p_, SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialPose__w_, SimpleRadialPose_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialFocalAndExtra__w_, SimpleRadialFocalAndExtra_num_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointJtjnjtrDirect(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__SimpleRadialFocalAndExtra__p_, SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialFocalAndExtra__w_, SimpleRadialFocalAndExtra_num_,
+      nodes__Point__w_, Point_num_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialFocalAndExtra__p_, SimpleRadialFocalAndExtra_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialFocalAndExtra__w_, SimpleRadialFocalAndExtra_num_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialPose__w_, SimpleRadialPose_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__SimpleRadialPose__w_, SimpleRadialPose_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  PinholeRigSplitFixedPrincipalPointJtjnjtrDirect(
+      nodes__PinholePose__p_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__jac_,
+      pinhole_rig_split_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__PinholeFocal__p_,
+      PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__Point__p_,
+      Point_num_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_principal_point_num_, nodes__PinholePose__w_,
+      PinholePose_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, nodes__PinholeFocal__w_, PinholeFocal_num_,
+      nodes__Point__w_, Point_num_,
+      pinhole_rig_split_fixed_principal_point_num_);
+  PinholeRigSplitFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__PinholePose__p_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeFocal__p_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__jac_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__PinholePose__w_, PinholePose_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, nodes__PinholeFocal__w_, PinholeFocal_num_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedPoseFixedPrincipalPointJtjnjtrDirect(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__PinholeFocal__p_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_, nodes__Point__p_,
+      Point_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      nodes__PinholeFocal__w_, PinholeFocal_num_, nodes__Point__w_, Point_num_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_);
+  PinholeRigSplitFixedPoseFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeFocal__p_, PinholeFocal_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__jac_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      nodes__PinholeFocal__w_, PinholeFocal_num_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedFocalFixedPrincipalPointJtjnjtrDirect(
+      nodes__PinholePose__p_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholePose__w_, PinholePose_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_, nodes__Point__w_, Point_num_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_);
+  PinholeRigSplitFixedFocalFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__PinholePose__p_, PinholePose_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      nodes__PinholePose__w_, PinholePose_num_, nodes__PinholeSensorFromRig__w_,
+      PinholeSensorFromRig_num_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointJtjnjtrDirect(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__jac_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__jac_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_, nodes__Point__p_,
+      Point_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVPose__w_, FullOpenCVPose_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      nodes__FullOpenCVPose__w_, FullOpenCVPose_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__jac_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      nodes__Point__w_, Point_num_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
 }
 
 
@@ -6307,7 +11854,7 @@ void GraphSolver::DoJtjpDirect() {
 // Everything reuses the generated kernels: the matvec is DoJtjpDirect (it accumulates the coupling terms into w,
 // which enters holding the block-diagonal M p), and PointNormalize is the exact damped H_pp^-1 per point. Keeping
 // the Point part of r_k at zero keeps the Point parts of z, p, Mp and step at zero through the unchanged PCG updates.
-// The camera side of a vector is every block before and after the Point block (FullOpenCVPose .. SimpleRadialPrincipalPoint, from the layout).
+// The camera side of a vector is every block before and after the Point block (FullOpenCVPose .. SimpleRadialSensorFromRig, from the layout).
 // ---------------------------------------------------------------------------------------------------------------
 void GraphSolver::RcsPointSolve(float* in, float* out) {
   PointNormalize(nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_, Point_num_, in, Point_num_,
@@ -6327,7 +11874,7 @@ void GraphSolver::RcsZeroCameras(float* first, float* point, float* point_end, f
 
 // step = 0 on every block: the reduced PCG's exit before its first step.
 void GraphSolver::RcsZeroStep() {
-  Zero(nodes__FullOpenCVPose__step_, nodes__SimpleRadialPrincipalPoint__step_end__);
+  Zero(nodes__FullOpenCVPose__step_, nodes__SimpleRadialSensorFromRig__step_end__);
 }
 
 // r_k = r_0 reduced: g_c - H_cp H_pp^-1 g_p on the cameras, 0 on the points; Mp = r_k (M p_0 = r_0 in the PCG).
@@ -6335,7 +11882,7 @@ void GraphSolver::RcsReduceRhs() {
   Copy(marker__r_0_start_, marker__r_0_end_, marker__r_k_start_);
   RcsPointSolve(nodes__Point__r_k_, nodes__Point__z_);
   Scale(nodes__Point__z_, nodes__SimpleRadialCalib__z_, -1.0f);
-  RcsZeroCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialPrincipalPoint__p_end__);
+  RcsZeroCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialSensorFromRig__p_end__);
   Copy(nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__Point__p_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__w_start_);
   DoJtjpDirect();
@@ -6352,11 +11899,11 @@ void GraphSolver::RcsMatvec() {
   DoJtjpDirect();  // w_points = H_pc p
   RcsPointSolve(nodes__Point__w_, nodes__Point__z_);
   Scale(nodes__Point__z_, nodes__SimpleRadialCalib__z_, -1.0f);
-  RcsCopyCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialPrincipalPoint__p_end__, nodes__FullOpenCVPose__z_, nodes__SimpleRadialCalib__z_);
-  RcsZeroCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialPrincipalPoint__p_end__);
+  RcsCopyCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialSensorFromRig__p_end__, nodes__FullOpenCVPose__z_, nodes__SimpleRadialCalib__z_);
+  RcsZeroCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialSensorFromRig__p_end__);
   Copy(nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__Point__p_);
   DoJtjpDirect();  // w_cameras += H_cp (-H_pp^-1 H_pc p)
-  RcsCopyCameras(nodes__FullOpenCVPose__z_, nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__SimpleRadialPrincipalPoint__z_end__, nodes__FullOpenCVPose__p_, nodes__SimpleRadialCalib__p_);
+  RcsCopyCameras(nodes__FullOpenCVPose__z_, nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__SimpleRadialSensorFromRig__z_end__, nodes__FullOpenCVPose__p_, nodes__SimpleRadialCalib__p_);
   Zero(nodes__Point__p_, nodes__SimpleRadialCalib__p_);
   Zero(nodes__Point__z_, nodes__SimpleRadialCalib__z_);
   Zero(nodes__Point__w_, nodes__SimpleRadialCalib__w_);
@@ -6364,7 +11911,7 @@ void GraphSolver::RcsMatvec() {
 
 // step_points = H_pp^-1 (g_p - H_pc step_cameras).
 void GraphSolver::RcsBackSubstitute() {
-  RcsCopyCameras(nodes__FullOpenCVPose__step_, nodes__Point__step_, nodes__SimpleRadialCalib__step_, nodes__SimpleRadialPrincipalPoint__step_end__, nodes__FullOpenCVPose__p_, nodes__SimpleRadialCalib__p_);
+  RcsCopyCameras(nodes__FullOpenCVPose__step_, nodes__Point__step_, nodes__SimpleRadialCalib__step_, nodes__SimpleRadialSensorFromRig__step_end__, nodes__FullOpenCVPose__p_, nodes__SimpleRadialCalib__p_);
   Zero(nodes__Point__p_, nodes__SimpleRadialCalib__p_);
   Zero(marker__w_start_, marker__w_end_);
   DoJtjpDirect();
@@ -6382,6 +11929,12 @@ void GraphSolver::DoAlphaFirst() {
       nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
       nodes__FullOpenCVPose__w_, FullOpenCVPose_num_, solver__alpha_numerator_,
       solver__alpha_denominator_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigAlphaNumeratorDenominator(
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibAlphaNumeratorDenominator(
       nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
@@ -6406,6 +11959,12 @@ void GraphSolver::DoAlphaFirst() {
       OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__w_,
       OpenCVFisheyePrincipalPoint_num_, solver__alpha_numerator_,
       solver__alpha_denominator_, OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigAlphaNumeratorDenominator(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibAlphaNumeratorDenominator(
       nodes__PinholeCalib__p_, PinholeCalib_num_, nodes__PinholeCalib__r_k_,
       PinholeCalib_num_, nodes__PinholeCalib__w_, PinholeCalib_num_,
@@ -6424,6 +11983,12 @@ void GraphSolver::DoAlphaFirst() {
       nodes__PinholePrincipalPoint__w_, PinholePrincipalPoint_num_,
       solver__alpha_numerator_, solver__alpha_denominator_,
       PinholePrincipalPoint_num_);
+  PinholeSensorFromRigAlphaNumeratorDenominator(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      PinholeSensorFromRig_num_);
   PointAlphaNumeratorDenominator(
       nodes__Point__p_, Point_num_, nodes__Point__r_k_, Point_num_,
       nodes__Point__w_, Point_num_, solver__alpha_numerator_,
@@ -6452,6 +12017,12 @@ void GraphSolver::DoAlphaFirst() {
       nodes__SimpleRadialPrincipalPoint__w_, SimpleRadialPrincipalPoint_num_,
       solver__alpha_numerator_, solver__alpha_denominator_,
       SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigAlphaNumeratorDenominator(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      SimpleRadialSensorFromRig_num_);
 
   AlphaFromNumDenom(solver__alpha_numerator_, solver__alpha_denominator_,
                     solver__alpha_, solver__neg_alpha_);
@@ -6462,6 +12033,10 @@ void GraphSolver::DoAlpha() {
   FullOpenCVPoseAlphaDenominatorOrBetaNumerator(
       nodes__FullOpenCVPose__p_, FullOpenCVPose_num_, nodes__FullOpenCVPose__w_,
       FullOpenCVPose_num_, solver__alpha_denominator_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      solver__alpha_denominator_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibAlphaDenominatorOrBetaNumerator(
       nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
@@ -6478,6 +12053,10 @@ void GraphSolver::DoAlpha() {
       nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
       nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
       solver__alpha_denominator_, OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      solver__alpha_denominator_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibAlphaDenominatorOrBetaNumerator(
       nodes__PinholeCalib__p_, PinholeCalib_num_, nodes__PinholeCalib__w_,
       PinholeCalib_num_, solver__alpha_denominator_, PinholeCalib_num_);
@@ -6491,6 +12070,10 @@ void GraphSolver::DoAlpha() {
       nodes__PinholePrincipalPoint__p_, PinholePrincipalPoint_num_,
       nodes__PinholePrincipalPoint__w_, PinholePrincipalPoint_num_,
       solver__alpha_denominator_, PinholePrincipalPoint_num_);
+  PinholeSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      solver__alpha_denominator_, PinholeSensorFromRig_num_);
   PointAlphaDenominatorOrBetaNumerator(nodes__Point__p_, Point_num_,
                                        nodes__Point__w_, Point_num_,
                                        solver__alpha_denominator_, Point_num_);
@@ -6510,6 +12093,10 @@ void GraphSolver::DoAlpha() {
       nodes__SimpleRadialPrincipalPoint__p_, SimpleRadialPrincipalPoint_num_,
       nodes__SimpleRadialPrincipalPoint__w_, SimpleRadialPrincipalPoint_num_,
       solver__alpha_denominator_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      solver__alpha_denominator_, SimpleRadialSensorFromRig_num_);
 
   AlphaFromNumDenom(solver__beta_numerator_, solver__alpha_denominator_,
                     solver__alpha_, solver__neg_alpha_);
@@ -6519,6 +12106,10 @@ void GraphSolver::DoUpdateStepFirst() {
   FullOpenCVPoseUpdateStepFirst(nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
                                 solver__alpha_, nodes__FullOpenCVPose__step_,
                                 FullOpenCVPose_num_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigUpdateStepFirst(
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      solver__alpha_, nodes__FullOpenCVSensorFromRig__step_,
+      FullOpenCVSensorFromRig_num_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibUpdateStepFirst(
       nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_, solver__alpha_,
       nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
@@ -6535,6 +12126,10 @@ void GraphSolver::DoUpdateStepFirst() {
       nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
       solver__alpha_, nodes__OpenCVFisheyePrincipalPoint__step_,
       OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigUpdateStepFirst(
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      solver__alpha_, nodes__OpenCVFisheyeSensorFromRig__step_,
+      OpenCVFisheyeSensorFromRig_num_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibUpdateStepFirst(nodes__PinholeCalib__p_, PinholeCalib_num_,
                               solver__alpha_, nodes__PinholeCalib__step_,
                               PinholeCalib_num_, PinholeCalib_num_);
@@ -6548,6 +12143,10 @@ void GraphSolver::DoUpdateStepFirst() {
       nodes__PinholePrincipalPoint__p_, PinholePrincipalPoint_num_,
       solver__alpha_, nodes__PinholePrincipalPoint__step_,
       PinholePrincipalPoint_num_, PinholePrincipalPoint_num_);
+  PinholeSensorFromRigUpdateStepFirst(
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      solver__alpha_, nodes__PinholeSensorFromRig__step_,
+      PinholeSensorFromRig_num_, PinholeSensorFromRig_num_);
   PointUpdateStepFirst(nodes__Point__p_, Point_num_, solver__alpha_,
                        nodes__Point__step_, Point_num_, Point_num_);
   SimpleRadialCalibUpdateStepFirst(
@@ -6566,6 +12165,10 @@ void GraphSolver::DoUpdateStepFirst() {
       nodes__SimpleRadialPrincipalPoint__p_, SimpleRadialPrincipalPoint_num_,
       solver__alpha_, nodes__SimpleRadialPrincipalPoint__step_,
       SimpleRadialPrincipalPoint_num_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigUpdateStepFirst(
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      solver__alpha_, nodes__SimpleRadialSensorFromRig__step_,
+      SimpleRadialSensorFromRig_num_, SimpleRadialSensorFromRig_num_);
 }
 
 void GraphSolver::DoUpdateStep() {
@@ -6573,6 +12176,11 @@ void GraphSolver::DoUpdateStep() {
                            nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
                            solver__alpha_, nodes__FullOpenCVPose__step_,
                            FullOpenCVPose_num_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigUpdateStep(
+      nodes__FullOpenCVSensorFromRig__step_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      solver__alpha_, nodes__FullOpenCVSensorFromRig__step_,
+      FullOpenCVSensorFromRig_num_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibUpdateStep(
       nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_, solver__alpha_,
@@ -6594,6 +12202,11 @@ void GraphSolver::DoUpdateStep() {
       OpenCVFisheyePrincipalPoint_num_, solver__alpha_,
       nodes__OpenCVFisheyePrincipalPoint__step_,
       OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigUpdateStep(
+      nodes__OpenCVFisheyeSensorFromRig__step_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      solver__alpha_, nodes__OpenCVFisheyeSensorFromRig__step_,
+      OpenCVFisheyeSensorFromRig_num_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibUpdateStep(nodes__PinholeCalib__step_, PinholeCalib_num_,
                          nodes__PinholeCalib__p_, PinholeCalib_num_,
                          solver__alpha_, nodes__PinholeCalib__step_,
@@ -6611,6 +12224,11 @@ void GraphSolver::DoUpdateStep() {
       nodes__PinholePrincipalPoint__p_, PinholePrincipalPoint_num_,
       solver__alpha_, nodes__PinholePrincipalPoint__step_,
       PinholePrincipalPoint_num_, PinholePrincipalPoint_num_);
+  PinholeSensorFromRigUpdateStep(
+      nodes__PinholeSensorFromRig__step_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      solver__alpha_, nodes__PinholeSensorFromRig__step_,
+      PinholeSensorFromRig_num_, PinholeSensorFromRig_num_);
   PointUpdateStep(nodes__Point__step_, Point_num_, nodes__Point__p_, Point_num_,
                   solver__alpha_, nodes__Point__step_, Point_num_, Point_num_);
   SimpleRadialCalibUpdateStep(
@@ -6633,6 +12251,11 @@ void GraphSolver::DoUpdateStep() {
       nodes__SimpleRadialPrincipalPoint__p_, SimpleRadialPrincipalPoint_num_,
       solver__alpha_, nodes__SimpleRadialPrincipalPoint__step_,
       SimpleRadialPrincipalPoint_num_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigUpdateStep(
+      nodes__SimpleRadialSensorFromRig__step_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      solver__alpha_, nodes__SimpleRadialSensorFromRig__step_,
+      SimpleRadialSensorFromRig_num_, SimpleRadialSensorFromRig_num_);
 }
 
 void GraphSolver::DoUpdateRFirst() {
@@ -6643,6 +12266,13 @@ void GraphSolver::DoUpdateRFirst() {
                              solver__neg_alpha_, nodes__FullOpenCVPose__r_k_,
                              FullOpenCVPose_num_, solver__r_0_norm2_tot_,
                              solver__r_kp1_norm2_tot_, FullOpenCVPose_num_);
+
+  FullOpenCVSensorFromRigUpdateRFirst(
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      solver__neg_alpha_, nodes__FullOpenCVSensorFromRig__r_k_,
+      FullOpenCVSensorFromRig_num_, solver__r_0_norm2_tot_,
+      solver__r_kp1_norm2_tot_, FullOpenCVSensorFromRig_num_);
 
   OpenCVFisheyeCalibUpdateRFirst(
       nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
@@ -6672,6 +12302,13 @@ void GraphSolver::DoUpdateRFirst() {
       OpenCVFisheyePrincipalPoint_num_, solver__r_0_norm2_tot_,
       solver__r_kp1_norm2_tot_, OpenCVFisheyePrincipalPoint_num_);
 
+  OpenCVFisheyeSensorFromRigUpdateRFirst(
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      solver__neg_alpha_, nodes__OpenCVFisheyeSensorFromRig__r_k_,
+      OpenCVFisheyeSensorFromRig_num_, solver__r_0_norm2_tot_,
+      solver__r_kp1_norm2_tot_, OpenCVFisheyeSensorFromRig_num_);
+
   PinholeCalibUpdateRFirst(nodes__PinholeCalib__r_k_, PinholeCalib_num_,
                            nodes__PinholeCalib__w_, PinholeCalib_num_,
                            solver__neg_alpha_, nodes__PinholeCalib__r_k_,
@@ -6696,6 +12333,13 @@ void GraphSolver::DoUpdateRFirst() {
       solver__neg_alpha_, nodes__PinholePrincipalPoint__r_k_,
       PinholePrincipalPoint_num_, solver__r_0_norm2_tot_,
       solver__r_kp1_norm2_tot_, PinholePrincipalPoint_num_);
+
+  PinholeSensorFromRigUpdateRFirst(
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      solver__neg_alpha_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, solver__r_0_norm2_tot_,
+      solver__r_kp1_norm2_tot_, PinholeSensorFromRig_num_);
 
   PointUpdateRFirst(nodes__Point__r_k_, Point_num_, nodes__Point__w_,
                     Point_num_, solver__neg_alpha_, nodes__Point__r_k_,
@@ -6728,6 +12372,13 @@ void GraphSolver::DoUpdateRFirst() {
       SimpleRadialPrincipalPoint_num_, solver__r_0_norm2_tot_,
       solver__r_kp1_norm2_tot_, SimpleRadialPrincipalPoint_num_);
 
+  SimpleRadialSensorFromRigUpdateRFirst(
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      solver__neg_alpha_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_, solver__r_0_norm2_tot_,
+      solver__r_kp1_norm2_tot_, SimpleRadialSensorFromRig_num_);
+
   if (!reduced_) {
     pcg_r_0_norm2_ = ReadCuMem(solver__r_0_norm2_tot_);
     pcg_r_kp1_norm2_ = ReadCuMem(solver__r_kp1_norm2_tot_);
@@ -6742,6 +12393,12 @@ void GraphSolver::DoUpdateR() {
                         solver__neg_alpha_, nodes__FullOpenCVPose__r_k_,
                         FullOpenCVPose_num_, solver__r_kp1_norm2_tot_,
                         FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigUpdateR(
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__w_, FullOpenCVSensorFromRig_num_,
+      solver__neg_alpha_, nodes__FullOpenCVSensorFromRig__r_k_,
+      FullOpenCVSensorFromRig_num_, solver__r_kp1_norm2_tot_,
+      FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibUpdateR(
       nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
@@ -6766,6 +12423,12 @@ void GraphSolver::DoUpdateR() {
       nodes__OpenCVFisheyePrincipalPoint__r_k_,
       OpenCVFisheyePrincipalPoint_num_, solver__r_kp1_norm2_tot_,
       OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigUpdateR(
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__w_, OpenCVFisheyeSensorFromRig_num_,
+      solver__neg_alpha_, nodes__OpenCVFisheyeSensorFromRig__r_k_,
+      OpenCVFisheyeSensorFromRig_num_, solver__r_kp1_norm2_tot_,
+      OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibUpdateR(
       nodes__PinholeCalib__r_k_, PinholeCalib_num_, nodes__PinholeCalib__w_,
       PinholeCalib_num_, solver__neg_alpha_, nodes__PinholeCalib__r_k_,
@@ -6784,6 +12447,12 @@ void GraphSolver::DoUpdateR() {
       solver__neg_alpha_, nodes__PinholePrincipalPoint__r_k_,
       PinholePrincipalPoint_num_, solver__r_kp1_norm2_tot_,
       PinholePrincipalPoint_num_);
+  PinholeSensorFromRigUpdateR(
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__w_, PinholeSensorFromRig_num_,
+      solver__neg_alpha_, nodes__PinholeSensorFromRig__r_k_,
+      PinholeSensorFromRig_num_, solver__r_kp1_norm2_tot_,
+      PinholeSensorFromRig_num_);
   PointUpdateR(nodes__Point__r_k_, Point_num_, nodes__Point__w_, Point_num_,
                solver__neg_alpha_, nodes__Point__r_k_, Point_num_,
                solver__r_kp1_norm2_tot_, Point_num_);
@@ -6809,6 +12478,12 @@ void GraphSolver::DoUpdateR() {
       solver__neg_alpha_, nodes__SimpleRadialPrincipalPoint__r_k_,
       SimpleRadialPrincipalPoint_num_, solver__r_kp1_norm2_tot_,
       SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigUpdateR(
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__w_, SimpleRadialSensorFromRig_num_,
+      solver__neg_alpha_, nodes__SimpleRadialSensorFromRig__r_k_,
+      SimpleRadialSensorFromRig_num_, solver__r_kp1_norm2_tot_,
+      SimpleRadialSensorFromRig_num_);
   if (!reduced_) {
     pcg_r_kp1_norm2_ = ReadCuMem(solver__r_kp1_norm2_tot_);
   }
@@ -6820,6 +12495,12 @@ float GraphSolver::DoRetractScore() {
                         FullOpenCVPose_num_,
                         nodes__FullOpenCVPose__storage_check_,
                         FullOpenCVPose_num_max_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigRetract(
+      nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_, nodes__FullOpenCVSensorFromRig__step_,
+      FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__storage_check_,
+      FullOpenCVSensorFromRig_num_max_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibRetract(
       nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
       nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
@@ -6843,6 +12524,12 @@ float GraphSolver::DoRetractScore() {
       OpenCVFisheyePrincipalPoint_num_,
       nodes__OpenCVFisheyePrincipalPoint__storage_check_,
       OpenCVFisheyePrincipalPoint_num_max_, OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigRetract(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      nodes__OpenCVFisheyeSensorFromRig__step_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibRetract(nodes__PinholeCalib__storage_current_,
                       PinholeCalib_num_max_, nodes__PinholeCalib__step_,
                       PinholeCalib_num_, nodes__PinholeCalib__storage_check_,
@@ -6860,6 +12547,11 @@ float GraphSolver::DoRetractScore() {
       PinholePrincipalPoint_num_max_, nodes__PinholePrincipalPoint__step_,
       PinholePrincipalPoint_num_, nodes__PinholePrincipalPoint__storage_check_,
       PinholePrincipalPoint_num_max_, PinholePrincipalPoint_num_);
+  PinholeSensorFromRigRetract(
+      nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_, nodes__PinholeSensorFromRig__step_,
+      PinholeSensorFromRig_num_, nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_, PinholeSensorFromRig_num_);
   PointRetract(nodes__Point__storage_current_, Point_num_max_,
                nodes__Point__step_, Point_num_, nodes__Point__storage_check_,
                Point_num_max_, Point_num_);
@@ -6885,6 +12577,12 @@ float GraphSolver::DoRetractScore() {
       nodes__SimpleRadialPrincipalPoint__step_, SimpleRadialPrincipalPoint_num_,
       nodes__SimpleRadialPrincipalPoint__storage_check_,
       SimpleRadialPrincipalPoint_num_max_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigRetract(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_,
+      nodes__SimpleRadialSensorFromRig__step_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_, SimpleRadialSensorFromRig_num_);
   Zero(solver__res_tot_, solver__res_tot_ + 1);
   SimpleRadialScore(
       nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
@@ -7553,6 +13251,611 @@ float GraphSolver::DoRetractScore() {
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
       solver__res_tot_,
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  SimpleRadialRigScore(
+      nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_check_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__simple_radial_rig__args__point__idx_shared_,
+      facs__simple_radial_rig__args__pixel__data_, simple_radial_rig_num_max_,
+      solver__res_tot_, simple_radial_rig_num_);
+  SimpleRadialRigFixedPointScore(
+      nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_check_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_point_num_max_, solver__res_tot_,
+      simple_radial_rig_fixed_point_num_);
+  SimpleRadialRigFixedPoseScore(
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_check_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__point__idx_shared_,
+      facs__simple_radial_rig_fixed_pose__args__pixel__data_,
+      simple_radial_rig_fixed_pose_num_max_,
+      facs__simple_radial_rig_fixed_pose__args__pose__data_,
+      simple_radial_rig_fixed_pose_num_max_, solver__res_tot_,
+      simple_radial_rig_fixed_pose_num_);
+  SimpleRadialRigFixedPoseFixedPointScore(
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialCalib__storage_check_, SimpleRadialCalib_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pose__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, solver__res_tot_,
+      simple_radial_rig_fixed_pose_fixed_point_num_);
+  PinholeRigScore(nodes__PinholePose__storage_check_, PinholePose_num_max_,
+                  facs__pinhole_rig__args__pose__idx_shared_,
+                  nodes__PinholeSensorFromRig__storage_check_,
+                  PinholeSensorFromRig_num_max_,
+                  facs__pinhole_rig__args__sensor_from_rig__idx_shared_,
+                  nodes__PinholeCalib__storage_check_, PinholeCalib_num_max_,
+                  facs__pinhole_rig__args__calib__idx_shared_,
+                  nodes__Point__storage_check_, Point_num_max_,
+                  facs__pinhole_rig__args__point__idx_shared_,
+                  facs__pinhole_rig__args__pixel__data_, pinhole_rig_num_max_,
+                  solver__res_tot_, pinhole_rig_num_);
+  PinholeRigFixedPointScore(
+      nodes__PinholePose__storage_check_, PinholePose_num_max_,
+      facs__pinhole_rig_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_check_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_point__args__point__data_,
+      pinhole_rig_fixed_point_num_max_, solver__res_tot_,
+      pinhole_rig_fixed_point_num_);
+  PinholeRigFixedPoseScore(
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_check_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__pinhole_rig_fixed_pose__args__point__idx_shared_,
+      facs__pinhole_rig_fixed_pose__args__pixel__data_,
+      pinhole_rig_fixed_pose_num_max_,
+      facs__pinhole_rig_fixed_pose__args__pose__data_,
+      pinhole_rig_fixed_pose_num_max_, solver__res_tot_,
+      pinhole_rig_fixed_pose_num_);
+  PinholeRigFixedPoseFixedPointScore(
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeCalib__storage_check_, PinholeCalib_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pose__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__point__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, solver__res_tot_,
+      pinhole_rig_fixed_pose_fixed_point_num_);
+  OpencvFisheyeRigScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_rig__args__point__idx_shared_,
+      facs__opencv_fisheye_rig__args__pixel__data_, opencv_fisheye_rig_num_max_,
+      solver__res_tot_, opencv_fisheye_rig_num_);
+  OpencvFisheyeRigFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_point_num_max_, solver__res_tot_,
+      opencv_fisheye_rig_fixed_point_num_);
+  OpencvFisheyeRigFixedPoseScore(
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_, solver__res_tot_,
+      opencv_fisheye_rig_fixed_pose_num_);
+  OpencvFisheyeRigFixedPoseFixedPointScore(
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, solver__res_tot_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_);
+  SimpleRadialRigSplitFixedPrincipalPointScore(
+      nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_check_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_, solver__res_tot_,
+      simple_radial_rig_split_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedPrincipalPointFixedPointScore(
+      nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_check_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointScore(
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_check_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointScore(
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__SimpleRadialFocalAndExtra__storage_check_,
+      SimpleRadialFocalAndExtra_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  SimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__SimpleRadialSensorFromRig__storage_check_,
+      SimpleRadialSensorFromRig_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedPrincipalPointScore(
+      nodes__PinholePose__storage_check_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_check_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_, solver__res_tot_,
+      pinhole_rig_split_fixed_principal_point_num_);
+  PinholeRigSplitFixedPrincipalPointFixedPointScore(
+      nodes__PinholePose__storage_check_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_check_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedPoseFixedPrincipalPointScore(
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_check_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_);
+  PinholeRigSplitFixedPoseFixedPrincipalPointFixedPointScore(
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__PinholeFocal__storage_check_, PinholeFocal_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedFocalFixedPrincipalPointScore(
+      nodes__PinholePose__storage_check_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_);
+  PinholeRigSplitFixedFocalFixedPrincipalPointFixedPointScore(
+      nodes__PinholePose__storage_check_, PinholePose_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointScore(
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_);
+  PinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointScore(
+      nodes__PinholeSensorFromRig__storage_check_,
+      PinholeSensorFromRig_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedPrincipalPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_, solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedPrincipalPointFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointScore(
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointScore(
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  OpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__OpenCVFisheyeSensorFromRig__storage_check_,
+      OpenCVFisheyeSensorFromRig_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__FullOpenCVPose__storage_check_, FullOpenCVPose_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      nodes__FullOpenCVSensorFromRig__storage_check_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  FullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__FullOpenCVPose__storage_check_, FullOpenCVPose_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      nodes__FullOpenCVSensorFromRig__storage_check_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__FullOpenCVSensorFromRig__storage_check_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  FullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__FullOpenCVSensorFromRig__storage_check_,
+      FullOpenCVSensorFromRig_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
   return 0.5 * ReadCuMem(solver__res_tot_);
 }
 
@@ -7563,6 +13866,11 @@ void GraphSolver::DoBeta() {
       nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
       nodes__FullOpenCVPose__z_, FullOpenCVPose_num_, solver__beta_numerator_,
       FullOpenCVPose_num_);
+
+  FullOpenCVSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__FullOpenCVSensorFromRig__r_k_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__z_, FullOpenCVSensorFromRig_num_,
+      solver__beta_numerator_, FullOpenCVSensorFromRig_num_);
 
   OpenCVFisheyeCalibAlphaDenominatorOrBetaNumerator(
       nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
@@ -7585,6 +13893,11 @@ void GraphSolver::DoBeta() {
       OpenCVFisheyePrincipalPoint_num_, solver__beta_numerator_,
       OpenCVFisheyePrincipalPoint_num_);
 
+  OpenCVFisheyeSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyeSensorFromRig__r_k_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__z_, OpenCVFisheyeSensorFromRig_num_,
+      solver__beta_numerator_, OpenCVFisheyeSensorFromRig_num_);
+
   PinholeCalibAlphaDenominatorOrBetaNumerator(
       nodes__PinholeCalib__r_k_, PinholeCalib_num_, nodes__PinholeCalib__z_,
       PinholeCalib_num_, solver__beta_numerator_, PinholeCalib_num_);
@@ -7601,6 +13914,11 @@ void GraphSolver::DoBeta() {
       nodes__PinholePrincipalPoint__r_k_, PinholePrincipalPoint_num_,
       nodes__PinholePrincipalPoint__z_, PinholePrincipalPoint_num_,
       solver__beta_numerator_, PinholePrincipalPoint_num_);
+
+  PinholeSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__PinholeSensorFromRig__r_k_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__z_, PinholeSensorFromRig_num_,
+      solver__beta_numerator_, PinholeSensorFromRig_num_);
 
   PointAlphaDenominatorOrBetaNumerator(nodes__Point__r_k_, Point_num_,
                                        nodes__Point__z_, Point_num_,
@@ -7625,6 +13943,11 @@ void GraphSolver::DoBeta() {
       nodes__SimpleRadialPrincipalPoint__r_k_, SimpleRadialPrincipalPoint_num_,
       nodes__SimpleRadialPrincipalPoint__z_, SimpleRadialPrincipalPoint_num_,
       solver__beta_numerator_, SimpleRadialPrincipalPoint_num_);
+
+  SimpleRadialSensorFromRigAlphaDenominatorOrBetaNumerator(
+      nodes__SimpleRadialSensorFromRig__r_k_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__z_, SimpleRadialSensorFromRig_num_,
+      solver__beta_numerator_, SimpleRadialSensorFromRig_num_);
   BetaFromNumDenom(solver__beta_numerator_, solver__alpha_numerator_,
                    solver__beta_);
 }
@@ -7634,6 +13957,11 @@ void GraphSolver::DoUpdateP() {
                         nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
                         solver__beta_, nodes__FullOpenCVPose__p_,
                         FullOpenCVPose_num_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigUpdateP(
+      nodes__FullOpenCVSensorFromRig__z_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__p_, FullOpenCVSensorFromRig_num_,
+      solver__beta_, nodes__FullOpenCVSensorFromRig__p_,
+      FullOpenCVSensorFromRig_num_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibUpdateP(
       nodes__OpenCVFisheyeCalib__z_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_, solver__beta_,
@@ -7653,6 +13981,11 @@ void GraphSolver::DoUpdateP() {
       nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
       solver__beta_, nodes__OpenCVFisheyePrincipalPoint__p_,
       OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigUpdateP(
+      nodes__OpenCVFisheyeSensorFromRig__z_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__p_, OpenCVFisheyeSensorFromRig_num_,
+      solver__beta_, nodes__OpenCVFisheyeSensorFromRig__p_,
+      OpenCVFisheyeSensorFromRig_num_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibUpdateP(nodes__PinholeCalib__z_, PinholeCalib_num_,
                       nodes__PinholeCalib__p_, PinholeCalib_num_, solver__beta_,
                       nodes__PinholeCalib__p_, PinholeCalib_num_,
@@ -7670,6 +14003,11 @@ void GraphSolver::DoUpdateP() {
       nodes__PinholePrincipalPoint__p_, PinholePrincipalPoint_num_,
       solver__beta_, nodes__PinholePrincipalPoint__p_,
       PinholePrincipalPoint_num_, PinholePrincipalPoint_num_);
+  PinholeSensorFromRigUpdateP(
+      nodes__PinholeSensorFromRig__z_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_, solver__beta_,
+      nodes__PinholeSensorFromRig__p_, PinholeSensorFromRig_num_,
+      PinholeSensorFromRig_num_);
   PointUpdateP(nodes__Point__z_, Point_num_, nodes__Point__p_, Point_num_,
                solver__beta_, nodes__Point__p_, Point_num_, Point_num_);
   SimpleRadialCalibUpdateP(nodes__SimpleRadialCalib__z_, SimpleRadialCalib_num_,
@@ -7690,6 +14028,11 @@ void GraphSolver::DoUpdateP() {
       nodes__SimpleRadialPrincipalPoint__p_, SimpleRadialPrincipalPoint_num_,
       solver__beta_, nodes__SimpleRadialPrincipalPoint__p_,
       SimpleRadialPrincipalPoint_num_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigUpdateP(
+      nodes__SimpleRadialSensorFromRig__z_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__p_, SimpleRadialSensorFromRig_num_,
+      solver__beta_, nodes__SimpleRadialSensorFromRig__p_,
+      SimpleRadialSensorFromRig_num_, SimpleRadialSensorFromRig_num_);
 }
 
 float GraphSolver::GetPredDecrease() {
@@ -7699,6 +14042,12 @@ float GraphSolver::GetPredDecrease() {
       nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
       solver__current_diag_, nodes__FullOpenCVPose__r_0_, FullOpenCVPose_num_,
       solver__pred_decrease_tot_, FullOpenCVPose_num_);
+  FullOpenCVSensorFromRigPredDecreaseTimesTwo(
+      nodes__FullOpenCVSensorFromRig__step_, FullOpenCVSensorFromRig_num_,
+      nodes__FullOpenCVSensorFromRig__precond_diag_,
+      FullOpenCVSensorFromRig_num_, solver__current_diag_,
+      nodes__FullOpenCVSensorFromRig__r_0_, FullOpenCVSensorFromRig_num_,
+      solver__pred_decrease_tot_, FullOpenCVSensorFromRig_num_);
   OpenCVFisheyeCalibPredDecreaseTimesTwo(
       nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
       nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
@@ -7725,6 +14074,12 @@ float GraphSolver::GetPredDecrease() {
       nodes__OpenCVFisheyePrincipalPoint__r_0_,
       OpenCVFisheyePrincipalPoint_num_, solver__pred_decrease_tot_,
       OpenCVFisheyePrincipalPoint_num_);
+  OpenCVFisheyeSensorFromRigPredDecreaseTimesTwo(
+      nodes__OpenCVFisheyeSensorFromRig__step_, OpenCVFisheyeSensorFromRig_num_,
+      nodes__OpenCVFisheyeSensorFromRig__precond_diag_,
+      OpenCVFisheyeSensorFromRig_num_, solver__current_diag_,
+      nodes__OpenCVFisheyeSensorFromRig__r_0_, OpenCVFisheyeSensorFromRig_num_,
+      solver__pred_decrease_tot_, OpenCVFisheyeSensorFromRig_num_);
   PinholeCalibPredDecreaseTimesTwo(
       nodes__PinholeCalib__step_, PinholeCalib_num_,
       nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
@@ -7746,6 +14101,12 @@ float GraphSolver::GetPredDecrease() {
       solver__current_diag_, nodes__PinholePrincipalPoint__r_0_,
       PinholePrincipalPoint_num_, solver__pred_decrease_tot_,
       PinholePrincipalPoint_num_);
+  PinholeSensorFromRigPredDecreaseTimesTwo(
+      nodes__PinholeSensorFromRig__step_, PinholeSensorFromRig_num_,
+      nodes__PinholeSensorFromRig__precond_diag_, PinholeSensorFromRig_num_,
+      solver__current_diag_, nodes__PinholeSensorFromRig__r_0_,
+      PinholeSensorFromRig_num_, solver__pred_decrease_tot_,
+      PinholeSensorFromRig_num_);
   PointPredDecreaseTimesTwo(nodes__Point__step_, Point_num_,
                             nodes__Point__precond_diag_, Point_num_,
                             solver__current_diag_, nodes__Point__r_0_,
@@ -7773,6 +14134,12 @@ float GraphSolver::GetPredDecrease() {
       SimpleRadialPrincipalPoint_num_, solver__current_diag_,
       nodes__SimpleRadialPrincipalPoint__r_0_, SimpleRadialPrincipalPoint_num_,
       solver__pred_decrease_tot_, SimpleRadialPrincipalPoint_num_);
+  SimpleRadialSensorFromRigPredDecreaseTimesTwo(
+      nodes__SimpleRadialSensorFromRig__step_, SimpleRadialSensorFromRig_num_,
+      nodes__SimpleRadialSensorFromRig__precond_diag_,
+      SimpleRadialSensorFromRig_num_, solver__current_diag_,
+      nodes__SimpleRadialSensorFromRig__r_0_, SimpleRadialSensorFromRig_num_,
+      solver__pred_decrease_tot_, SimpleRadialSensorFromRig_num_);
   return 0.5 * ReadCuMem(solver__pred_decrease_tot_);
 }
 
@@ -7838,6 +14205,67 @@ void GraphSolver::GetFullOpenCVPoseNodesToStackedDevice(float *const data,
   }
   FullOpenCVPoseCasparToStacked(nodes__FullOpenCVPose__storage_current_, data,
                                 FullOpenCVPose_num_max_, offset, num);
+}
+
+void GraphSolver::SetFullOpenCVSensorFromRigNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > FullOpenCVSensorFromRig_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > FullOpenCVSensorFromRig_num_max_");
+  }
+  FullOpenCVSensorFromRig_num_ = num;
+}
+
+void GraphSolver::SetFullOpenCVSensorFromRigNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVSensorFromRig_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  FullOpenCVSensorFromRigStackedToCaspar(
+      marker__scratch_inout_, nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::SetFullOpenCVSensorFromRigNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVSensorFromRig_num_");
+  }
+  FullOpenCVSensorFromRigStackedToCaspar(
+      data, nodes__FullOpenCVSensorFromRig__storage_current_,
+      FullOpenCVSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::GetFullOpenCVSensorFromRigNodesToStackedHost(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVSensorFromRig_num_");
+  }
+  FullOpenCVSensorFromRigCasparToStacked(
+      nodes__FullOpenCVSensorFromRig__storage_current_, marker__scratch_inout_,
+      FullOpenCVSensorFromRig_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 7 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetFullOpenCVSensorFromRigNodesToStackedDevice(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVSensorFromRig_num_");
+  }
+  FullOpenCVSensorFromRigCasparToStacked(
+      nodes__FullOpenCVSensorFromRig__storage_current_, data,
+      FullOpenCVSensorFromRig_num_max_, offset, num);
 }
 
 void GraphSolver::SetOpenCVFisheyeCalibNum(const size_t num) {
@@ -8091,6 +14519,68 @@ void GraphSolver::GetOpenCVFisheyePrincipalPointNodesToStackedDevice(
       OpenCVFisheyePrincipalPoint_num_max_, offset, num);
 }
 
+void GraphSolver::SetOpenCVFisheyeSensorFromRigNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > OpenCVFisheyeSensorFromRig_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > OpenCVFisheyeSensorFromRig_num_max_");
+  }
+  OpenCVFisheyeSensorFromRig_num_ = num;
+}
+
+void GraphSolver::SetOpenCVFisheyeSensorFromRigNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeSensorFromRig_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  OpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyeSensorFromRigNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeSensorFromRig_num_");
+  }
+  OpenCVFisheyeSensorFromRigStackedToCaspar(
+      data, nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      OpenCVFisheyeSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::GetOpenCVFisheyeSensorFromRigNodesToStackedHost(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeSensorFromRig_num_");
+  }
+  OpenCVFisheyeSensorFromRigCasparToStacked(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_,
+      marker__scratch_inout_, OpenCVFisheyeSensorFromRig_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 7 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetOpenCVFisheyeSensorFromRigNodesToStackedDevice(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeSensorFromRig_num_");
+  }
+  OpenCVFisheyeSensorFromRigCasparToStacked(
+      nodes__OpenCVFisheyeSensorFromRig__storage_current_, data,
+      OpenCVFisheyeSensorFromRig_num_max_, offset, num);
+}
+
 void GraphSolver::SetPinholeCalibNum(const size_t num) {
   cudaSetDevice(device_id_);
   if (num > PinholeCalib_num_max_) {
@@ -8336,6 +14826,68 @@ void GraphSolver::GetPinholePrincipalPointNodesToStackedDevice(
   PinholePrincipalPointCasparToStacked(
       nodes__PinholePrincipalPoint__storage_current_, data,
       PinholePrincipalPoint_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeSensorFromRigNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > PinholeSensorFromRig_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > PinholeSensorFromRig_num_max_");
+  }
+  PinholeSensorFromRig_num_ = num;
+}
+
+void GraphSolver::SetPinholeSensorFromRigNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > PinholeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > PinholeSensorFromRig_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  PinholeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_, nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeSensorFromRigNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > PinholeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > PinholeSensorFromRig_num_");
+  }
+  PinholeSensorFromRigStackedToCaspar(
+      data, nodes__PinholeSensorFromRig__storage_current_,
+      PinholeSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::GetPinholeSensorFromRigNodesToStackedHost(float *const data,
+                                                            const size_t offset,
+                                                            const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > PinholeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > PinholeSensorFromRig_num_");
+  }
+  PinholeSensorFromRigCasparToStacked(
+      nodes__PinholeSensorFromRig__storage_current_, marker__scratch_inout_,
+      PinholeSensorFromRig_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 7 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetPinholeSensorFromRigNodesToStackedDevice(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > PinholeSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > PinholeSensorFromRig_num_");
+  }
+  PinholeSensorFromRigCasparToStacked(
+      nodes__PinholeSensorFromRig__storage_current_, data,
+      PinholeSensorFromRig_num_max_, offset, num);
 }
 
 void GraphSolver::SetPointNum(const size_t num) {
@@ -8641,6 +15193,68 @@ void GraphSolver::GetSimpleRadialPrincipalPointNodesToStackedDevice(
   SimpleRadialPrincipalPointCasparToStacked(
       nodes__SimpleRadialPrincipalPoint__storage_current_, data,
       SimpleRadialPrincipalPoint_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialSensorFromRigNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > SimpleRadialSensorFromRig_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > SimpleRadialSensorFromRig_num_max_");
+  }
+  SimpleRadialSensorFromRig_num_ = num;
+}
+
+void GraphSolver::SetSimpleRadialSensorFromRigNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > SimpleRadialSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > SimpleRadialSensorFromRig_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  SimpleRadialSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialSensorFromRigNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > SimpleRadialSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > SimpleRadialSensorFromRig_num_");
+  }
+  SimpleRadialSensorFromRigStackedToCaspar(
+      data, nodes__SimpleRadialSensorFromRig__storage_current_,
+      SimpleRadialSensorFromRig_num_max_, offset, num);
+}
+
+void GraphSolver::GetSimpleRadialSensorFromRigNodesToStackedHost(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > SimpleRadialSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > SimpleRadialSensorFromRig_num_");
+  }
+  SimpleRadialSensorFromRigCasparToStacked(
+      nodes__SimpleRadialSensorFromRig__storage_current_,
+      marker__scratch_inout_, SimpleRadialSensorFromRig_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 7 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetSimpleRadialSensorFromRigNodesToStackedDevice(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > SimpleRadialSensorFromRig_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > SimpleRadialSensorFromRig_num_");
+  }
+  SimpleRadialSensorFromRigCasparToStacked(
+      nodes__SimpleRadialSensorFromRig__storage_current_, data,
+      SimpleRadialSensorFromRig_num_max_, offset, num);
 }
 
 void GraphSolver::SetSimpleRadialNum(const size_t num) {
@@ -18696,6 +25310,9187 @@ void GraphSolver::
       full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
       offset, num);
 }
+void GraphSolver::SetSimpleRadialRigNum(const size_t num) {
+  if (num > simple_radial_rig_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > simple_radial_rig_num_max_");
+  }
+  simple_radial_rig_num_ = num;
+}
+void GraphSolver::SetSimpleRadialRigPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__simple_radial_rig__args__pose__idx_shared_, num);
+}
+void GraphSolver::SetSimpleRadialRigSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__simple_radial_rig__args__sensor_from_rig__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__simple_radial_rig__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigPointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigPointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != simple_radial_rig_num_. Use "
+                             "Setsimple_radial_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__simple_radial_rig__args__point__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__simple_radial_rig__args__pixel__data_,
+                            simple_radial_rig_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialRigPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_num_max_");
+  }
+  ConstPixelStackedToCaspar(data, facs__simple_radial_rig__args__pixel__data_,
+                            simple_radial_rig_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPointNum(const size_t num) {
+  if (num > simple_radial_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > simple_radial_rig_fixed_point_num_max_");
+  }
+  simple_radial_rig_fixed_point_num_ = num;
+}
+void GraphSolver::SetSimpleRadialRigFixedPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPointPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__simple_radial_rig_fixed_point__args__pose__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPointSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPointSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__simple_radial_rig_fixed_point__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPointPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPointPointDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseNum(const size_t num) {
+  if (num > simple_radial_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > simple_radial_rig_fixed_pose_num_max_");
+  }
+  simple_radial_rig_fixed_pose_num_ = num;
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_num_. Use "
+        "Setsimple_radial_rig_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPoseSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPoseSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_num_. Use "
+        "Setsimple_radial_rig_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_num_. Use "
+        "Setsimple_radial_rig_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPoseCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPoseCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_num_. Use "
+        "Setsimple_radial_rig_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__simple_radial_rig_fixed_pose__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPosePointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_num_. Use "
+        "Setsimple_radial_rig_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPosePointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPosePointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_num_. Use "
+        "Setsimple_radial_rig_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__simple_radial_rig_fixed_pose__args__point__idx_shared_,
+                num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPosePixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_pose__args__pixel__data_,
+      simple_radial_rig_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPosePixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_pose_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_pose__args__pixel__data_,
+      simple_radial_rig_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPosePoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_pose__args__pose__data_,
+      simple_radial_rig_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPosePoseDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > simple_radial_rig_fixed_pose_num_max_");
+  }
+  ConstSimpleRadialPoseStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_pose__args__pose__data_,
+      simple_radial_rig_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseFixedPointNum(const size_t num) {
+  if (num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  simple_radial_rig_fixed_pose_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetSimpleRadialRigFixedPoseFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPoseFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigFixedPoseFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigFixedPoseFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetSimpleRadialRigFixedPoseFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_fixed_pose_fixed_point_num_. Use "
+        "Setsimple_radial_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigFixedPoseFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_pose_fixed_point__args__pixel__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseFixedPointPoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__pose__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigFixedPoseFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPoseStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_pose_fixed_point__args__pose__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigFixedPoseFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_fixed_pose_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigFixedPoseFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__simple_radial_rig_fixed_pose_fixed_point__args__point__data_,
+      simple_radial_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigNum(const size_t num) {
+  if (num > pinhole_rig_num_max_) {
+    throw std::runtime_error(std::to_string(num) + " > pinhole_rig_num_max_");
+  }
+  pinhole_rig_num_ = num;
+}
+void GraphSolver::SetPinholeRigPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigPoseIndicesFromDevice((unsigned int *)marker__scratch_inout_,
+                                     num);
+}
+
+void GraphSolver::SetPinholeRigPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig__args__pose__idx_shared_, num);
+}
+void GraphSolver::SetPinholeRigSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig__args__sensor_from_rig__idx_shared_,
+                num);
+}
+void GraphSolver::SetPinholeRigCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigCalibIndicesFromDevice((unsigned int *)marker__scratch_inout_,
+                                      num);
+}
+
+void GraphSolver::SetPinholeRigCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig__args__calib__idx_shared_, num);
+}
+void GraphSolver::SetPinholeRigPointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigPointIndicesFromDevice((unsigned int *)marker__scratch_inout_,
+                                      num);
+}
+
+void GraphSolver::SetPinholeRigPointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_num_. Use Setpinhole_rigNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig__args__point__idx_shared_, num);
+}
+void GraphSolver::SetPinholeRigPixelDataFromStackedHost(const float *const data,
+                                                        size_t offset,
+                                                        size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__pinhole_rig__args__pixel__data_,
+                            pinhole_rig_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_num_max_");
+  }
+  ConstPixelStackedToCaspar(data, facs__pinhole_rig__args__pixel__data_,
+                            pinhole_rig_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPointNum(const size_t num) {
+  if (num > pinhole_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > pinhole_rig_fixed_point_num_max_");
+  }
+  pinhole_rig_fixed_point_num_ = num;
+}
+void GraphSolver::SetPinholeRigFixedPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_point_num_. Use Setpinhole_rig_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPointPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_point_num_. Use Setpinhole_rig_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig_fixed_point__args__pose__idx_shared_,
+                num);
+}
+void GraphSolver::SetPinholeRigFixedPointSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_point_num_. Use Setpinhole_rig_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPointSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_point_num_. Use Setpinhole_rig_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_fixed_point__args__sensor_from_rig__idx_shared_, num);
+}
+void GraphSolver::SetPinholeRigFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_point_num_. Use Setpinhole_rig_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_point_num_. Use Setpinhole_rig_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__pinhole_rig_fixed_point__args__calib__idx_shared_, num);
+}
+void GraphSolver::SetPinholeRigFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__pinhole_rig_fixed_point__args__pixel__data_,
+                            pinhole_rig_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPointPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(data,
+                            facs__pinhole_rig_fixed_point__args__pixel__data_,
+                            pinhole_rig_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(marker__scratch_inout_,
+                            facs__pinhole_rig_fixed_point__args__point__data_,
+                            pinhole_rig_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPointPointDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(data,
+                            facs__pinhole_rig_fixed_point__args__point__data_,
+                            pinhole_rig_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPoseNum(const size_t num) {
+  if (num > pinhole_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > pinhole_rig_fixed_pose_num_max_");
+  }
+  pinhole_rig_fixed_pose_num_ = num;
+}
+void GraphSolver::SetPinholeRigFixedPoseSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_num_. Use Setpinhole_rig_fixed_poseNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPoseSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPoseSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_num_. Use Setpinhole_rig_fixed_poseNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices, facs__pinhole_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetPinholeRigFixedPoseCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_num_. Use Setpinhole_rig_fixed_poseNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPoseCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPoseCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_num_. Use Setpinhole_rig_fixed_poseNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig_fixed_pose__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetPinholeRigFixedPosePointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_num_. Use Setpinhole_rig_fixed_poseNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPosePointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPosePointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_num_. Use Setpinhole_rig_fixed_poseNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__pinhole_rig_fixed_pose__args__point__idx_shared_,
+                num);
+}
+void GraphSolver::SetPinholeRigFixedPosePixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__pinhole_rig_fixed_pose__args__pixel__data_,
+                            pinhole_rig_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPosePixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_num_max_");
+  }
+  ConstPixelStackedToCaspar(data,
+                            facs__pinhole_rig_fixed_pose__args__pixel__data_,
+                            pinhole_rig_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPosePoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePoseStackedToCaspar(
+      marker__scratch_inout_, facs__pinhole_rig_fixed_pose__args__pose__data_,
+      pinhole_rig_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPosePoseDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_num_max_");
+  }
+  ConstPinholePoseStackedToCaspar(
+      data, facs__pinhole_rig_fixed_pose__args__pose__data_,
+      pinhole_rig_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPoseFixedPointNum(const size_t num) {
+  if (num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  pinhole_rig_fixed_pose_fixed_point_num_ = num;
+}
+void GraphSolver::SetPinholeRigFixedPoseFixedPointSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_fixed_point_num_. Use "
+        "Setpinhole_rig_fixed_pose_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPoseFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigFixedPoseFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_fixed_point_num_. Use "
+        "Setpinhole_rig_fixed_pose_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetPinholeRigFixedPoseFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_fixed_point_num_. Use "
+        "Setpinhole_rig_fixed_pose_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigFixedPoseFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPoseFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_fixed_pose_fixed_point_num_. Use "
+        "Setpinhole_rig_fixed_pose_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__calib__idx_shared_, num);
+}
+void GraphSolver::SetPinholeRigFixedPoseFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPoseFixedPointPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__pinhole_rig_fixed_pose_fixed_point__args__pixel__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPoseFixedPointPoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__pose__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPoseFixedPointPoseDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPinholePoseStackedToCaspar(
+      data, facs__pinhole_rig_fixed_pose_fixed_point__args__pose__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigFixedPoseFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_fixed_pose_fixed_point__args__point__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetPinholeRigFixedPoseFixedPointPointDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > pinhole_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__pinhole_rig_fixed_pose_fixed_point__args__point__data_,
+      pinhole_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigNum(const size_t num) {
+  if (num > opencv_fisheye_rig_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > opencv_fisheye_rig_num_max_");
+  }
+  opencv_fisheye_rig_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeRigPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__opencv_fisheye_rig__args__pose__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_rig__args__sensor_from_rig__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__opencv_fisheye_rig__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigPointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigPointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_num_. Use Setopencv_fisheye_rigNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__opencv_fisheye_rig__args__point__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__opencv_fisheye_rig__args__pixel__data_,
+                            opencv_fisheye_rig_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_num_max_");
+  }
+  ConstPixelStackedToCaspar(data, facs__opencv_fisheye_rig__args__pixel__data_,
+                            opencv_fisheye_rig_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPointNum(const size_t num) {
+  if (num > opencv_fisheye_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > opencv_fisheye_rig_fixed_point_num_max_");
+  }
+  opencv_fisheye_rig_fixed_point_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPointPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_rig_fixed_point__args__pose__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPointSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPointSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_rig_fixed_point__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPointPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPointPointDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPoseNum(const size_t num) {
+  if (num > opencv_fisheye_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > opencv_fisheye_rig_fixed_pose_num_max_");
+  }
+  opencv_fisheye_rig_fixed_pose_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPoseSensorFromRigIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_num_. Use "
+        "Setopencv_fisheye_rig_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPoseSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPoseSensorFromRigIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_num_. Use "
+        "Setopencv_fisheye_rig_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_fixed_pose__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPoseCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_num_. Use "
+        "Setopencv_fisheye_rig_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPoseCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPoseCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_num_. Use "
+        "Setopencv_fisheye_rig_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_rig_fixed_pose__args__calib__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPosePointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_num_. Use "
+        "Setopencv_fisheye_rig_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPosePointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPosePointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_num_. Use "
+        "Setopencv_fisheye_rig_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_rig_fixed_pose__args__point__idx_shared_,
+                num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPosePixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPosePixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_pose_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_pose__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPosePoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_pose__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPosePoseDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_rig_fixed_pose_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_pose__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPoseFixedPointNum(const size_t num) {
+  if (num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  opencv_fisheye_rig_fixed_pose_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPoseFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPoseFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigFixedPoseFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeRigFixedPoseFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_fixed_pose_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_fixed_pose_fixed_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__calib__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigFixedPoseFixedPointPoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigFixedPoseFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__opencv_fisheye_rig_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_rig_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigSplitFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > simple_radial_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > simple_radial_rig_split_fixed_principal_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_principal_point_num_ = num;
+}
+void GraphSolver::SetSimpleRadialRigSplitFixedPrincipalPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > simple_radial_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::SetSimpleRadialRigSplitFixedPrincipalPointFixedPointNum(
+    const size_t num) {
+  if (num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_pose_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != simple_radial_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setsimple_radial_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialPoseStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPoseStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialPoseStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "simple_radial_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_. Use "
+        "Setsimple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPoseStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialFocalAndExtraStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstSimpleRadialPrincipalPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetSimpleRadialRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointNum(const size_t num) {
+  if (num > pinhole_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > pinhole_rig_split_fixed_principal_point_num_max_");
+  }
+  pinhole_rig_split_fixed_principal_point_num_ = num;
+}
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointFocalIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointFocalIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointFocalIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point__args__focal__idx_shared_,
+      num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointPointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointPointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__pinhole_rig_split_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > pinhole_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPrincipalPointFixedPointNum(
+    const size_t num) {
+  if (num > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  pinhole_rig_split_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointFocalIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPrincipalPointFixedPointFocalIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointFocalIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setpinhole_rig_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPoseFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  pinhole_rig_split_fixed_pose_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFocalIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedPrincipalPointFocalIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFocalIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__focal__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstPinholePoseStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointNum(
+    const size_t num) {
+  if (num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointFocalIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointFocalIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointFocalIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPinholePoseStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetPinholeRigSplitFixedFocalFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  pinhole_rig_split_fixed_focal_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_focal_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_focal_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedFocalFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_focal_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_focal_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_focal_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_focal_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedFocalFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_focal_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_focal_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != pinhole_rig_split_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_focal_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_focal_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedFocalFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != pinhole_rig_split_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != pinhole_rig_split_fixed_focal_fixed_principal_point_num_. Use "
+        "Setpinhole_rig_split_fixed_focal_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFocalDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholeFocalStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFocalDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  ConstPinholeFocalStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointNum(
+    const size_t num) {
+  if (num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_. Use "
+                             "Setpinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointFocalDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholeFocalStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointFocalDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPinholeFocalStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedFocalFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_focal_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointNum(
+    const size_t num) {
+  if (num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_. "
+        "Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_. "
+        "Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_. "
+        "Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_. "
+        "Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstPinholePoseStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFocalDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholeFocalStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFocalDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstPinholeFocalStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_"
+        "point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_"
+        "point_num_. Use "
+        "Setpinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pixel__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPinholePoseStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__pose__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointFocalDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholeFocalStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointFocalDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPinholeFocalStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__focal__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPinholePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPinholePrincipalPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetPinholeRigSplitFixedPoseFixedFocalFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "pinhole_rig_split_fixed_pose_fixed_focal_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point__args__point__data_,
+      pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigSplitFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > opencv_fisheye_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_rig_split_fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_split_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_rig_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_rig_split_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointNum(
+    const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_principal_point_fixed_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointNum(
+    const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_. "
+        "Use Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_pointNum "
+        "before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_rig_split_fixed_pose_fixed_focal_"
+                             "and_extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_. Use "
+        "Setopencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointNum(
+    const size_t num) {
+  if (num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_"
+        ". Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_"
+        ". Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_"
+        ". Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_"
+        ". Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_"
+        ". Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_"
+        ". Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 10 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 10 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_focal_and_extra_"
+                             "fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVPoseStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 10 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_rig_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_. Use "
+        "Setfull_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstFullOpenCVPoseStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 10 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvRigSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > "
+        "full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
 
 size_t GraphSolver::get_nbytes() {
   size_t offset = 0;
@@ -18704,6 +34499,9 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 8 * FullOpenCVPose_num_, 4);
   increment_offset<float>(offset, 8 * FullOpenCVPose_num_, 4);
   increment_offset<float>(offset, 8 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * FullOpenCVSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * FullOpenCVSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
@@ -18716,6 +34514,9 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
@@ -18728,6 +34529,9 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 8 * PinholeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * PinholeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
@@ -18743,6 +34547,9 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 8 * SimpleRadialSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * SimpleRadialSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 8 * SimpleRadialSensorFromRig_num_, 4);
   increment_offset<SharedIndex>(offset, 1 * simple_radial_num_, 4);
   increment_offset<float>(offset, 8 * simple_radial_num_, 4);
   increment_offset<SharedIndex>(offset, 1 * simple_radial_num_, 4);
@@ -19427,20 +35234,691 @@ size_t GraphSolver::get_nbytes() {
       offset,
       2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
       4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_fixed_point_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_fixed_point_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_fixed_point_num_,
+                                4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 4 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_fixed_pose_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_fixed_pose_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * simple_radial_rig_fixed_pose_num_,
+                                4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 8 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          8 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          4 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 4 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 8 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(offset,
+                                1 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset,
+                                1 * pinhole_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<float>(offset, 8 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<float>(offset, 4 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_fixed_point_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_fixed_point_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_fixed_point_num_,
+                                4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 4 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_fixed_pose_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_fixed_pose_num_,
+                                4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_rig_fixed_pose_num_,
+                                4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 8 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 4 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      4 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 8 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 4 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 8 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
   at_least = std::max(
       at_least,
       offset + std::max({7 * FullOpenCVPose_num_max_,
+                         7 * FullOpenCVSensorFromRig_num_max_,
                          8 * OpenCVFisheyeCalib_num_max_,
                          6 * OpenCVFisheyeFocalAndExtra_num_max_,
                          7 * OpenCVFisheyePose_num_max_,
                          2 * OpenCVFisheyePrincipalPoint_num_max_,
+                         7 * OpenCVFisheyeSensorFromRig_num_max_,
                          4 * PinholeCalib_num_max_, 2 * PinholeFocal_num_max_,
                          7 * PinholePose_num_max_,
-                         2 * PinholePrincipalPoint_num_max_, 3 * Point_num_max_,
+                         2 * PinholePrincipalPoint_num_max_,
+                         7 * PinholeSensorFromRig_num_max_, 3 * Point_num_max_,
                          4 * SimpleRadialCalib_num_max_,
                          2 * SimpleRadialFocalAndExtra_num_max_,
                          7 * SimpleRadialPose_num_max_,
-                         2 * SimpleRadialPrincipalPoint_num_max_}) *
+                         2 * SimpleRadialPrincipalPoint_num_max_,
+                         7 * SimpleRadialSensorFromRig_num_max_}) *
                    sizeof(float));
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * simple_radial_num_, 4);
@@ -19558,6 +36036,117 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(
       offset,
       2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset,
+                          2 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(offset,
+                          2 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
       4);
   increment_offset<float>(offset, 12 * simple_radial_num_, 4);
   increment_offset<float>(offset, 4 * simple_radial_num_, 4);
@@ -19757,7 +36346,291 @@ size_t GraphSolver::get_nbytes() {
       offset,
       6 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
       4);
+  increment_offset<float>(offset, 12 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 12 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 4 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 6 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 12 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 12 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 4 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 12 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 4 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 6 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<float>(
+      offset, 12 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          4 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 12 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 10 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 6 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 12 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 10 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 10 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 6 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 10 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 10 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 6 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 10 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 10 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 6 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 10 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 12 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 12 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 4 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 6 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      4 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 4 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 6 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(offset,
+                          12 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(offset,
+                          10 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(offset,
+                          6 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 12 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 10 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 10 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 6 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      10 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 12 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 10 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 6 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 10 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      10 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      10 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -19767,6 +36640,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
@@ -19774,6 +36649,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -19785,7 +36662,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -19795,6 +36676,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
@@ -19802,6 +36685,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -19813,7 +36698,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -19823,6 +36712,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
@@ -19830,6 +36721,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -19841,73 +36734,93 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * SimpleRadialPose_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 1);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * SimpleRadialPose_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * SimpleRadialPose_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 6 * SimpleRadialPose_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
   increment_offset<float>(offset, 16 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 16 * FullOpenCVSensorFromRig_num_, 4);
   increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 28 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
@@ -19916,6 +36829,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 16 * OpenCVFisheyePose_num_, 4);
   increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 1 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 16 * OpenCVFisheyeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 6 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
@@ -19924,6 +36839,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 16 * PinholePose_num_, 4);
   increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 1 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * PinholeSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 16 * PinholeSensorFromRig_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * Point_num_, 4);
   increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
@@ -19934,6 +36851,8 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 16 * SimpleRadialPose_num_, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 1 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialSensorFromRig_num_, 4);
+  increment_offset<float>(offset, 16 * SimpleRadialSensorFromRig_num_, 4);
   increment_offset<float>(offset, 0 * 0, 1);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * simple_radial_num_, 4);
@@ -20051,6 +36970,117 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(
       offset,
       2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_num_, 4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * simple_radial_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset,
+                          2 * simple_radial_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * pinhole_rig_fixed_pose_fixed_point_num_,
+                          4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_rig_fixed_pose_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * simple_radial_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(offset,
+                          2 * pinhole_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * pinhole_rig_split_fixed_focal_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * pinhole_rig_split_fixed_pose_fixed_focal_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_rig_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_rig_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
       4);
   increment_offset<float>(offset, 0 * 0, 1);
   increment_offset<float>(offset, 1 * 1, 1);
