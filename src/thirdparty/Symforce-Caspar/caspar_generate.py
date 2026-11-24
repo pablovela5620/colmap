@@ -23,6 +23,7 @@ import symforce.symbolic as sf  # noqa: E402
 from symforce import typing as T  # noqa: E402
 from symforce.caspar import CasparLibrary  # noqa: E402
 from symforce.caspar import memory as mem  # noqa: E402
+from symforce.caspar.code_generation import factor as _factor_module  # noqa: E402
 from symforce.caspar.memory.accessors import Common  # noqa: E402
 
 
@@ -71,6 +72,78 @@ def _add_sum_write_template(self: mem.AddSum, idx: int) -> str:
 
 # `WriteSum` inherits `write_template` from `AddSum`, so both are covered.
 mem.AddSum.write_template = _add_sum_write_template
+
+
+# ---------------------------------------------------------------------------
+# Generator change: no shared `_local` buffer for the residual sum of factors
+# with four tunable nodes.
+#
+# A factor kernel's static shared memory is its largest accessor buffer
+# (`inout_shared`, 16 KB at 1024 threads) plus one SharedIndex array per
+# tunable node (8 B x 1024 = 8 KB each) plus, for `AddSum` outputs, a
+# `__shared__ float <name>_local[dim]` that only carries the block's sum from
+# `SumStore` to `SumFlushFinal`.  With four tunable nodes (pose,
+# sensor_from_rig, calib, point: the rig factors that refine intrinsics) the
+# score and res_jac_first kernels need 16 KB + 32 KB + 4 B, 4 bytes over the
+# 48 KB static limit.  The block size cannot simply shrink: SharedIndices
+# groups the indices of every factor in 1024-thread blocks.
+#
+# For those factors only, `AddSumDirect` reduces exactly as `SumStore` does
+# (warp sums into `inout_shared`, then warp 0) and has thread 0 add the block
+# total to global memory itself, the one atomicAdd per block that
+# `SumFlushFinal` did, so the `_local` buffer goes.  Every other kernel is
+# generated as before.
+class AddSumDirect(mem.AddSum):
+    """`AddSum` whose block total goes straight to global memory."""
+
+    def write_template(self, idx: int) -> str:
+        common: Common = Common(self, idx)
+        if common.dim != 1:
+            raise NotImplementedError("AddSumDirect sums scalars only")
+        t = common.storage_t
+        return f"""
+    }}}};
+    {{{{
+      auto group = cg::tiled_partition<32>(cg::this_thread_block());
+      __syncthreads();
+      {t} tot = cg::reduce(group, global_thread_idx < problem_size ? {{arg_0}} : static_cast<{t}>(0), cg::plus<{t}>());
+      if (group.thread_rank() == 0) {{{{
+        (({common.SharedT}*)inout_shared)[group.meta_group_rank()] = tot;
+      }}}}
+      __syncthreads();
+      if (group.meta_group_rank() == 0) {{{{
+        tot = cg::reduce(group, (({common.SharedT}*)inout_shared)[group.thread_rank()], cg::plus<{t}>());
+        if (group.thread_rank() == 0) {{{{
+          atomicAdd(&{self.name}[{self.chunk_indices[idx][0]}], tot);
+        }}}}
+      }}}}
+    }}}}
+    if (global_thread_idx < problem_size) {{{{
+    """.strip()
+
+    def pre_calc_code(self) -> str:  # noqa: PLR6301
+        return ""
+
+    def post_calc_code(self) -> str:  # noqa: PLR6301
+        return ""
+
+
+_FOUR_TUNABLE_NODES = 4
+_factor_make_kernels = _factor_module.Factor.make_kernels
+
+
+def _make_kernels_shared_budget(self: Any) -> Any:
+    """Build a factor's kernels, with AddSumDirect for four tunable nodes."""
+    if len(self.node_arg_types) < _FOUR_TUNABLE_NODES:
+        return _factor_make_kernels(self)
+    _factor_module.AddSum = AddSumDirect
+    try:
+        return _factor_make_kernels(self)
+    finally:
+        _factor_module.AddSum = mem.AddSum
+
+
+_factor_module.Factor.make_kernels = _make_kernels_shared_budget
 
 
 # Point and ConstPoint are shared across camera models so that different
@@ -269,13 +342,37 @@ class ConstOpenCVFisheyeSensorFromRig(sf.Pose3):
     pass
 
 
+# Tunable sensor_from_rig for the "rig" factors (refine_sensor_from_rig=true):
+# one node per non-reference sensor of a rig, shared by every observation of
+# that sensor, so the rig extrinsic is refined jointly with poses, points and
+# intrinsics.  One type per model, like the Pose nodes, so that factors of
+# different models are never batched together.  The reference sensor keeps the
+# non-rig factors (identity sensor_from_rig): it fixes the rig's gauge.
+class SimpleRadialSensorFromRig(sf.Pose3):
+    pass
+
+
+class PinholeSensorFromRig(sf.Pose3):
+    pass
+
+
+class OpenCVFisheyeSensorFromRig(sf.Pose3):
+    pass
+
+
+class FullOpenCVSensorFromRig(sf.Pose3):
+    pass
+
+
 def _make_variant(
     core_fn: Callable[..., Any],
     name: str,
     base_params: list[str],
     hints: dict[str, Any],
     fixed: dict[str, Any],
+    overrides: dict[str, Any] | None = None,
 ) -> Callable[..., Any]:
+    hints = {**hints, **(overrides or {})}
     new_hints = {}
     for p in base_params:
         if p in fixed:
@@ -342,6 +439,49 @@ def register_camera_model(
             caslib.add_factor(
                 _make_variant(core_fn, name, base_params, hints, fixed)
             )
+
+
+def register_rig_variants(
+    caslib: CasparLibrary,
+    model_name: str,
+    core_fn: Callable[..., Any],
+    sensor_from_rig_type: type,
+    fixable_params: dict[str, Any],
+    calib_fixed_sets: list[tuple[str, ...]],
+) -> None:
+    """Register the factors with a tunable sensor_from_rig.
+
+    Every combination of {pose, point} fixed/tunable is registered for each
+    calibration state in `calib_fixed_sets` (the calib parameters held
+    constant: () for a tunable merged calib, ("principal_point",) for focal and
+    extra only, both split groups for a calibrated camera).  Names follow
+    register_camera_model with "_rig" after the model name, e.g.
+    `opencv_fisheye_rig_split_fixed_pose_fixed_principal_point`.
+    """
+    hints = get_type_hints(core_fn, include_extras=True)
+    base_params = list(inspect.signature(core_fn).parameters.keys())
+    overrides = {
+        "sensor_from_rig": Annotated[sensor_from_rig_type, mem.TunableShared]
+    }
+    fixable_items = list(fixable_params.items())
+    for calib_fixed in calib_fixed_sets:
+        for fix_pose in (False, True):
+            for fix_point in (False, True):
+                fixed_names = set(calib_fixed)
+                if fix_pose:
+                    fixed_names.add("pose")
+                if fix_point:
+                    fixed_names.add("point")
+                fixed = {p: t for p, t in fixable_items if p in fixed_names}
+                suffix = "_".join(
+                    f"fixed_{p}" for p, _ in fixable_items if p in fixed
+                )
+                name = f"{model_name}_{suffix}" if suffix else model_name
+                caslib.add_factor(
+                    _make_variant(
+                        core_fn, name, base_params, hints, fixed, overrides
+                    )
+                )
 
 
 # --- Camera models ---
@@ -620,6 +760,28 @@ def full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point(
     )
 
 
+def full_opencv_split_core(
+    pose: T.Annotated[FullOpenCVPose, mem.TunableShared],
+    sensor_from_rig: T.Annotated[
+        ConstFullOpenCVSensorFromRig, mem.ConstantSequential
+    ],
+    focal_and_extra: T.Annotated[
+        ConstFullOpenCVFocalAndExtra, mem.ConstantSequential
+    ],
+    principal_point: T.Annotated[
+        ConstFullOpenCVPrincipalPoint, mem.ConstantSequential
+    ],
+    point: T.Annotated[Point, mem.TunableShared],
+    pixel: T.Annotated[ConstPixel, mem.ConstantSequential],
+) -> sf.V2:
+    """FULL_OPENCV residual, the core of the fixed-calib rig factors."""
+    cam_T_world = sensor_from_rig * pose
+    return (
+        full_opencv_project(cam_T_world * point, focal_and_extra, principal_point)
+        - pixel
+    )
+
+
 dtype = mem.DType.DOUBLE if precision == "f64" else mem.DType.FLOAT
 caslib = CasparLibrary(name="caspar_lib", dtype=dtype)
 
@@ -745,6 +907,74 @@ register_camera_model(
 caslib.add_factor(full_opencv_split_fixed_focal_and_extra_fixed_principal_point)
 caslib.add_factor(
     full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point
+)
+
+# Rig factors (refine_sensor_from_rig=true), registered after every existing
+# factor so that the factor-count arguments of the GraphSolver constructor keep
+# their order and the rig counts follow them.  Calibration states: the merged
+# calib (all intrinsics refined), focal and extra only (COLMAP's default
+# refine_principal_point=false) and a calibrated camera.  Principal point only
+# is not generated (the adapter fails loudly on it).
+register_rig_variants(
+    caslib,
+    "simple_radial_rig",
+    simple_radial_core,
+    SimpleRadialSensorFromRig,
+    FIXABLE_SIMPLE_RADIAL,
+    [()],
+)
+register_rig_variants(
+    caslib,
+    "pinhole_rig",
+    pinhole_core,
+    PinholeSensorFromRig,
+    FIXABLE_PINHOLE,
+    [()],
+)
+register_rig_variants(
+    caslib,
+    "opencv_fisheye_rig",
+    opencv_fisheye_core,
+    OpenCVFisheyeSensorFromRig,
+    FIXABLE_OPENCV_FISHEYE,
+    [()],
+)
+register_rig_variants(
+    caslib,
+    "simple_radial_rig_split",
+    simple_radial_split_core,
+    SimpleRadialSensorFromRig,
+    FIXABLE_SIMPLE_RADIAL_SPLIT,
+    [("principal_point",), ("focal_and_extra", "principal_point")],
+)
+register_rig_variants(
+    caslib,
+    "pinhole_rig_split",
+    pinhole_split_core,
+    PinholeSensorFromRig,
+    FIXABLE_PINHOLE_SPLIT,
+    [("principal_point",), ("focal", "principal_point")],
+)
+register_rig_variants(
+    caslib,
+    "opencv_fisheye_rig_split",
+    opencv_fisheye_split_core,
+    OpenCVFisheyeSensorFromRig,
+    FIXABLE_OPENCV_FISHEYE_SPLIT,
+    [("principal_point",), ("focal_and_extra", "principal_point")],
+)
+register_rig_variants(
+    caslib,
+    "full_opencv_rig_split",
+    full_opencv_split_core,
+    FullOpenCVSensorFromRig,
+    {
+        "pose": ConstFullOpenCVPose,
+        "focal_and_extra": ConstFullOpenCVFocalAndExtra,
+        "principal_point": ConstFullOpenCVPrincipalPoint,
+        "point": ConstPoint,
+    },
+    [("focal_and_extra", "principal_point")],
 )
 
 out_dir = Path(f"{sys.argv[1]}")
