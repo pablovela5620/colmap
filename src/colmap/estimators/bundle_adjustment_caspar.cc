@@ -162,7 +162,23 @@ class CasparBundleAdjuster : public BundleAdjuster {
     for (const image_t image_id : config_.Images()) {
       const Image& image = reconstruction_.Image(image_id);
       const Camera& camera = reconstruction_.Camera(image.CameraId());
-      frame_to_model.emplace(image.FrameId(), camera.model_id);
+      const auto [it, inserted] =
+          frame_to_model.emplace(image.FrameId(), camera.model_id);
+      // Pose nodes are per camera model, so a frame whose images use two
+      // models gets two unlinked rig_from_world nodes.
+      if (!inserted && it->second != camera.model_id &&
+          IsPoseVariable(image.FrameId())) {
+        if (options_.refine_sensor_from_rig) {
+          LOG(FATAL_THROW)
+              << "Frame " << image.FrameId()
+              << " mixes camera models; CASPAR keeps one pose per model, so "
+                 "refine_sensor_from_rig would refine unlinked poses. Use one "
+                 "camera model per rig or the Ceres BA.";
+        }
+        LOG(WARNING) << "Frame " << image.FrameId()
+                     << " mixes camera models; CASPAR refines one "
+                        "rig_from_world per model, not linked across them.";
+      }
     }
     for (const auto& [frame_id, model_id] : frame_to_model) {
       GetOrCreatePose(frame_id, model_id);
