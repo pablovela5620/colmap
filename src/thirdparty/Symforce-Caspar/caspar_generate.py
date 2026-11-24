@@ -798,16 +798,17 @@ caslib = CasparLibrary(name="caspar_lib", dtype=dtype)
 # Limitations:
 #   - constant_rig_from_world_rotation not supported (needs separate pose
 #     rotation/translation sub-nodes)
-#   - refine_sensor_from_rig=true not supported (tunable sensor_from_rig would
-#     need a second Pose3 node, likely overflowing the 48 KB limit without
-#     splitting Pose3 into rotation/translation sub-nodes)
+#   - refine_sensor_from_rig=true uses the rig factors registered at the end
+#     (tunable SensorFromRig node); principal point refined alone with a
+#     refined rig is not generated, FULL_OPENCV has fixed-calib rig factors only
 #   - refine_focal_length != refine_extra_params not supported (observations
 #     skipped with a warning because the merged focal_and_extra node
 #     cannot be split)
 #
-# sensor_from_rig is always present as a ConstantShared parameter. For single-
-# camera datasets the host passes identity, making it a no-op. For multi-camera
-# rigs it carries the per-sensor extrinsic calibration.
+# In the non-rig factors sensor_from_rig is constant sequential data. For
+# single-camera datasets and reference sensors the host passes identity, making
+# it a no-op. For multi-camera rigs it carries the per-sensor extrinsic
+# calibration when it is not refined.
 
 FIXABLE_SIMPLE_RADIAL = {
     "pose": ConstSimpleRadialPose,

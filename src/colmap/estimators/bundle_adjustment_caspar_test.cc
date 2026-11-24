@@ -4,6 +4,7 @@
 
 #include "colmap/estimators/bundle_adjustment_ceres.h"
 #include "colmap/geometry/rigid3_matchers.h"
+#include "colmap/math/math.h"
 #include "colmap/scene/reconstruction_matchers.h"
 #include "colmap/scene/synthetic.h"
 #include "colmap/sensor/models.h"
@@ -60,7 +61,68 @@ constexpr double kConstantPoseVarEps = 1e-9;
 namespace colmap {
 namespace {
 
-TEST(DefaultBundleAdjuster, RigThrowsErrorOnVariableSensorFromRig) {
+TEST(DefaultBundleAdjuster, RigVariableSensorFromRigMatchesCeres) {
+  Reconstruction gt_reconstruction;
+  SyntheticDatasetOptions synthetic_dataset_options;
+  synthetic_dataset_options.num_rigs = 1;
+  synthetic_dataset_options.num_cameras_per_rig = 2;
+  synthetic_dataset_options.num_frames_per_rig = 10;
+  synthetic_dataset_options.num_points3D = 200;
+  synthetic_dataset_options.sensor_from_rig_rotation_stddev = 30.0;
+  synthetic_dataset_options.sensor_from_rig_translation_stddev = 0.3;
+  SynthesizeDataset(synthetic_dataset_options, &gt_reconstruction);
+
+  Reconstruction reconstruction = gt_reconstruction;
+  SyntheticNoiseOptions synthetic_noise_options;
+  synthetic_noise_options.point2D_stddev = 0.5;
+  synthetic_noise_options.point3D_stddev = 0.05;
+  synthetic_noise_options.rig_from_world_rotation_stddev = 0.3;
+  synthetic_noise_options.rig_from_world_translation_stddev = 0.05;
+  SynthesizeNoise(synthetic_noise_options, &reconstruction);
+  // Perturb the non-reference sensor_from_rig by 2 deg and 3 cm.
+  Rig& rig = reconstruction.Rig(reconstruction.Rigs().begin()->first);
+  for (auto& [sensor_id, sensor_from_rig] : rig.NonRefSensors()) {
+    sensor_from_rig->rotation() =
+        Eigen::Quaterniond(Eigen::AngleAxisd(DegToRad(2.0),
+                                             Eigen::Vector3d::UnitX())) *
+        sensor_from_rig->rotation();
+    sensor_from_rig->translation() += Eigen::Vector3d(0.03, 0, 0);
+  }
+
+  BundleAdjustmentConfig config;
+  for (const image_t image_id : reconstruction.RegImageIds()) {
+    config.AddImage(image_id);
+  }
+  config.FixGauge(BundleAdjustmentGauge::THREE_POINTS);
+  BundleAdjustmentOptions options;
+  options.refine_sensor_from_rig = true;
+
+  Reconstruction reconstruction_ceres = reconstruction;
+  Reconstruction reconstruction_caspar = reconstruction;
+  ASSERT_NE(CreateDefaultCeresBundleAdjuster(options, config, reconstruction_ceres)
+                ->Solve()
+                ->termination_type,
+            BundleAdjustmentTerminationType::FAILURE);
+  ASSERT_NE(
+      CreateDefaultCasparBundleAdjuster(options, config, reconstruction_caspar)
+          ->Solve()
+          ->termination_type,
+      BundleAdjustmentTerminationType::FAILURE);
+
+  const Rig& rig_ceres = reconstruction_ceres.Rig(rig.RigId());
+  const Rig& rig_caspar = reconstruction_caspar.Rig(rig.RigId());
+  for (const auto& [sensor_id, sensor_from_rig] : rig_ceres.NonRefSensors()) {
+    EXPECT_THAT(rig_caspar.SensorFromRig(sensor_id),
+                Rigid3dNear(*sensor_from_rig, /*rtol=*/1e-3, /*ttol=*/1e-3));
+    EXPECT_THAT(rig_caspar.SensorFromRig(sensor_id),
+                Rigid3dNear(gt_reconstruction.Rig(rig.RigId())
+                                .SensorFromRig(sensor_id),
+                            /*rtol=*/1e-2,
+                            /*ttol=*/1e-2));
+  }
+}
+
+TEST(DefaultBundleAdjuster, RigVariableSensorFromRigPrincipalPointOnlyThrows) {
   Reconstruction reconstruction;
   SyntheticDatasetOptions synthetic_dataset_options;
   synthetic_dataset_options.num_rigs = 1;
@@ -69,8 +131,11 @@ TEST(DefaultBundleAdjuster, RigThrowsErrorOnVariableSensorFromRig) {
   synthetic_dataset_options.num_points3D = 200;
   SynthesizeDataset(synthetic_dataset_options, &reconstruction);
   BundleAdjustmentOptions options;
+  options.refine_sensor_from_rig = true;
+  options.refine_focal_length = false;
+  options.refine_extra_params = false;
+  options.refine_principal_point = true;  // No generated rig factor.
   BundleAdjustmentConfig config;
-  options.refine_sensor_from_rig = true;  // Not supported yet
   for (const image_t image_id : reconstruction.RegImageIds()) {
     config.AddImage(image_id);
   }

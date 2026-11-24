@@ -27,6 +27,7 @@ class CasparBundleAdjuster : public BundleAdjuster {
     VLOG(2) << "Creating Caspar bundle adjuster";
 
     LogUnsupportedOptions();
+    FindRigsWithRefSensor();
     BuildObservationCounts();
     FixGauge();
     BuildFactors();
@@ -41,6 +42,30 @@ class CasparBundleAdjuster : public BundleAdjuster {
              "The option will be ignored and eligible rig rotations will be "
              "refined.";
     }
+  }
+
+  // As in the Ceres BA: a rig's sensor_from_rig can be refined only when its
+  // reference sensor has an image in the problem; otherwise the relative
+  // poses are not constrained.
+  void FindRigsWithRefSensor() {
+    for (const image_t image_id : config_.Images()) {
+      const Image& image = reconstruction_.Image(image_id);
+      if (image.IsRefInFrame()) {
+        rigs_with_ref_sensor_.insert(image.FramePtr()->RigId());
+      }
+    }
+  }
+
+  // The reference sensor's sensor_from_rig is the identity (the rig's gauge)
+  // and is never a node.
+  bool IsSensorFromRigVariable(const Image& image) const {
+    if (!options_.refine_sensor_from_rig || image.IsRefInFrame()) {
+      return false;
+    }
+    const Frame& frame = *image.FramePtr();
+    return frame.HasRigPtr() &&
+           !config_.HasConstantSensorFromRigPose(image.DataId().sensor_id) &&
+           rigs_with_ref_sensor_.count(frame.RigId()) > 0;
   }
 
   ICasparModelAdapter* GetAdapter(const CameraModelId model_id) {
@@ -202,16 +227,8 @@ class CasparBundleAdjuster : public BundleAdjuster {
       }
       if (!adapter) continue;
 
-      if (options_.refine_sensor_from_rig) {
-        const Frame& frame = *image.FramePtr();
-        if (frame.HasRigPtr() && !image.IsRefInFrame()) {
-          LOG(FATAL_THROW)
-              << "Camera " << camera_id
-              << ": refine_sensor_from_rig=true is not supported by CASPAR. "
-                 "Set refine_sensor_from_rig=false or use the Ceres BA.";
-        }
-      }
       const bool pose_var = IsPoseVariable(image.FrameId());
+      const bool sensor_from_rig_var = IsSensorFromRigVariable(image);
 
       for (const Point2D& point2D : image.Points2D()) {
         if (!point2D.HasPoint3D() ||
@@ -224,6 +241,7 @@ class CasparBundleAdjuster : public BundleAdjuster {
                       point2D,
                       reconstruction_.Point3D(point2D.point3D_id),
                       pose_var,
+                      sensor_from_rig_var,
                       focal_and_extra,
                       principal_point_var,
                       calib_idx,
@@ -267,15 +285,8 @@ class CasparBundleAdjuster : public BundleAdjuster {
       // observations.
       frames_from_outside_config_.insert(image.FrameId());
       cameras_from_outside_config_.insert(camera.camera_id);
-      if (options_.refine_sensor_from_rig) {
-        const Frame& frame = *image.FramePtr();
-        if (frame.HasRigPtr() && !image.IsRefInFrame()) {
-          LOG(FATAL_THROW)
-              << "Camera " << camera.camera_id
-              << ": refine_sensor_from_rig=true is not supported by CASPAR. "
-                 "Set refine_sensor_from_rig=false or use the Ceres BA.";
-        }
-      }
+      // As in the Ceres BA, an observation from outside the config sees a
+      // constant cam_from_world, sensor_from_rig included.
       const Point2D& point2D = image.Point2D(track_el.point2D_idx);
       const size_t calib_idx = GetOrCreateCalibration(camera.camera_id, camera);
       AddFactorCore(image,
@@ -283,6 +294,7 @@ class CasparBundleAdjuster : public BundleAdjuster {
                     point2D,
                     point3D,
                     /*pose_var=*/false,
+                    /*sensor_from_rig_var=*/false,
                     /*focal_and_extra=*/false,
                     /*principal_point_var=*/false,
                     calib_idx,
@@ -295,6 +307,7 @@ class CasparBundleAdjuster : public BundleAdjuster {
                      const Point2D& point2D,
                      const Point3D& point3D,
                      bool pose_var,
+                     bool sensor_from_rig_var,
                      bool focal_and_extra,
                      bool principal_point_var,
                      size_t calib_idx,
@@ -302,7 +315,8 @@ class CasparBundleAdjuster : public BundleAdjuster {
     const bool point_var = IsPointVariable(point2D.point3D_id);
 
     // Skip fully-constant observations, there's nothing to optimize
-    if (!pose_var && !focal_and_extra && !principal_point_var && !point_var) {
+    if (!pose_var && !sensor_from_rig_var && !focal_and_extra &&
+        !principal_point_var && !point_var) {
       return;
     }
 
@@ -338,9 +352,20 @@ class CasparBundleAdjuster : public BundleAdjuster {
                       (static_cast<int>(principal_point_var) << 1) |
                       static_cast<int>(point_var)];
 
-    VariantData& vd = md.variants[static_cast<int>(v)];
+    VariantData& vd =
+        sensor_from_rig_var
+            ? md.rig_variants[RigVariantIndex(
+                  GetRigCalibState(camera, focal_and_extra, principal_point_var, adapter),
+                  pose_var,
+                  point_var)]
+            : md.variants[static_cast<int>(v)];
 
-    AppendPose(vd.sensor_from_rig_data, GetSensorFromRig(image));
+    if (sensor_from_rig_var) {
+      vd.sensor_from_rig_indices.push_back(
+          GetOrCreateSensorFromRig(image, camera.model_id));
+    } else {
+      AppendPose(vd.sensor_from_rig_data, GetSensorFromRig(image));
+    }
 
     if (pose_var) {
       vd.pose_indices.push_back(
@@ -435,6 +460,75 @@ class CasparBundleAdjuster : public BundleAdjuster {
       return frame.RigPtr()->SensorFromRig(image.DataId().sensor_id);
     }
     return Rigid3d{};
+  }
+
+  // The rig factors cover a merged calib, focal and extra only, and a fixed
+  // calibration (per model: SupportsRigCalibState).
+  static RigCalibState GetRigCalibState(const Camera& camera,
+                                        bool focal_and_extra,
+                                        bool principal_point_var,
+                                        const ICasparModelAdapter& adapter) {
+    RigCalibState state = RigCalibState::FIXED;
+    if (focal_and_extra && principal_point_var) {
+      state = RigCalibState::MERGED;
+    } else if (focal_and_extra) {
+      state = RigCalibState::FOCAL_AND_EXTRA;
+    } else if (principal_point_var) {
+      LOG(FATAL_THROW) << "Camera " << camera.camera_id
+                       << ": refine_sensor_from_rig with only the principal "
+                          "point refined is not supported by CASPAR. Use the "
+                          "Ceres BA.";
+    }
+    if (!adapter.SupportsRigCalibState(state)) {
+      LOG(FATAL_THROW) << "Camera " << camera.camera_id << " ("
+                       << camera.ModelName()
+                       << "): refine_sensor_from_rig with refined intrinsics "
+                          "is not supported by CASPAR for this model. Fix "
+                          "the intrinsics or use the Ceres BA.";
+    }
+    return state;
+  }
+
+  // One SensorFromRig node per (rig, non-reference sensor), per model.
+  size_t GetOrCreateSensorFromRig(const Image& image,
+                                  const CameraModelId model_id) {
+    const Frame& frame = *image.FramePtr();
+    const std::pair<rig_t, sensor_t> key(frame.RigId(),
+                                         image.DataId().sensor_id);
+    auto& index = sensor_from_rig_index_per_model_[model_id];
+    const size_t next = index.size();
+    auto [it, inserted] = index.try_emplace(key, next);
+    if (inserted) {
+      sensor_from_rig_keys_per_model_[model_id].push_back(key);
+      Rigid3d sensor_from_rig = frame.RigPtr()->SensorFromRig(key.second);
+      sensor_from_rig.rotation().normalize();
+      AppendPose(sensor_from_rig_data_per_model_[model_id], sensor_from_rig);
+    }
+    return it->second;
+  }
+
+  size_t NumSensorFromRigs(const CameraModelId model_id) const {
+    const auto it = sensor_from_rig_keys_per_model_.find(model_id);
+    return it != sensor_from_rig_keys_per_model_.end() ? it->second.size()
+                                                       : 0;
+  }
+
+  // Merged Calib nodes exist when a factor tunes both intrinsic groups.
+  static bool HasMergedCalibFactors(const ModelData& md) {
+    for (const FactorVariant v : {FactorVariant::BASE,
+                                  FactorVariant::FIXED_POSE,
+                                  FactorVariant::FIXED_POINT,
+                                  FactorVariant::FIXED_POSE_FIXED_POINT}) {
+      if (md.variants[static_cast<int>(v)].num_factors > 0) {
+        return true;
+      }
+    }
+    for (int v = 0; v < 4; ++v) {  // RigCalibState::MERGED
+      if (md.rig_variants[v].num_factors > 0) {
+        return true;
+      }
+    }
+    return false;
   }
 
   // Calib indices are per-model: index 0 for SimpleRadial is unrelated to
@@ -631,15 +725,7 @@ class CasparBundleAdjuster : public BundleAdjuster {
             n_calib);
 
         // Set merged Calib nodes when both intrinsic groups are tunable.
-        const bool has_merged =
-            md.variants[static_cast<int>(FactorVariant::BASE)].num_factors >
-                0 ||
-            md.variants[static_cast<int>(FactorVariant::FIXED_POSE)]
-                    .num_factors > 0 ||
-            md.variants[static_cast<int>(FactorVariant::FIXED_POINT)]
-                    .num_factors > 0 ||
-            md.variants[static_cast<int>(FactorVariant::FIXED_POSE_FIXED_POINT)]
-                    .num_factors > 0;
+        const bool has_merged = HasMergedCalibFactors(md);
         if (has_merged) {
           const size_t fae_size = adapter_ptr->FocalAndExtraSize();
           const size_t pp_size = adapter_ptr->PrincipalPointSize();
@@ -670,6 +756,17 @@ class CasparBundleAdjuster : public BundleAdjuster {
               solver, static_cast<FactorVariant>(v), md.variants[v]);
         }
       }
+      if (const size_t n_sfr = NumSensorFromRigs(model_id); n_sfr > 0) {
+        VLOG(2) << "  SensorFromRig (" << static_cast<int>(model_id)
+                << "): " << n_sfr;
+        adapter_ptr->SetSensorFromRigNodes(
+            solver, sensor_from_rig_data_per_model_.at(model_id).data(), n_sfr);
+      }
+      for (int v = 0; v < CASPAR_NUM_RIG_VARIANTS; ++v) {
+        if (md.rig_variants[v].num_factors > 0) {
+          adapter_ptr->SetRigVariantFactors(solver, v, md.rig_variants[v]);
+        }
+      }
     }
     solver.finish_indices();
   }
@@ -687,6 +784,10 @@ class CasparBundleAdjuster : public BundleAdjuster {
         adapter_ptr->GetPoseNodes(
             solver, pose_data_per_model_.at(model_id).data(), n_poses);
       }
+      if (const size_t n_sfr = NumSensorFromRigs(model_id); n_sfr > 0) {
+        adapter_ptr->GetSensorFromRigNodes(
+            solver, sensor_from_rig_data_per_model_.at(model_id).data(), n_sfr);
+      }
     }
 
     for (const auto& [model_id, adapter_ptr] : adapters_) {
@@ -700,15 +801,7 @@ class CasparBundleAdjuster : public BundleAdjuster {
 
         // Split the merged Calib node back into focal_and_extra_data and
         // principal_point_data, overwriting the stale split-pool values above.
-        const bool has_merged =
-            md.variants[static_cast<int>(FactorVariant::BASE)].num_factors >
-                0 ||
-            md.variants[static_cast<int>(FactorVariant::FIXED_POSE)]
-                    .num_factors > 0 ||
-            md.variants[static_cast<int>(FactorVariant::FIXED_POINT)]
-                    .num_factors > 0 ||
-            md.variants[static_cast<int>(FactorVariant::FIXED_POSE_FIXED_POINT)]
-                    .num_factors > 0;
+        const bool has_merged = HasMergedCalibFactors(md);
         if (has_merged) {
           const size_t fae_size = adapter_ptr->FocalAndExtraSize();
           const size_t pp_size = adapter_ptr->PrincipalPointSize();
@@ -798,6 +891,23 @@ class CasparBundleAdjuster : public BundleAdjuster {
       }
     }
 
+    for (const auto& [model_id, keys] : sensor_from_rig_keys_per_model_) {
+      const auto& data = sensor_from_rig_data_per_model_.at(model_id);
+      for (size_t idx = 0; idx < keys.size(); ++idx) {
+        const auto& [rig_id, sensor_id] = keys[idx];
+        Rigid3d& sensor_from_rig =
+            reconstruction_.Rig(rig_id).SensorFromRig(sensor_id);
+        sensor_from_rig.rotation().x() = data[idx * 7 + 0];
+        sensor_from_rig.rotation().y() = data[idx * 7 + 1];
+        sensor_from_rig.rotation().z() = data[idx * 7 + 2];
+        sensor_from_rig.rotation().w() = data[idx * 7 + 3];
+        sensor_from_rig.translation().x() = data[idx * 7 + 4];
+        sensor_from_rig.translation().y() = data[idx * 7 + 5];
+        sensor_from_rig.translation().z() = data[idx * 7 + 6];
+        sensor_from_rig.rotation().normalize();
+      }
+    }
+
     WriteCalibsToReconstruction();
   }
 
@@ -852,13 +962,21 @@ class CasparBundleAdjuster : public BundleAdjuster {
                 << FactorVariantName(static_cast<FactorVariant>(v))
                 << " factors=" << md.variants[v].num_factors;
       }
+      for (int v = 0; v < CASPAR_NUM_RIG_VARIANTS; ++v) {
+        if (md.rig_variants[v].num_factors > 0) {
+          VLOG(1) << "  model=" << static_cast<int>(model_id)
+                  << " rig variant=" << v
+                  << " factors=" << md.rig_variants[v].num_factors;
+        }
+      }
     }
     VLOG(1) << "  Gauge-fixed frames: " << gauge_fixed_frames_.size()
             << "  Gauge-fixed points: " << gauge_fixed_points_.size();
     VLOG(1) << "  refine_focal_length=" << options_.refine_focal_length
             << " refine_extra_params=" << options_.refine_extra_params
             << " refine_pp=" << options_.refine_principal_point
-            << " refine_pose=" << options_.refine_rig_from_world;
+            << " refine_pose=" << options_.refine_rig_from_world
+            << " refine_sensor_from_rig=" << options_.refine_sensor_from_rig;
   }
 
   size_t ComputeTotalResiduals() const {
@@ -866,6 +984,9 @@ class CasparBundleAdjuster : public BundleAdjuster {
     for (const auto& [model_id, md] : model_data_per_model_) {
       for (int v = 0; v < CASPAR_NUM_VARIANTS; ++v) {
         total += md.variants[v].num_factors;
+      }
+      for (int v = 0; v < CASPAR_NUM_RIG_VARIANTS; ++v) {
+        total += md.rig_variants[v].num_factors;
       }
     }
     return 2 * total;
@@ -916,6 +1037,11 @@ class CasparBundleAdjuster : public BundleAdjuster {
     }
     if (const ModelData* md = get_md(CameraModelId::kFullOpenCV)) {
       adapters_.at(CameraModelId::kFullOpenCV)->FillSizing(sz, *md, 0);
+    }
+    for (const auto& [model_id, adapter] : adapters_) {
+      if (const ModelData* md = get_md(model_id)) {
+        adapter->FillRigSizing(sz, *md, NumSensorFromRigs(model_id));
+      }
     }
     return sz;
   }
@@ -1020,6 +1146,15 @@ class CasparBundleAdjuster : public BundleAdjuster {
 
   FlatHashMap<point3D_t, size_t> point3D_id_to_idx_;
   std::vector<point3D_t> point3D_idx_to_id_;
+
+  // Refined sensor_from_rig (rig factors), per model like the poses.
+  NodeHashMap<CameraModelId, std::vector<StorageType>>
+      sensor_from_rig_data_per_model_;
+  NodeHashMap<CameraModelId, std::map<std::pair<rig_t, sensor_t>, size_t>>
+      sensor_from_rig_index_per_model_;
+  NodeHashMap<CameraModelId, std::vector<std::pair<rig_t, sensor_t>>>
+      sensor_from_rig_keys_per_model_;
+  FlatHashSet<rig_t> rigs_with_ref_sensor_;
 
   FlatHashSet<frame_t> frames_from_outside_config_;
   FlatHashSet<camera_t> cameras_from_outside_config_;

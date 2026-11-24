@@ -98,6 +98,18 @@ struct CasparSolverSizing {
       num_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point =
           0;
 
+  // Rig factors (tunable sensor_from_rig): one SensorFromRig node per
+  // non-reference sensor, counts indexed by RigVariantIndex. FULL_OPENCV has
+  // only the fixed-calibration entries (8..11).
+  size_t num_simple_radial_sensor_from_rigs = 0;
+  size_t num_pinhole_sensor_from_rigs = 0;
+  size_t num_opencv_fisheye_sensor_from_rigs = 0;
+  size_t num_full_opencv_sensor_from_rigs = 0;
+  std::array<size_t, CASPAR_NUM_RIG_VARIANTS> num_simple_radial_rig{};
+  std::array<size_t, CASPAR_NUM_RIG_VARIANTS> num_pinhole_rig{};
+  std::array<size_t, CASPAR_NUM_RIG_VARIANTS> num_opencv_fisheye_rig{};
+  std::array<size_t, CASPAR_NUM_RIG_VARIANTS> num_full_opencv_rig{};
+
   size_t num_full_opencv_poses = 0;
   size_t num_full_opencv_split_fixed_focal_and_extra_fixed_principal_point = 0;
   size_t
@@ -169,12 +181,142 @@ class ICasparModelAdapter {
   virtual void SetVariantFactors(caspar::GraphSolver& solver,
                                  FactorVariant variant,
                                  const VariantData& data) const = 0;
+
+  // Rig factors (tunable sensor_from_rig). A model supports the calibration
+  // states it has generated rig factors for.
+  virtual bool SupportsRigCalibState(RigCalibState state) const = 0;
+  virtual void SetSensorFromRigNodes(caspar::GraphSolver& solver,
+                                     StorageType* data,
+                                     size_t n) const = 0;
+  virtual void GetSensorFromRigNodes(caspar::GraphSolver& solver,
+                                     StorageType* data,
+                                     size_t n) const = 0;
+  virtual void SetRigVariantFactors(caspar::GraphSolver& solver,
+                                    int rig_variant,
+                                    const VariantData& data) const = 0;
+  virtual void FillRigSizing(CasparSolverSizing& sz,
+                             const ModelData& md,
+                             size_t num_sensor_from_rigs) const = 0;
 };
+
+// The rig factors' setters, one case per RigVariantIndex. Factor F's tunable
+// arguments take indices (Set<F><Arg>IndicesFromHost), its constant ones data
+// (Set<F><Arg>DataFromStackedHost); FAE is the model's focal group name.
+#define CASPAR_RIG_POSE_VAR(F) \
+  s.Set##F##PoseIndicesFromHost(d.pose_indices.data(), n);
+#define CASPAR_RIG_POSE_FIX(F) \
+  s.Set##F##PoseDataFromStackedHost(d.const_poses.data(), 0, n);
+#define CASPAR_RIG_POINT_VAR(F) \
+  s.Set##F##PointIndicesFromHost(d.point_indices.data(), n);
+#define CASPAR_RIG_POINT_FIX(F) \
+  s.Set##F##PointDataFromStackedHost(d.const_points.data(), 0, n);
+#define CASPAR_RIG_CALIB_MERGED(F, FAE) \
+  s.Set##F##CalibIndicesFromHost(d.focal_and_extra_indices.data(), n);
+#define CASPAR_RIG_CALIB_SPLIT(F, FAE)                                      \
+  s.Set##F##FAE##IndicesFromHost(d.focal_and_extra_indices.data(), n);      \
+  s.Set##F##PrincipalPointDataFromStackedHost(d.const_principal_point.data(), \
+                                              0, n);
+#define CASPAR_RIG_CALIB_FIXED(F, FAE)                                        \
+  s.Set##F##FAE##DataFromStackedHost(d.const_focal_and_extra.data(), 0, n);   \
+  s.Set##F##PrincipalPointDataFromStackedHost(d.const_principal_point.data(), \
+                                              0, n);
+#define CASPAR_RIG_CASE(IDX, F, FAE, CALIB, POSE, POINT)                     \
+  case IDX:                                                                  \
+    s.Set##F##Num(n);                                                        \
+    s.Set##F##SensorFromRigIndicesFromHost(d.sensor_from_rig_indices.data(), \
+                                           n);                               \
+    CASPAR_RIG_CALIB_##CALIB(F, FAE) CASPAR_RIG_POSE_##POSE(F)               \
+        CASPAR_RIG_POINT_##POINT(F)                                          \
+            s.Set##F##PixelDataFromStackedHost(d.pixels.data(), 0, n);       \
+    break;
+#define CASPAR_RIG_CASES_MERGED(M)                                       \
+  CASPAR_RIG_CASE(0, M##Rig, , MERGED, VAR, VAR)                         \
+  CASPAR_RIG_CASE(1, M##RigFixedPoint, , MERGED, VAR, FIX)               \
+  CASPAR_RIG_CASE(2, M##RigFixedPose, , MERGED, FIX, VAR)                \
+  CASPAR_RIG_CASE(3, M##RigFixedPoseFixedPoint, , MERGED, FIX, FIX)
+#define CASPAR_RIG_CASES_FOCAL_AND_EXTRA(M, FAE)                             \
+  CASPAR_RIG_CASE(4, M##RigSplitFixedPrincipalPoint, FAE, SPLIT, VAR, VAR)   \
+  CASPAR_RIG_CASE(                                                           \
+      5, M##RigSplitFixedPrincipalPointFixedPoint, FAE, SPLIT, VAR, FIX)     \
+  CASPAR_RIG_CASE(                                                           \
+      6, M##RigSplitFixedPoseFixedPrincipalPoint, FAE, SPLIT, FIX, VAR)      \
+  CASPAR_RIG_CASE(7,                                                         \
+                  M##RigSplitFixedPoseFixedPrincipalPointFixedPoint,         \
+                  FAE,                                                       \
+                  SPLIT,                                                     \
+                  FIX,                                                       \
+                  FIX)
+#define CASPAR_RIG_CASES_FIXED(M, FAE)                                        \
+  CASPAR_RIG_CASE(                                                            \
+      8, M##RigSplitFixed##FAE##FixedPrincipalPoint, FAE, FIXED, VAR, VAR)    \
+  CASPAR_RIG_CASE(9,                                                          \
+                  M##RigSplitFixed##FAE##FixedPrincipalPointFixedPoint,       \
+                  FAE,                                                        \
+                  FIXED,                                                      \
+                  VAR,                                                        \
+                  FIX)                                                        \
+  CASPAR_RIG_CASE(10,                                                         \
+                  M##RigSplitFixedPoseFixed##FAE##FixedPrincipalPoint,        \
+                  FAE,                                                        \
+                  FIXED,                                                      \
+                  FIX,                                                        \
+                  VAR)                                                        \
+  CASPAR_RIG_CASE(                                                            \
+      11,                                                                     \
+      M##RigSplitFixedPoseFixed##FAE##FixedPrincipalPointFixedPoint,          \
+      FAE,                                                                    \
+      FIXED,                                                                  \
+      FIX,                                                                    \
+      FIX)
+
+// The rig members of one adapter class: P is the node-type prefix (e.g.
+// OpenCVFisheye), SZ the CasparSolverSizing member stem, SUPPORTED_EXPR the
+// calib states with generated rig factors, CASES their setter cases.
+#define CASPAR_RIG_ADAPTER_MEMBERS(P, SZ, SUPPORTED_EXPR, CASES)           \
+  bool SupportsRigCalibState(RigCalibState state) const override {         \
+    return SUPPORTED_EXPR;                                                 \
+  }                                                                        \
+  void SetSensorFromRigNodes(                                              \
+      caspar::GraphSolver& s, StorageType* data, size_t n) const override {  \
+    s.Set##P##SensorFromRigNodesFromStackedHost(data, 0, n);               \
+  }                                                                        \
+  void GetSensorFromRigNodes(                                              \
+      caspar::GraphSolver& s, StorageType* data, size_t n) const override {  \
+    s.Get##P##SensorFromRigNodesToStackedHost(data, 0, n);                 \
+  }                                                                        \
+  void SetRigVariantFactors(caspar::GraphSolver& s,                        \
+                            int rig_variant,                               \
+                            const VariantData& d) const override {         \
+    const size_t n = d.num_factors;                                        \
+    switch (rig_variant) {                                                 \
+      CASES                                                                \
+      default:                                                             \
+        LOG(FATAL_THROW) << "No CASPAR rig factor " << rig_variant         \
+                         << " for " #P;                                    \
+    }                                                                      \
+  }                                                                        \
+  void FillRigSizing(CasparSolverSizing& sz,                               \
+                     const ModelData& md,                                  \
+                     size_t num_sensor_from_rigs) const override {         \
+    sz.num_##SZ##_sensor_from_rigs = num_sensor_from_rigs;                 \
+    for (int v = 0; v < CASPAR_NUM_RIG_VARIANTS; ++v) {                    \
+      sz.num_##SZ##_rig[v] = md.rig_variants[v].num_factors;               \
+    }                                                                      \
+  }
+
 
 // SimpleRadial implementation
 
 class SimpleRadialAdapter : public ICasparModelAdapter {
  public:
+  CASPAR_RIG_ADAPTER_MEMBERS(
+      SimpleRadial,
+      simple_radial,
+      true,
+      CASPAR_RIG_CASES_MERGED(SimpleRadial)
+          CASPAR_RIG_CASES_FOCAL_AND_EXTRA(SimpleRadial, FocalAndExtra)
+              CASPAR_RIG_CASES_FIXED(SimpleRadial, FocalAndExtra))
+
   CameraModelId ModelId() const override {
     return CameraModelId::kSimpleRadial;
   }
@@ -571,6 +713,12 @@ class SimpleRadialAdapter : public ICasparModelAdapter {
 // skipping observations.
 class FullOpenCVAdapter : public ICasparModelAdapter {
  public:
+  // Fixed calibration only, like the non-rig FULL_OPENCV factors.
+  CASPAR_RIG_ADAPTER_MEMBERS(FullOpenCV,
+                             full_opencv,
+                             state == RigCalibState::FIXED,
+                             CASPAR_RIG_CASES_FIXED(FullOpencv, FocalAndExtra))
+
   CameraModelId ModelId() const override { return CameraModelId::kFullOpenCV; }
 
   // COLMAP params: [fx, fy, cx, cy, k1, k2, p1, p2, k3, k4, k5, k6]
@@ -720,6 +868,13 @@ class FullOpenCVAdapter : public ICasparModelAdapter {
 
 class PinholeAdapter : public ICasparModelAdapter {
  public:
+  CASPAR_RIG_ADAPTER_MEMBERS(Pinhole,
+                             pinhole,
+                             true,
+                             CASPAR_RIG_CASES_MERGED(Pinhole)
+                                 CASPAR_RIG_CASES_FOCAL_AND_EXTRA(Pinhole, Focal)
+                                     CASPAR_RIG_CASES_FIXED(Pinhole, Focal))
+
   CameraModelId ModelId() const override { return CameraModelId::kPinhole; }
   // Pinhole: params = [fx, fy, cx, cy]
   // focal           = [fx, fy]
@@ -1096,6 +1251,14 @@ class PinholeAdapter : public ICasparModelAdapter {
 
 class OpenCVFisheyeAdapter : public ICasparModelAdapter {
  public:
+  CASPAR_RIG_ADAPTER_MEMBERS(
+      OpenCVFisheye,
+      opencv_fisheye,
+      true,
+      CASPAR_RIG_CASES_MERGED(OpencvFisheye)
+          CASPAR_RIG_CASES_FOCAL_AND_EXTRA(OpencvFisheye, FocalAndExtra)
+              CASPAR_RIG_CASES_FIXED(OpencvFisheye, FocalAndExtra))
+
   CameraModelId ModelId() const override {
     return CameraModelId::kOpenCVFisheye;
   }
@@ -1527,24 +1690,29 @@ inline caspar::GraphSolver CreateSolver(
   return caspar::GraphSolver(
       params,
       // Node type counts (alphabetical):
-      //   FullOpenCVPose,
+      //   FullOpenCVPose, FullOpenCVSensorFromRig,
       //   OpenCVFisheyeCalib, OpenCVFisheyeFocalAndExtra,
       //   OpenCVFisheyePose, OpenCVFisheyePrincipalPoint,
+      //   OpenCVFisheyeSensorFromRig,
       //   PinholeCalib, PinholeFocal, PinholePose,
-      //   PinholePrincipalPoint, Point,
+      //   PinholePrincipalPoint, PinholeSensorFromRig, Point,
       //   SimpleRadialCalib, SimpleRadialFocalAndExtra,
-      //   SimpleRadialPose, SimpleRadialPrincipalPoint
+      //   SimpleRadialPose, SimpleRadialPrincipalPoint,
+      //   SimpleRadialSensorFromRig
       sz.num_full_opencv_poses,      // FullOpenCVPose
+      sz.num_full_opencv_sensor_from_rigs,  // FullOpenCVSensorFromRig
       sz.num_opencv_fisheye_calibs,  // OpenCVFisheyeCalib     (merged pool)
       sz.num_opencv_fisheye_calibs,  // OpenCVFisheyeFocalAndExtra
                                      // (split pool)
       sz.num_opencv_fisheye_poses,   // OpenCVFisheyePose
       sz.num_opencv_fisheye_calibs,  // OpenCVFisheyePrincipalPoint
                                      // (split pool)
+      sz.num_opencv_fisheye_sensor_from_rigs,  // OpenCVFisheyeSensorFromRig
       sz.num_pinhole_calibs,        // PinholeCalib        (merged pool)
       sz.num_pinhole_calibs,        // PinholeFocal         (split pool)
       sz.num_pinhole_poses,         // PinholePose
       sz.num_pinhole_calibs,        // PinholePrincipalPoint (split pool)
+      sz.num_pinhole_sensor_from_rigs,  // PinholeSensorFromRig
       sz.num_points,                // Point
       sz.num_simple_radial_calibs,  // SimpleRadialCalib              (merged
                                     // pool)
@@ -1553,6 +1721,7 @@ inline caspar::GraphSolver CreateSolver(
       sz.num_simple_radial_poses,   // SimpleRadialPose
       sz.num_simple_radial_calibs,  // SimpleRadialPrincipalPoint      (split
                                     // pool)
+      sz.num_simple_radial_sensor_from_rigs,  // SimpleRadialSensorFromRig
       // simple_radial factor counts (r=0..2 over {pose, point}):
       sz.num_simple_radial,                         // {}
       sz.num_simple_radial_fixed_pose,              // {pose}
@@ -1613,6 +1782,28 @@ inline caspar::GraphSolver CreateSolver(
       // full_opencv fixed-calibration factors (registered last):
       sz.num_full_opencv_split_fixed_focal_and_extra_fixed_principal_point,
       sz.num_full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point,
+      // Rig factors (registered last): merged x {simple_radial, pinhole,
+      // opencv_fisheye}, then split x the same three, then full_opencv;
+      // each in RigVariantIndex order.
+      sz.num_simple_radial_rig[0], sz.num_simple_radial_rig[1],
+      sz.num_simple_radial_rig[2], sz.num_simple_radial_rig[3],
+      sz.num_pinhole_rig[0], sz.num_pinhole_rig[1], sz.num_pinhole_rig[2],
+      sz.num_pinhole_rig[3],
+      sz.num_opencv_fisheye_rig[0], sz.num_opencv_fisheye_rig[1],
+      sz.num_opencv_fisheye_rig[2], sz.num_opencv_fisheye_rig[3],
+      sz.num_simple_radial_rig[4], sz.num_simple_radial_rig[5],
+      sz.num_simple_radial_rig[6], sz.num_simple_radial_rig[7],
+      sz.num_simple_radial_rig[8], sz.num_simple_radial_rig[9],
+      sz.num_simple_radial_rig[10], sz.num_simple_radial_rig[11],
+      sz.num_pinhole_rig[4], sz.num_pinhole_rig[5], sz.num_pinhole_rig[6],
+      sz.num_pinhole_rig[7], sz.num_pinhole_rig[8], sz.num_pinhole_rig[9],
+      sz.num_pinhole_rig[10], sz.num_pinhole_rig[11],
+      sz.num_opencv_fisheye_rig[4], sz.num_opencv_fisheye_rig[5],
+      sz.num_opencv_fisheye_rig[6], sz.num_opencv_fisheye_rig[7],
+      sz.num_opencv_fisheye_rig[8], sz.num_opencv_fisheye_rig[9],
+      sz.num_opencv_fisheye_rig[10], sz.num_opencv_fisheye_rig[11],
+      sz.num_full_opencv_rig[8], sz.num_full_opencv_rig[9],
+      sz.num_full_opencv_rig[10], sz.num_full_opencv_rig[11],
       device_id);
 }
 
