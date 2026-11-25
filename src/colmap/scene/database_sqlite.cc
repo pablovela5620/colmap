@@ -1842,6 +1842,11 @@ class SqliteDatabase : public Database {
     SQLITE3_EXEC(THROW_CHECK_NOTNULL(database_), "END TRANSACTION", nullptr);
   }
 
+  void RollbackTransaction() const override {
+    SQLITE3_EXEC(
+        THROW_CHECK_NOTNULL(database_), "ROLLBACK TRANSACTION", nullptr);
+  }
+
   void PrepareSQLStatements() {
     sql_stmts_.clear();
 

@@ -7,6 +7,7 @@
 #include "colmap/util/hash_containers.h"
 
 #include <numeric>
+#include <stdexcept>
 
 namespace colmap {
 
@@ -312,7 +313,22 @@ DatabaseTransaction::DatabaseTransaction(Database* database)
   database_->BeginTransaction();
 }
 
-DatabaseTransaction::~DatabaseTransaction() { database_->EndTransaction(); }
+DatabaseTransaction::~DatabaseTransaction() {
+  if (!ended_) {
+    database_->EndTransaction();
+  }
+}
+
+void DatabaseTransaction::Rollback() {
+  THROW_CHECK(!ended_);
+  ended_ = true;
+  database_->RollbackTransaction();
+}
+
+void Database::RollbackTransaction() const {
+  throw std::logic_error(
+      "This database implementation cannot roll back a transaction");
+}
 
 FeatureDescriptorsFloat LoadRandomDatabaseDescriptors(const Database& database,
                                                       int max_num_descriptors) {

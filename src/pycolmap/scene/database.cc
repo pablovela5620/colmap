@@ -23,7 +23,14 @@ class PyDatabaseTransaction {
     transaction_ = std::make_unique<DatabaseTransaction>(database_);
   }
 
-  void Exit(const py::args&) { transaction_.reset(); }
+  // An exception leaving the `with` block rolls the transaction back; a normal
+  // exit commits it.
+  void Exit(const py::args& args) {
+    if (transaction_ && !args.empty() && !args[0].is_none()) {
+      transaction_->Rollback();
+    }
+    transaction_.reset();
+  }
 
  private:
   Database* database_;

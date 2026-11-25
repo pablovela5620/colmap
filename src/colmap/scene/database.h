@@ -331,6 +331,9 @@ class Database {
   // database, etc.
   virtual void BeginTransaction() const = 0;
   virtual void EndTransaction() const = 0;
+  // Discards everything written since `BeginTransaction`. The default throws;
+  // an implementation that can undo a transaction overrides it.
+  virtual void RollbackTransaction() const;
 
  private:
   friend class DatabaseTransaction;
@@ -349,11 +352,16 @@ class DatabaseTransaction {
   explicit DatabaseTransaction(Database* database);
   ~DatabaseTransaction();
 
+  // Ends the transaction by discarding its writes; the destructor then does
+  // not commit.
+  void Rollback();
+
  private:
   NON_COPYABLE(DatabaseTransaction)
   NON_MOVABLE(DatabaseTransaction)
   Database* database_;
   std::unique_lock<std::mutex> database_lock_;
+  bool ended_ = false;
 };
 
 // Loads random descriptors from random images in the database.
