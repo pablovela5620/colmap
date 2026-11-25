@@ -27,6 +27,14 @@ T Sum(const T* start, const T* end, T* target_ptr, T* scratch_ptr, bool copy_to_
 template <typename T>
 T ReadCuMem(const T* const data);
 
+// x[i] *= a over [start, end).
+template <typename T>
+void Scale(T* start, T* end, T a);
+
+// out[i] = a[i] - b[i] over [a_start, a_end); out may alias b.
+template <typename T>
+void Subtract(const T* a_start, const T* a_end, const T* b, T* out);
+
 // Explicit instantiations
 extern template void Zero<float>(float* start, float* end);
 extern template void Zero<double>(double* start, double* end);
@@ -51,5 +59,9 @@ extern template double Sum<double>(const double* start, const double* end, doubl
 
 extern template float ReadCuMem<float>(const float* const data);
 extern template double ReadCuMem<double>(const double* const data);
+extern template void Scale<float>(float* start, float* end, float a);
+extern template void Scale<double>(double* start, double* end, double a);
+extern template void Subtract<float>(const float* a_start, const float* a_end, const float* b, float* out);
+extern template void Subtract<double>(const double* a_start, const double* a_end, const double* b, double* out);
 
 }  // namespace caspar

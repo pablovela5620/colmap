@@ -966,6 +966,16 @@ class CasparBundleAdjuster : public BundleAdjuster {
       params.pcg_rel_score_exit = co.pcg_rel_score_exit;
       params.pcg_rel_decrease_min = co.pcg_rel_decrease_min;
       params.solver_rel_decrease_min = co.solver_rel_decrease_min;
+      if (co.reduced_camera_system) {
+        THROW_CHECK_GE(co.reduced_pcg_iter_max, 1);
+        THROW_CHECK(std::isfinite(co.reduced_pcg_eta) && co.reduced_pcg_eta > 0.0 && co.reduced_pcg_eta < 1.0)
+            << "reduced_pcg_eta must be in (0, 1)";
+        THROW_CHECK(co.pcg_rel_decrease_min == -1.0 && co.pcg_rel_score_exit == -1.0)
+            << "reduced_camera_system excludes pcg_rel_decrease_min and pcg_rel_score_exit";
+      }
+      params.reduced_camera_system = co.reduced_camera_system ? 1 : 0;
+      params.reduced_pcg_iter_max = co.reduced_pcg_iter_max;
+      params.reduced_pcg_eta = co.reduced_pcg_eta;
     }
 
     const size_t device_id =

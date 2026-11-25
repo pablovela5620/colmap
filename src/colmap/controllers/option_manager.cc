@@ -715,6 +715,12 @@ void OptionManager::AddBundleAdjustmentOptions() {
                    &bundle_adjustment->caspar->pcg_rel_decrease_min);
   AddDefaultOption("BundleAdjustmentCaspar.solver_rel_decrease_min",
                    &bundle_adjustment->caspar->solver_rel_decrease_min);
+  AddDefaultOption("BundleAdjustmentCaspar.reduced_camera_system",
+                   &bundle_adjustment->caspar->reduced_camera_system);
+  AddDefaultOption("BundleAdjustmentCaspar.reduced_pcg_iter_max",
+                   &bundle_adjustment->caspar->reduced_pcg_iter_max);
+  AddDefaultOption("BundleAdjustmentCaspar.reduced_pcg_eta",
+                   &bundle_adjustment->caspar->reduced_pcg_eta);
   AddDefaultOption("BundleAdjustmentCaspar.gpu_index",
                    &bundle_adjustment->caspar->gpu_index);
 #endif  // CASPAR_ENABLED

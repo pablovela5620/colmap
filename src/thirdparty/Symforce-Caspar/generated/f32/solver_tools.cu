@@ -67,6 +67,30 @@ void BetaFromNumDenom(const T* beta_num, T* beta_denum, T* beta) {
   BetaFromNumDenomKernel<T><<<1, 1>>>(beta_num, beta_denum, beta);
 }
 
+template <typename T>
+__global__ void ScaleKernel(T* x, size_t n, T a) {
+  const size_t i = blockIdx.x * static_cast<size_t>(blockDim.x) + threadIdx.x;
+  if (i < n) x[i] *= a;
+}
+
+template <typename T>
+void Scale(T* start, T* end, T a) {
+  const size_t n = end - start;
+  if (n > 0) ScaleKernel<T><<<(n + 255) / 256, 256>>>(start, n, a);
+}
+
+template <typename T>
+__global__ void SubtractKernel(const T* a, const T* b, T* out, size_t n) {
+  const size_t i = blockIdx.x * static_cast<size_t>(blockDim.x) + threadIdx.x;
+  if (i < n) out[i] = a[i] - b[i];
+}
+
+template <typename T>
+void Subtract(const T* a_start, const T* a_end, const T* b, T* out) {
+  const size_t n = a_end - a_start;
+  if (n > 0) SubtractKernel<T><<<(n + 255) / 256, 256>>>(a_start, b, out, n);
+}
+
 // Explicit instantiations
 template void Zero<float>(float* start, float* end);
 template void Zero<double>(double* start, double* end);
@@ -90,5 +114,9 @@ template double Sum<double>(const double* start, const double* end, double* targ
 
 template float ReadCuMem<float>(const float* const data);
 template double ReadCuMem<double>(const double* const data);
+template void Scale<float>(float* start, float* end, float a);
+template void Scale<double>(double* start, double* end, double a);
+template void Subtract<float>(const float* a_start, const float* a_end, const float* b, float* out);
+template void Subtract<double>(const double* a_start, const double* a_end, const double* b, double* out);
 
 }  // namespace caspar

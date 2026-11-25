@@ -21,6 +21,13 @@ struct SolverParams {
   T pcg_rel_score_exit = -1.0f;    // disabled if == -1.0f
   T pcg_rel_decrease_min = -1.0f;  // disabled if == -1.0f
   T solver_rel_decrease_min = 1.0f;
+  // Reduced camera system: eliminate the Point nodes inside the PCG and stop it on the Q criterion with
+  // reduced_pcg_eta in (0, 1), after at most reduced_pcg_iter_max (>= 1) iterations. Excludes the per-iteration
+  // score exits (pcg_rel_decrease_min, pcg_rel_score_exit must stay -1); pcg_iter_max and pcg_rel_error_exit
+  // apply to the full system only.
+  int reduced_camera_system = 0;
+  int reduced_pcg_iter_max = 500;
+  T reduced_pcg_eta = 0.1f;
 
   // Templated conversion constructor to enable automatic type conversion
   SolverParams() = default;
@@ -38,6 +45,9 @@ struct SolverParams {
         pcg_rel_error_exit(static_cast<T>(other.pcg_rel_error_exit)),
         pcg_rel_score_exit(static_cast<T>(other.pcg_rel_score_exit)),
         pcg_rel_decrease_min(static_cast<T>(other.pcg_rel_decrease_min)),
-        solver_rel_decrease_min(static_cast<T>(other.solver_rel_decrease_min)) {}
+        solver_rel_decrease_min(static_cast<T>(other.solver_rel_decrease_min)),
+        reduced_camera_system(other.reduced_camera_system),
+        reduced_pcg_iter_max(other.reduced_pcg_iter_max),
+        reduced_pcg_eta(static_cast<T>(other.reduced_pcg_eta)) {}
 };
 }  // namespace caspar

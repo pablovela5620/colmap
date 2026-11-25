@@ -6562,6 +6562,17 @@ private:
   void DoResJac();
   void DoNormalize();
   void DoJtjpDirect();
+  // Reduced camera system (params_.reduced_camera_system): see solver.cc.
+  bool reduced_ = false;  // this solve runs the reduced PCG policy: its cap, the Q stop rule, the breakdown guards
+  bool eliminate_points_ = false;  // and has Point nodes to eliminate: Schur product, back-substitution
+  void RcsPointSolve(float* in, float* out);
+  void RcsCopyCameras(const float* src_first, const float* src_point, const float* src_point_end,
+                      const float* src_last_end, float* dst_first, float* dst_point_end);
+  void RcsZeroCameras(float* first, float* point, float* point_end, float* last_end);
+  void RcsZeroStep();
+  void RcsReduceRhs();
+  void RcsMatvec();
+  void RcsBackSubstitute();
   void DoAlphaFirst();
   void DoAlpha();
   void DoUpdateStepFirst();

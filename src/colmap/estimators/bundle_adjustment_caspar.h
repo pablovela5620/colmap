@@ -91,6 +91,13 @@ struct CasparBundleAdjustmentOptions {
   double pcg_rel_score_exit = -1.0;
   double pcg_rel_decrease_min = -1.0;
   double solver_rel_decrease_min = 1.0;
+  // Eliminate the 3D points inside the solver's PCG (reduced camera system) and stop the PCG on the Q criterion
+  // with reduced_pcg_eta in (0, 1) after at most reduced_pcg_iter_max (>= 1) iterations; pcg_iter_max and
+  // pcg_rel_error_exit then do not apply, and pcg_rel_decrease_min / pcg_rel_score_exit must stay -1.
+  // false = the full-system PCG.
+  bool reduced_camera_system = false;
+  int reduced_pcg_iter_max = 500;
+  double reduced_pcg_eta = 0.1;
   std::string gpu_index = "-1";
   bool collect_iteration_data = false;
 };

@@ -1,6 +1,7 @@
 #include "solver.h"
 
 #include <algorithm>
+#include <cmath>
 #include <chrono>
 #include <stdexcept>
 
@@ -2982,6 +2983,22 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
              cudaMemcpyHostToDevice);
 
   float up_scale = params_.diag_scaling_up;
+  if (params_.reduced_camera_system != 0) {
+    if (params_.reduced_pcg_iter_max < 1 || !(params_.reduced_pcg_eta > 0.0f && params_.reduced_pcg_eta < 1.0f)) {
+      throw std::invalid_argument("reduced camera system: reduced_pcg_iter_max must be >= 1 and reduced_pcg_eta in (0, 1)");
+    }
+    if (params_.pcg_rel_decrease_min != -1.0f || params_.pcg_rel_score_exit != -1.0f) {
+      throw std::invalid_argument("reduced camera system: pcg_rel_decrease_min and pcg_rel_score_exit must be -1");
+    }
+  }
+  // The requested mode sets the policy. The Schur product needs Point nodes; without any, the PCG's own product
+  // already is the camera system's.
+  reduced_ = params_.reduced_camera_system != 0;
+  eliminate_points_ = reduced_ && Point_num_ > 0;
+  const int pcg_iter_cap = reduced_ ? params_.reduced_pcg_iter_max : params_.pcg_iter_max;
+  void (GraphSolver::*matvec)() = eliminate_points_ ? &GraphSolver::RcsMatvec : &GraphSolver::DoJtjpDirect;
+  // rho and alpha must be finite and positive for a step and for the Q criterion; anything else ends the PCG.
+  const auto usable = [](double x) { return x > 0.0 && std::isfinite(x); };
   float quality;
 
   std::chrono::time_point<std::chrono::steady_clock> t0 =
@@ -2999,21 +3016,47 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
       DoResJac();
     }
     score_best_pcg = score_best;
-    for (pcg_iter_ = 0; pcg_iter_ < params_.pcg_iter_max; pcg_iter_++) {
+    double pcg_q = 0.0;  // the reduced PCG's model decrease, with this iteration's rho and alpha
+    double pcg_rho = 0.0;
+    double pcg_alpha = 0.0;
+    if (eliminate_points_) {
+      RcsReduceRhs();
+    }
+    for (pcg_iter_ = 0; pcg_iter_ < pcg_iter_cap; pcg_iter_++) {
       DoNormalize();
 
       if (pcg_iter_ == 0) {
         Copy(marker__r_k_start_, marker__r_k_end_, marker__w_start_);
-        DoJtjpDirect();
+        (this->*matvec)();
         DoAlphaFirst();
+        if (reduced_) {
+          pcg_rho = ReadCuMem(solver__alpha_numerator_);
+          pcg_alpha = ReadCuMem(solver__alpha_);
+          if (!usable(pcg_rho) || !usable(pcg_alpha)) {
+            RcsZeroStep();
+            break;
+          }
+        }
         DoUpdateStepFirst();
         DoUpdateRFirst();
       } else {
         DoBeta();
+        if (reduced_) {
+          pcg_rho = ReadCuMem(solver__beta_numerator_);
+          if (!usable(pcg_rho)) {
+            break;
+          }
+        }
         DoUpdateP();
         DoUpdateMp();
-        DoJtjpDirect();
+        (this->*matvec)();
         DoAlpha();
+        if (reduced_) {
+          pcg_alpha = ReadCuMem(solver__alpha_);
+          if (!usable(pcg_alpha)) {
+            break;
+          }
+        }
         DoUpdateStep();
         DoUpdateR();
       }
@@ -3057,11 +3100,21 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
           break;
         }
       }
-      if (pcg_r_kp1_norm2_ < pcg_r_0_norm2_ * params_.pcg_rel_error_exit) {
+      if (reduced_) {
+        // Q(x_k) = Q(x_{k-1}) - alpha_k rho_k / 2; stop once k (Q_{k-1} - Q_k) / -Q_k < eta.
+        const double decrease = 0.5 * pcg_alpha * pcg_rho;
+        pcg_q -= decrease;
+        if (pcg_q < 0.0 && (pcg_iter_ + 1) * decrease < -pcg_q * params_.reduced_pcg_eta) {
+          break;
+        }
+      } else if (pcg_r_kp1_norm2_ < pcg_r_0_norm2_ * params_.pcg_rel_error_exit) {
         break;
       }
     }
-    pcg_iter_ = std::min(pcg_iter_, params_.pcg_iter_max - 1);
+    pcg_iter_ = std::min(pcg_iter_, pcg_iter_cap - 1);
+    if (eliminate_points_) {
+      RcsBackSubstitute();
+    }
 
     if (params_.pcg_rel_decrease_min == -1.0f &&
         params_.pcg_rel_score_exit == -1.0f) {
@@ -6245,6 +6298,81 @@ void GraphSolver::DoJtjpDirect() {
       full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_);
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------
+// Reduced camera system. The PCG above runs on the full normal equations, cameras and points together, so a long
+// trajectory's low-frequency (drift) modes barely move in pcg_iter_max iterations. With reduced_camera_system the
+// Point nodes are eliminated: the PCG runs on S = H_cc - H_cp H_pp^-1 H_pc (implicit, damped), the points are
+// back-substituted after it, and the PCG stops on the Q criterion (Ceres / rootba) instead of the residual norm.
+// Everything reuses the generated kernels: the matvec is DoJtjpDirect (it accumulates the coupling terms into w,
+// which enters holding the block-diagonal M p), and PointNormalize is the exact damped H_pp^-1 per point. Keeping
+// the Point part of r_k at zero keeps the Point parts of z, p, Mp and step at zero through the unchanged PCG updates.
+// The camera side of a vector is every block before and after the Point block (FullOpenCVPose .. SimpleRadialPrincipalPoint, from the layout).
+// ---------------------------------------------------------------------------------------------------------------
+void GraphSolver::RcsPointSolve(float* in, float* out) {
+  PointNormalize(nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_, Point_num_, in, Point_num_,
+                 solver__current_diag_, out, Point_num_, Point_num_);
+}
+
+void GraphSolver::RcsCopyCameras(const float* src_first, const float* src_point, const float* src_point_end,
+                                 const float* src_last_end, float* dst_first, float* dst_point_end) {
+  Copy(src_first, src_point, dst_first);
+  Copy(src_point_end, src_last_end, dst_point_end);
+}
+
+void GraphSolver::RcsZeroCameras(float* first, float* point, float* point_end, float* last_end) {
+  Zero(first, point);
+  Zero(point_end, last_end);
+}
+
+// step = 0 on every block: the reduced PCG's exit before its first step.
+void GraphSolver::RcsZeroStep() {
+  Zero(nodes__FullOpenCVPose__step_, nodes__SimpleRadialPrincipalPoint__step_end__);
+}
+
+// r_k = r_0 reduced: g_c - H_cp H_pp^-1 g_p on the cameras, 0 on the points; Mp = r_k (M p_0 = r_0 in the PCG).
+void GraphSolver::RcsReduceRhs() {
+  Copy(marker__r_0_start_, marker__r_0_end_, marker__r_k_start_);
+  RcsPointSolve(nodes__Point__r_k_, nodes__Point__z_);
+  Scale(nodes__Point__z_, nodes__SimpleRadialCalib__z_, -1.0f);
+  RcsZeroCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialPrincipalPoint__p_end__);
+  Copy(nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__Point__p_);
+  Copy(marker__r_k_start_, marker__r_k_end_, marker__w_start_);
+  DoJtjpDirect();
+  Copy(marker__w_start_, marker__w_end_, marker__r_k_start_);
+  Zero(nodes__Point__r_k_, nodes__SimpleRadialCalib__r_k_);
+  Copy(marker__r_k_start_, marker__r_k_end_, marker__Mp_start_);
+  Zero(nodes__Point__p_, nodes__SimpleRadialCalib__p_);
+  Zero(nodes__Point__z_, nodes__SimpleRadialCalib__z_);
+  Zero(nodes__Point__w_, nodes__SimpleRadialCalib__w_);
+}
+
+// w = S p on the cameras and 0 on the points; w enters holding M p, p has a zero Point part.
+void GraphSolver::RcsMatvec() {
+  DoJtjpDirect();  // w_points = H_pc p
+  RcsPointSolve(nodes__Point__w_, nodes__Point__z_);
+  Scale(nodes__Point__z_, nodes__SimpleRadialCalib__z_, -1.0f);
+  RcsCopyCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialPrincipalPoint__p_end__, nodes__FullOpenCVPose__z_, nodes__SimpleRadialCalib__z_);
+  RcsZeroCameras(nodes__FullOpenCVPose__p_, nodes__Point__p_, nodes__SimpleRadialCalib__p_, nodes__SimpleRadialPrincipalPoint__p_end__);
+  Copy(nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__Point__p_);
+  DoJtjpDirect();  // w_cameras += H_cp (-H_pp^-1 H_pc p)
+  RcsCopyCameras(nodes__FullOpenCVPose__z_, nodes__Point__z_, nodes__SimpleRadialCalib__z_, nodes__SimpleRadialPrincipalPoint__z_end__, nodes__FullOpenCVPose__p_, nodes__SimpleRadialCalib__p_);
+  Zero(nodes__Point__p_, nodes__SimpleRadialCalib__p_);
+  Zero(nodes__Point__z_, nodes__SimpleRadialCalib__z_);
+  Zero(nodes__Point__w_, nodes__SimpleRadialCalib__w_);
+}
+
+// step_points = H_pp^-1 (g_p - H_pc step_cameras).
+void GraphSolver::RcsBackSubstitute() {
+  RcsCopyCameras(nodes__FullOpenCVPose__step_, nodes__Point__step_, nodes__SimpleRadialCalib__step_, nodes__SimpleRadialPrincipalPoint__step_end__, nodes__FullOpenCVPose__p_, nodes__SimpleRadialCalib__p_);
+  Zero(nodes__Point__p_, nodes__SimpleRadialCalib__p_);
+  Zero(marker__w_start_, marker__w_end_);
+  DoJtjpDirect();
+  Subtract(nodes__Point__r_0_, nodes__SimpleRadialCalib__r_0_, nodes__Point__w_, nodes__Point__w_);
+  RcsPointSolve(nodes__Point__w_, nodes__Point__step_);
+  Zero(nodes__Point__w_, nodes__SimpleRadialCalib__w_);
+}
+
 void GraphSolver::DoAlphaFirst() {
   Zero(solver__alpha_numerator_, solver__alpha_denominator_ + 1);
   float *p_kp1;
@@ -6600,8 +6728,10 @@ void GraphSolver::DoUpdateRFirst() {
       SimpleRadialPrincipalPoint_num_, solver__r_0_norm2_tot_,
       solver__r_kp1_norm2_tot_, SimpleRadialPrincipalPoint_num_);
 
-  pcg_r_0_norm2_ = ReadCuMem(solver__r_0_norm2_tot_);
-  pcg_r_kp1_norm2_ = ReadCuMem(solver__r_kp1_norm2_tot_);
+  if (!reduced_) {
+    pcg_r_0_norm2_ = ReadCuMem(solver__r_0_norm2_tot_);
+    pcg_r_kp1_norm2_ = ReadCuMem(solver__r_kp1_norm2_tot_);
+  }
 }
 
 void GraphSolver::DoUpdateR() {
@@ -6679,7 +6809,9 @@ void GraphSolver::DoUpdateR() {
       solver__neg_alpha_, nodes__SimpleRadialPrincipalPoint__r_k_,
       SimpleRadialPrincipalPoint_num_, solver__r_kp1_norm2_tot_,
       SimpleRadialPrincipalPoint_num_);
-  pcg_r_kp1_norm2_ = ReadCuMem(solver__r_kp1_norm2_tot_);
+  if (!reduced_) {
+    pcg_r_kp1_norm2_ = ReadCuMem(solver__r_kp1_norm2_tot_);
+  }
 }
 
 float GraphSolver::DoRetractScore() {

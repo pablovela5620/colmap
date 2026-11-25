@@ -305,6 +305,15 @@ void BindBundleAdjuster(py::module& m) {
           .def_readwrite("solver_rel_decrease_min",
                          &CasparBAOpts::solver_rel_decrease_min,
                          "Minimum relative solver decrease.")
+          .def_readwrite("reduced_camera_system",
+                         &CasparBAOpts::reduced_camera_system,
+                         "Eliminate the 3D points inside the PCG (reduced camera system).")
+          .def_readwrite("reduced_pcg_iter_max",
+                         &CasparBAOpts::reduced_pcg_iter_max,
+                         "PCG iteration cap with reduced_camera_system (>= 1).")
+          .def_readwrite("reduced_pcg_eta",
+                         &CasparBAOpts::reduced_pcg_eta,
+                         "Q-criterion forcing term with reduced_camera_system, in (0, 1).")
           .def_readwrite("gpu_index",
                          &CasparBAOpts::gpu_index,
                          "Which GPU to use for solving the problem.");
