@@ -44,6 +44,13 @@ public:
    * Base constructor.
    *
    * @param params: The params to use for the solver
+   * @param FullOpenCVPose_num_max the maximum number of FullOpenCVPoses
+   * @param OpenCVFisheyeCalib_num_max the maximum number of OpenCVFisheyeCalibs
+   * @param OpenCVFisheyeFocalAndExtra_num_max the maximum number of
+   * OpenCVFisheyeFocalAndExtras
+   * @param OpenCVFisheyePose_num_max the maximum number of OpenCVFisheyePoses
+   * @param OpenCVFisheyePrincipalPoint_num_max the maximum number of
+   * OpenCVFisheyePrincipalPoints
    * @param PinholeCalib_num_max the maximum number of PinholeCalibs
    * @param PinholeFocal_num_max the maximum number of PinholeFocals
    * @param PinholePose_num_max the maximum number of PinholePoses
@@ -69,6 +76,13 @@ public:
    * pinhole_fixed_points
    * @param pinhole_fixed_pose_fixed_point_num_max the maximum number of
    * pinhole_fixed_pose_fixed_points
+   * @param opencv_fisheye_num_max the maximum number of opencv_fisheyes
+   * @param opencv_fisheye_fixed_pose_num_max the maximum number of
+   * opencv_fisheye_fixed_poses
+   * @param opencv_fisheye_fixed_point_num_max the maximum number of
+   * opencv_fisheye_fixed_points
+   * @param opencv_fisheye_fixed_pose_fixed_point_num_max the maximum number of
+   * opencv_fisheye_fixed_pose_fixed_points
    * @param simple_radial_split_fixed_focal_and_extra_num_max the maximum number
    * of simple_radial_split_fixed_focal_and_extras
    * @param simple_radial_split_fixed_principal_point_num_max the maximum number
@@ -126,9 +140,53 @@ public:
    * @param pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max
    * the maximum number of
    * pinhole_split_fixed_focal_fixed_principal_point_fixed_points
+   * @param opencv_fisheye_split_fixed_focal_and_extra_num_max the maximum
+   * number of opencv_fisheye_split_fixed_focal_and_extras
+   * @param opencv_fisheye_split_fixed_principal_point_num_max the maximum
+   * number of opencv_fisheye_split_fixed_principal_points
+   * @param opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max the
+   * maximum number of opencv_fisheye_split_fixed_pose_fixed_focal_and_extras
+   * @param opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max the
+   * maximum number of opencv_fisheye_split_fixed_pose_fixed_principal_points
+   * @param
+   * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max
+   * the maximum number of
+   * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_points
+   * @param opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max the
+   * maximum number of opencv_fisheye_split_fixed_focal_and_extra_fixed_points
+   * @param opencv_fisheye_split_fixed_principal_point_fixed_point_num_max the
+   * maximum number of opencv_fisheye_split_fixed_principal_point_fixed_points
+   * @param
+   * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max
+   * the maximum number of
+   * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_points
+   * @param
+   * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max
+   * the maximum number of
+   * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_points
+   * @param
+   * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max
+   * the maximum number of
+   * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_points
+   * @param
+   * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max
+   * the maximum number of
+   * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_points
+   * @param
+   * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max the
+   * maximum number of
+   * full_opencv_split_fixed_focal_and_extra_fixed_principal_points
+   * @param
+   * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max
+   * the maximum number of
+   * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_points
    */
   GraphSolver(
-      const SolverParams<double> &params, size_t PinholeCalib_num_max,
+      const SolverParams<double> &params, size_t FullOpenCVPose_num_max,
+      size_t OpenCVFisheyeCalib_num_max,
+      size_t OpenCVFisheyeFocalAndExtra_num_max,
+      size_t OpenCVFisheyePose_num_max,
+      size_t OpenCVFisheyePrincipalPoint_num_max, size_t PinholeCalib_num_max,
       size_t PinholeFocal_num_max, size_t PinholePose_num_max,
       size_t PinholePrincipalPoint_num_max, size_t Point_num_max,
       size_t SimpleRadialCalib_num_max,
@@ -140,6 +198,9 @@ public:
       size_t pinhole_num_max, size_t pinhole_fixed_pose_num_max,
       size_t pinhole_fixed_point_num_max,
       size_t pinhole_fixed_pose_fixed_point_num_max,
+      size_t opencv_fisheye_num_max, size_t opencv_fisheye_fixed_pose_num_max,
+      size_t opencv_fisheye_fixed_point_num_max,
+      size_t opencv_fisheye_fixed_pose_fixed_point_num_max,
       size_t simple_radial_split_fixed_focal_and_extra_num_max,
       size_t simple_radial_split_fixed_principal_point_num_max,
       size_t simple_radial_split_fixed_pose_fixed_focal_and_extra_num_max,
@@ -168,6 +229,26 @@ public:
       size_t pinhole_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
       size_t
           pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max,
+      size_t opencv_fisheye_split_fixed_focal_and_extra_num_max,
+      size_t opencv_fisheye_split_fixed_principal_point_num_max,
+      size_t opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max,
+      size_t opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max,
+      size_t
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+      size_t opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max,
+      size_t opencv_fisheye_split_fixed_principal_point_fixed_point_num_max,
+      size_t
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
+      size_t
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max,
+      size_t
+          opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
+      size_t
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+      size_t
+          full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+      size_t
+          full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
       int device_id = 0);
 
   // This class is managing cuda memory and cannot be copied.
@@ -201,6 +282,237 @@ public:
    * Get the number of allocated bytes.
    */
   size_t get_allocation_size();
+
+  /**
+   * Set the current value for the FullOpenCVPose nodes from the stacked host
+   * data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetFullOpenCVPoseNodesFromStackedHost(const float *const data,
+                                             size_t offset, size_t num);
+
+  /**
+   * Set the current value for the FullOpenCVPose nodes from the stacked device
+   * data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetFullOpenCVPoseNodesFromStackedDevice(const float *const data,
+                                               size_t offset, size_t num);
+
+  /**
+   * Read the current value for the FullOpenCVPose nodes into the stacked output
+   * host data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetFullOpenCVPoseNodesToStackedHost(float *const data, size_t offset,
+                                           size_t num);
+
+  /**
+   * Read the current value for the FullOpenCVPose nodes into the stacked output
+   * device data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetFullOpenCVPoseNodesToStackedDevice(float *const data, size_t offset,
+                                             size_t num);
+
+  /**
+   * Set the current number of active nodes of type FullOpenCVPose.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetFullOpenCVPoseNum(size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyeCalib nodes from the stacked
+   * host data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetOpenCVFisheyeCalibNodesFromStackedHost(const float *const data,
+                                                 size_t offset, size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyeCalib nodes from the stacked
+   * device data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetOpenCVFisheyeCalibNodesFromStackedDevice(const float *const data,
+                                                   size_t offset, size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyeCalib nodes into the stacked
+   * output host data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyeCalibNodesToStackedHost(float *const data, size_t offset,
+                                               size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyeCalib nodes into the stacked
+   * output device data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyeCalibNodesToStackedDevice(float *const data,
+                                                 size_t offset, size_t num);
+
+  /**
+   * Set the current number of active nodes of type OpenCVFisheyeCalib.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpenCVFisheyeCalibNum(size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyeFocalAndExtra nodes from the
+   * stacked host data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void
+  SetOpenCVFisheyeFocalAndExtraNodesFromStackedHost(const float *const data,
+                                                    size_t offset, size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyeFocalAndExtra nodes from the
+   * stacked device data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetOpenCVFisheyeFocalAndExtraNodesFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyeFocalAndExtra nodes into the
+   * stacked output host data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyeFocalAndExtraNodesToStackedHost(float *const data,
+                                                       size_t offset,
+                                                       size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyeFocalAndExtra nodes into the
+   * stacked output device data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyeFocalAndExtraNodesToStackedDevice(float *const data,
+                                                         size_t offset,
+                                                         size_t num);
+
+  /**
+   * Set the current number of active nodes of type OpenCVFisheyeFocalAndExtra.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpenCVFisheyeFocalAndExtraNum(size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyePose nodes from the stacked host
+   * data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetOpenCVFisheyePoseNodesFromStackedHost(const float *const data,
+                                                size_t offset, size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyePose nodes from the stacked
+   * device data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetOpenCVFisheyePoseNodesFromStackedDevice(const float *const data,
+                                                  size_t offset, size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyePose nodes into the stacked
+   * output host data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyePoseNodesToStackedHost(float *const data, size_t offset,
+                                              size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyePose nodes into the stacked
+   * output device data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyePoseNodesToStackedDevice(float *const data,
+                                                size_t offset, size_t num);
+
+  /**
+   * Set the current number of active nodes of type OpenCVFisheyePose.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpenCVFisheyePoseNum(size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyePrincipalPoint nodes from the
+   * stacked host data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void
+  SetOpenCVFisheyePrincipalPointNodesFromStackedHost(const float *const data,
+                                                     size_t offset, size_t num);
+
+  /**
+   * Set the current value for the OpenCVFisheyePrincipalPoint nodes from the
+   * stacked device data.
+   *
+   * The offset can be used to start writing at a specific index.
+   */
+  void SetOpenCVFisheyePrincipalPointNodesFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyePrincipalPoint nodes into the
+   * stacked output host data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyePrincipalPointNodesToStackedHost(float *const data,
+                                                        size_t offset,
+                                                        size_t num);
+
+  /**
+   * Read the current value for the OpenCVFisheyePrincipalPoint nodes into the
+   * stacked output device data.
+   *
+   * The offset can be used to start reading from a specific index.
+   */
+  void GetOpenCVFisheyePrincipalPointNodesToStackedDevice(float *const data,
+                                                          size_t offset,
+                                                          size_t num);
+
+  /**
+   * Set the current number of active nodes of type OpenCVFisheyePrincipalPoint.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpenCVFisheyePrincipalPointNum(size_t num);
 
   /**
    * Set the current value for the PinholeCalib nodes from the stacked host
@@ -1349,6 +1661,377 @@ public:
    * progress and can have performance impacts.
    */
   void SetPinholeFixedPoseFixedPointNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the OpencvFisheye factor from
+   * host.
+   */
+  void SetOpencvFisheyePoseIndicesFromHost(const unsigned int *const indices,
+                                           size_t num);
+
+  /**
+   * Set the indices for the pose argument for the OpencvFisheye factor from
+   * device.
+   */
+  void SetOpencvFisheyePoseIndicesFromDevice(const unsigned int *const indices,
+                                             size_t num);
+
+  /**
+   * Set the indices for the calib argument for the OpencvFisheye factor from
+   * host.
+   */
+  void SetOpencvFisheyeCalibIndicesFromHost(const unsigned int *const indices,
+                                            size_t num);
+
+  /**
+   * Set the indices for the calib argument for the OpencvFisheye factor from
+   * device.
+   */
+  void SetOpencvFisheyeCalibIndicesFromDevice(const unsigned int *const indices,
+                                              size_t num);
+
+  /**
+   * Set the indices for the point argument for the OpencvFisheye factor from
+   * host.
+   */
+  void SetOpencvFisheyePointIndicesFromHost(const unsigned int *const indices,
+                                            size_t num);
+
+  /**
+   * Set the indices for the point argument for the OpencvFisheye factor from
+   * device.
+   */
+  void SetOpencvFisheyePointIndicesFromDevice(const unsigned int *const indices,
+                                              size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts OpencvFisheye factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSensorFromRigDataFromStackedHost(const float *const data,
+                                                        size_t offset,
+                                                        size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts OpencvFisheye factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSensorFromRigDataFromStackedDevice(const float *const data,
+                                                     size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheye factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyePixelDataFromStackedHost(const float *const data,
+                                                size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheye factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyePixelDataFromStackedDevice(const float *const data,
+                                                  size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheye factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeNum(size_t num);
+
+  /**
+   * Set the indices for the calib argument for the OpencvFisheyeFixedPose
+   * factor from host.
+   */
+  void SetOpencvFisheyeFixedPoseCalibIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the calib argument for the OpencvFisheyeFixedPose
+   * factor from device.
+   */
+  void SetOpencvFisheyeFixedPoseCalibIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the OpencvFisheyeFixedPose
+   * factor from host.
+   */
+  void SetOpencvFisheyeFixedPosePointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the OpencvFisheyeFixedPose
+   * factor from device.
+   */
+  void SetOpencvFisheyeFixedPosePointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts OpencvFisheyeFixedPose factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts OpencvFisheyeFixedPose factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeFixedPose factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeFixedPosePixelDataFromStackedHost(const float *const data,
+                                                    size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeFixedPose factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPosePixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts OpencvFisheyeFixedPose factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPosePoseDataFromStackedHost(const float *const data,
+                                                        size_t offset,
+                                                        size_t num);
+
+  /**
+   * Set the values for the pose consts OpencvFisheyeFixedPose factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeFixedPosePoseDataFromStackedDevice(const float *const data,
+                                                     size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeFixedPose factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeFixedPoseNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the OpencvFisheyeFixedPoint
+   * factor from host.
+   */
+  void SetOpencvFisheyeFixedPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the OpencvFisheyeFixedPoint
+   * factor from device.
+   */
+  void SetOpencvFisheyeFixedPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the calib argument for the OpencvFisheyeFixedPoint
+   * factor from host.
+   */
+  void SetOpencvFisheyeFixedPointCalibIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the calib argument for the OpencvFisheyeFixedPoint
+   * factor from device.
+   */
+  void SetOpencvFisheyeFixedPointCalibIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts OpencvFisheyeFixedPoint
+   * factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts OpencvFisheyeFixedPoint
+   * factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeFixedPointPixelDataFromStackedHost(const float *const data,
+                                                     size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts OpencvFisheyeFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeFixedPointPointDataFromStackedHost(const float *const data,
+                                                     size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts OpencvFisheyeFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeFixedPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeFixedPointNum(size_t num);
+
+  /**
+   * Set the indices for the calib argument for the
+   * OpencvFisheyeFixedPoseFixedPoint factor from host.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointCalibIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the calib argument for the
+   * OpencvFisheyeFixedPoseFixedPoint factor from device.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointCalibIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeFixedPoseFixedPoint factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeFixedPoseFixedPoint factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeFixedPoseFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeFixedPoseFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts OpencvFisheyeFixedPoseFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts OpencvFisheyeFixedPoseFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts OpencvFisheyeFixedPoseFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts OpencvFisheyeFixedPoseFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeFixedPoseFixedPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeFixedPoseFixedPointNum(size_t num);
 
   /**
    * Set the indices for the pose argument for the
@@ -4041,6 +4724,1683 @@ public:
    */
   void SetPinholeSplitFixedFocalFixedPrincipalPointFixedPointNum(size_t num);
 
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPrincipalPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPrincipalPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeSplitFixedFocalAndExtra
+   * factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeSplitFixedFocalAndExtra
+   * factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtra factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeSplitFixedFocalAndExtra factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointFocalAndExtraIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeSplitFixedPrincipalPoint
+   * factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts OpencvFisheyeSplitFixedPrincipalPoint
+   * factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPrincipalPoint factor from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeSplitFixedPrincipalPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointNum(size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPrincipalPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPrincipalPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtra factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeSplitFixedPoseFixedFocalAndExtra
+   * factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraNum(size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeSplitFixedPoseFixedPrincipalPoint
+   * factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPrincipalPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPrincipalPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeSplitFixedFocalAndExtraFixedPoint
+   * factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from host.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from device.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked host
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedPrincipalPointFixedPoint factor from stacked device
+   * data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of OpencvFisheyeSplitFixedPrincipalPointFixedPoint
+   * factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedPrincipalPointFixedPointNum(size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+      size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPrincipalPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the principal_point argument for the
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPrincipalPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointNum(size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the focal_and_extra argument for the
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointNum(size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from host.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from device.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the point consts
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factor
+   * from stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+      size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from host.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the pose argument for the
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from device.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from host.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from device.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factor from stacked
+   * device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * FullOpencvSplitFixedFocalAndExtraFixedPrincipalPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointNum(size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * host.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the indices for the point argument for the
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * device.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      const unsigned int *const indices, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the sensor_from_rig consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pose consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the focal_and_extra consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the principal_point consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked host data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the values for the pixel consts
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factor from
+   * stacked device data.
+   *
+   * The offset can be used to start writing from a specific index.
+   */
+  void
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+      const float *const data, size_t offset, size_t num);
+
+  /**
+   * Set the current number of
+   * FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPoint factors.
+   *
+   * The value is set during initialization and this function is only needed if
+   * you want to change the problem between optimization runs. This is work in
+   * progress and can have performance impacts.
+   */
+  void SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+      size_t num);
+
 private:
   SolverParams<float> params_;
   int device_id_;
@@ -4056,6 +6416,16 @@ private:
   float pcg_r_0_norm2_;
   float pcg_r_kp1_norm2_;
 
+  size_t FullOpenCVPose_num_;
+  size_t FullOpenCVPose_num_max_;
+  size_t OpenCVFisheyeCalib_num_;
+  size_t OpenCVFisheyeCalib_num_max_;
+  size_t OpenCVFisheyeFocalAndExtra_num_;
+  size_t OpenCVFisheyeFocalAndExtra_num_max_;
+  size_t OpenCVFisheyePose_num_;
+  size_t OpenCVFisheyePose_num_max_;
+  size_t OpenCVFisheyePrincipalPoint_num_;
+  size_t OpenCVFisheyePrincipalPoint_num_max_;
   size_t PinholeCalib_num_;
   size_t PinholeCalib_num_max_;
   size_t PinholeFocal_num_;
@@ -4090,6 +6460,14 @@ private:
   size_t pinhole_fixed_point_num_max_;
   size_t pinhole_fixed_pose_fixed_point_num_;
   size_t pinhole_fixed_pose_fixed_point_num_max_;
+  size_t opencv_fisheye_num_;
+  size_t opencv_fisheye_num_max_;
+  size_t opencv_fisheye_fixed_pose_num_;
+  size_t opencv_fisheye_fixed_pose_num_max_;
+  size_t opencv_fisheye_fixed_point_num_;
+  size_t opencv_fisheye_fixed_point_num_max_;
+  size_t opencv_fisheye_fixed_pose_fixed_point_num_;
+  size_t opencv_fisheye_fixed_pose_fixed_point_num_max_;
   size_t simple_radial_split_fixed_focal_and_extra_num_;
   size_t simple_radial_split_fixed_focal_and_extra_num_max_;
   size_t simple_radial_split_fixed_principal_point_num_;
@@ -4141,6 +6519,41 @@ private:
   size_t pinhole_split_fixed_pose_fixed_principal_point_fixed_point_num_max_;
   size_t pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_;
   size_t pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max_;
+  size_t opencv_fisheye_split_fixed_focal_and_extra_num_;
+  size_t opencv_fisheye_split_fixed_focal_and_extra_num_max_;
+  size_t opencv_fisheye_split_fixed_principal_point_num_;
+  size_t opencv_fisheye_split_fixed_principal_point_num_max_;
+  size_t opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_;
+  size_t opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_;
+  size_t opencv_fisheye_split_fixed_pose_fixed_principal_point_num_;
+  size_t opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_;
+  size_t opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_;
+  size_t
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_;
+  size_t opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_;
+  size_t opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_;
+  size_t opencv_fisheye_split_fixed_principal_point_fixed_point_num_;
+  size_t opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_;
+  size_t
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_;
+  size_t
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_;
+  size_t opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_;
+  size_t
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_;
+  size_t opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_;
+  size_t
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_;
+  size_t
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_;
+  size_t
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_;
+  size_t full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_;
+  size_t full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_;
+  size_t
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_;
+  size_t
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_;
 
   size_t get_nbytes();
   float LinearizeFirst();
@@ -4162,6 +6575,21 @@ private:
   float GetPredDecrease();
 
   float *marker__start_;
+  float *nodes__FullOpenCVPose__storage_current_;
+  float *nodes__FullOpenCVPose__storage_check_;
+  float *nodes__FullOpenCVPose__storage_new_best_;
+  float *nodes__OpenCVFisheyeCalib__storage_current_;
+  float *nodes__OpenCVFisheyeCalib__storage_check_;
+  float *nodes__OpenCVFisheyeCalib__storage_new_best_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__storage_current_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__storage_check_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__storage_new_best_;
+  float *nodes__OpenCVFisheyePose__storage_current_;
+  float *nodes__OpenCVFisheyePose__storage_check_;
+  float *nodes__OpenCVFisheyePose__storage_new_best_;
+  float *nodes__OpenCVFisheyePrincipalPoint__storage_current_;
+  float *nodes__OpenCVFisheyePrincipalPoint__storage_check_;
+  float *nodes__OpenCVFisheyePrincipalPoint__storage_new_best_;
   float *nodes__PinholeCalib__storage_current_;
   float *nodes__PinholeCalib__storage_check_;
   float *nodes__PinholeCalib__storage_new_best_;
@@ -4231,6 +6659,28 @@ private:
   float *facs__pinhole_fixed_pose_fixed_point__args__pixel__data_;
   float *facs__pinhole_fixed_pose_fixed_point__args__pose__data_;
   float *facs__pinhole_fixed_pose_fixed_point__args__point__data_;
+  SharedIndex *facs__opencv_fisheye__args__pose__idx_shared_;
+  float *facs__opencv_fisheye__args__sensor_from_rig__data_;
+  SharedIndex *facs__opencv_fisheye__args__calib__idx_shared_;
+  SharedIndex *facs__opencv_fisheye__args__point__idx_shared_;
+  float *facs__opencv_fisheye__args__pixel__data_;
+  float *facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_;
+  SharedIndex *facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_;
+  SharedIndex *facs__opencv_fisheye_fixed_pose__args__point__idx_shared_;
+  float *facs__opencv_fisheye_fixed_pose__args__pixel__data_;
+  float *facs__opencv_fisheye_fixed_pose__args__pose__data_;
+  SharedIndex *facs__opencv_fisheye_fixed_point__args__pose__idx_shared_;
+  float *facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_;
+  SharedIndex *facs__opencv_fisheye_fixed_point__args__calib__idx_shared_;
+  float *facs__opencv_fisheye_fixed_point__args__pixel__data_;
+  float *facs__opencv_fisheye_fixed_point__args__point__data_;
+  float *
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_;
+  SharedIndex
+      *facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__idx_shared_;
+  float *facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_;
+  float *facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_;
+  float *facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_;
   SharedIndex
       *facs__simple_radial_split_fixed_focal_and_extra__args__pose__idx_shared_;
   float *
@@ -4481,6 +6931,160 @@ private:
       facs__pinhole_split_fixed_focal_fixed_principal_point_fixed_point__args__principal_point__data_;
   float *
       facs__pinhole_split_fixed_focal_fixed_principal_point_fixed_point__args__point__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_;
+  float *facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_;
+  SharedIndex *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_;
+  SharedIndex *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_;
+  SharedIndex *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_;
+  SharedIndex *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_;
   float *marker__scratch_inout_;
   float *facs__simple_radial__res_;
   float *facs__simple_radial_fixed_pose__res_;
@@ -4490,6 +7094,10 @@ private:
   float *facs__pinhole_fixed_pose__res_;
   float *facs__pinhole_fixed_point__res_;
   float *facs__pinhole_fixed_pose_fixed_point__res_;
+  float *facs__opencv_fisheye__res_;
+  float *facs__opencv_fisheye_fixed_pose__res_;
+  float *facs__opencv_fisheye_fixed_point__res_;
+  float *facs__opencv_fisheye_fixed_pose_fixed_point__res_;
   float *facs__simple_radial_split_fixed_focal_and_extra__res_;
   float *facs__simple_radial_split_fixed_principal_point__res_;
   float *facs__simple_radial_split_fixed_pose_fixed_focal_and_extra__res_;
@@ -4518,6 +7126,26 @@ private:
   float *facs__pinhole_split_fixed_pose_fixed_principal_point_fixed_point__res_;
   float
       *facs__pinhole_split_fixed_focal_fixed_principal_point_fixed_point__res_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra__res_;
+  float *facs__opencv_fisheye_split_fixed_principal_point__res_;
+  float *facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__res_;
+  float *facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__res_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__res_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__res_;
+  float *facs__opencv_fisheye_split_fixed_principal_point_fixed_point__res_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__res_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__res_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__res_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_;
   float *facs__simple_radial__args__pose__jac_;
   float *facs__simple_radial__args__calib__jac_;
   float *facs__simple_radial__args__point__jac_;
@@ -4534,6 +7162,14 @@ private:
   float *facs__pinhole_fixed_point__args__pose__jac_;
   float *facs__pinhole_fixed_point__args__calib__jac_;
   float *facs__pinhole_fixed_pose_fixed_point__args__calib__jac_;
+  float *facs__opencv_fisheye__args__pose__jac_;
+  float *facs__opencv_fisheye__args__calib__jac_;
+  float *facs__opencv_fisheye__args__point__jac_;
+  float *facs__opencv_fisheye_fixed_pose__args__calib__jac_;
+  float *facs__opencv_fisheye_fixed_pose__args__point__jac_;
+  float *facs__opencv_fisheye_fixed_point__args__pose__jac_;
+  float *facs__opencv_fisheye_fixed_point__args__calib__jac_;
+  float *facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__jac_;
   float *facs__simple_radial_split_fixed_focal_and_extra__args__pose__jac_;
   float *
       facs__simple_radial_split_fixed_focal_and_extra__args__principal_point__jac_;
@@ -4602,6 +7238,58 @@ private:
       facs__pinhole_split_fixed_pose_fixed_principal_point_fixed_point__args__focal__jac_;
   float *
       facs__pinhole_split_fixed_focal_fixed_principal_point_fixed_point__args__pose__jac_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__jac_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__jac_;
+  float *facs__opencv_fisheye_split_fixed_principal_point__args__pose__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__jac_;
+  float *facs__opencv_fisheye_split_fixed_principal_point__args__point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_;
+  float *
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_;
+  float *nodes__FullOpenCVPose__z_;
+  float *nodes__FullOpenCVPose__z_end__;
+  float *nodes__OpenCVFisheyeCalib__z_;
+  float *nodes__OpenCVFisheyeCalib__z_end__;
+  float *nodes__OpenCVFisheyeFocalAndExtra__z_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__z_end__;
+  float *nodes__OpenCVFisheyePose__z_;
+  float *nodes__OpenCVFisheyePose__z_end__;
+  float *nodes__OpenCVFisheyePrincipalPoint__z_;
+  float *nodes__OpenCVFisheyePrincipalPoint__z_end__;
   float *nodes__PinholeCalib__z_;
   float *nodes__PinholeCalib__z_end__;
   float *nodes__PinholeFocal__z_;
@@ -4620,6 +7308,16 @@ private:
   float *nodes__SimpleRadialPose__z_end__;
   float *nodes__SimpleRadialPrincipalPoint__z_;
   float *nodes__SimpleRadialPrincipalPoint__z_end__;
+  float *nodes__FullOpenCVPose__p_;
+  float *nodes__FullOpenCVPose__p_end__;
+  float *nodes__OpenCVFisheyeCalib__p_;
+  float *nodes__OpenCVFisheyeCalib__p_end__;
+  float *nodes__OpenCVFisheyeFocalAndExtra__p_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__p_end__;
+  float *nodes__OpenCVFisheyePose__p_;
+  float *nodes__OpenCVFisheyePose__p_end__;
+  float *nodes__OpenCVFisheyePrincipalPoint__p_;
+  float *nodes__OpenCVFisheyePrincipalPoint__p_end__;
   float *nodes__PinholeCalib__p_;
   float *nodes__PinholeCalib__p_end__;
   float *nodes__PinholeFocal__p_;
@@ -4638,6 +7336,16 @@ private:
   float *nodes__SimpleRadialPose__p_end__;
   float *nodes__SimpleRadialPrincipalPoint__p_;
   float *nodes__SimpleRadialPrincipalPoint__p_end__;
+  float *nodes__FullOpenCVPose__step_;
+  float *nodes__FullOpenCVPose__step_end__;
+  float *nodes__OpenCVFisheyeCalib__step_;
+  float *nodes__OpenCVFisheyeCalib__step_end__;
+  float *nodes__OpenCVFisheyeFocalAndExtra__step_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__step_end__;
+  float *nodes__OpenCVFisheyePose__step_;
+  float *nodes__OpenCVFisheyePose__step_end__;
+  float *nodes__OpenCVFisheyePrincipalPoint__step_;
+  float *nodes__OpenCVFisheyePrincipalPoint__step_end__;
   float *nodes__PinholeCalib__step_;
   float *nodes__PinholeCalib__step_end__;
   float *nodes__PinholeFocal__step_;
@@ -4657,6 +7365,11 @@ private:
   float *nodes__SimpleRadialPrincipalPoint__step_;
   float *nodes__SimpleRadialPrincipalPoint__step_end__;
   float *marker__w_start_;
+  float *nodes__FullOpenCVPose__w_;
+  float *nodes__OpenCVFisheyeCalib__w_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__w_;
+  float *nodes__OpenCVFisheyePose__w_;
+  float *nodes__OpenCVFisheyePrincipalPoint__w_;
   float *nodes__PinholeCalib__w_;
   float *nodes__PinholeFocal__w_;
   float *nodes__PinholePose__w_;
@@ -4668,6 +7381,11 @@ private:
   float *nodes__SimpleRadialPrincipalPoint__w_;
   float *marker__w_end_;
   float *marker__r_0_start_;
+  float *nodes__FullOpenCVPose__r_0_;
+  float *nodes__OpenCVFisheyeCalib__r_0_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__r_0_;
+  float *nodes__OpenCVFisheyePose__r_0_;
+  float *nodes__OpenCVFisheyePrincipalPoint__r_0_;
   float *nodes__PinholeCalib__r_0_;
   float *nodes__PinholeFocal__r_0_;
   float *nodes__PinholePose__r_0_;
@@ -4679,6 +7397,11 @@ private:
   float *nodes__SimpleRadialPrincipalPoint__r_0_;
   float *marker__r_0_end_;
   float *marker__r_k_start_;
+  float *nodes__FullOpenCVPose__r_k_;
+  float *nodes__OpenCVFisheyeCalib__r_k_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__r_k_;
+  float *nodes__OpenCVFisheyePose__r_k_;
+  float *nodes__OpenCVFisheyePrincipalPoint__r_k_;
   float *nodes__PinholeCalib__r_k_;
   float *nodes__PinholeFocal__r_k_;
   float *nodes__PinholePose__r_k_;
@@ -4690,6 +7413,11 @@ private:
   float *nodes__SimpleRadialPrincipalPoint__r_k_;
   float *marker__r_k_end_;
   float *marker__Mp_start_;
+  float *nodes__FullOpenCVPose__Mp_;
+  float *nodes__OpenCVFisheyeCalib__Mp_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__Mp_;
+  float *nodes__OpenCVFisheyePose__Mp_;
+  float *nodes__OpenCVFisheyePrincipalPoint__Mp_;
   float *nodes__PinholeCalib__Mp_;
   float *nodes__PinholeFocal__Mp_;
   float *nodes__PinholePose__Mp_;
@@ -4701,6 +7429,16 @@ private:
   float *nodes__SimpleRadialPrincipalPoint__Mp_;
   float *marker__Mp_end_;
   float *marker__precond_start_;
+  float *nodes__FullOpenCVPose__precond_diag_;
+  float *nodes__FullOpenCVPose__precond_tril_;
+  float *nodes__OpenCVFisheyeCalib__precond_diag_;
+  float *nodes__OpenCVFisheyeCalib__precond_tril_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__precond_diag_;
+  float *nodes__OpenCVFisheyeFocalAndExtra__precond_tril_;
+  float *nodes__OpenCVFisheyePose__precond_diag_;
+  float *nodes__OpenCVFisheyePose__precond_tril_;
+  float *nodes__OpenCVFisheyePrincipalPoint__precond_diag_;
+  float *nodes__OpenCVFisheyePrincipalPoint__precond_tril_;
   float *nodes__PinholeCalib__precond_diag_;
   float *nodes__PinholeCalib__precond_tril_;
   float *nodes__PinholeFocal__precond_diag_;
@@ -4729,6 +7467,10 @@ private:
   float *facs__pinhole_fixed_pose__jp_;
   float *facs__pinhole_fixed_point__jp_;
   float *facs__pinhole_fixed_pose_fixed_point__jp_;
+  float *facs__opencv_fisheye__jp_;
+  float *facs__opencv_fisheye_fixed_pose__jp_;
+  float *facs__opencv_fisheye_fixed_point__jp_;
+  float *facs__opencv_fisheye_fixed_pose_fixed_point__jp_;
   float *facs__simple_radial_split_fixed_focal_and_extra__jp_;
   float *facs__simple_radial_split_fixed_principal_point__jp_;
   float *facs__simple_radial_split_fixed_pose_fixed_focal_and_extra__jp_;
@@ -4756,6 +7498,26 @@ private:
   float *facs__pinhole_split_fixed_pose_fixed_focal_fixed_point__jp_;
   float *facs__pinhole_split_fixed_pose_fixed_principal_point_fixed_point__jp_;
   float *facs__pinhole_split_fixed_focal_fixed_principal_point_fixed_point__jp_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra__jp_;
+  float *facs__opencv_fisheye_split_fixed_principal_point__jp_;
+  float *facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__jp_;
+  float *facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__jp_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__jp_;
+  float *facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__jp_;
+  float *facs__opencv_fisheye_split_fixed_principal_point_fixed_point__jp_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__jp_;
+  float *
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__jp_;
+  float *
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_;
+  float
+      *facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__jp_;
+  float *
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_;
   float *marker__jp_end_;
   float *solver__current_diag_;
   float *solver__alpha_numerator_;

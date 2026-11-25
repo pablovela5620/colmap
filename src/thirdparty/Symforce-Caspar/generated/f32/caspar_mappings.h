@@ -4,6 +4,74 @@
 
 namespace caspar {
 
+cudaError_t ConstFullOpenCVFocalAndExtraStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVFocalAndExtraCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVPoseStackedToCaspar(const float *stacked_data,
+                                               float *cas_data,
+                                               const unsigned int cas_stride,
+                                               const unsigned int cas_offset,
+                                               const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVPoseCasparToStacked(const float *cas_data,
+                                               float *stacked_data,
+                                               const unsigned int cas_stride,
+                                               const unsigned int cas_offset,
+                                               const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVPrincipalPointStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVPrincipalPointCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVSensorFromRigStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstFullOpenCVSensorFromRigCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyeFocalAndExtraCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyePoseStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyePoseCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyePrincipalPointCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t ConstOpenCVFisheyeSensorFromRigCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
 cudaError_t ConstPinholeFocalStackedToCaspar(const float *stacked_data,
                                              float *cas_data,
                                              const unsigned int cas_stride,
@@ -97,6 +165,58 @@ cudaError_t ConstSimpleRadialSensorFromRigStackedToCaspar(
     const unsigned int cas_offset, const unsigned int num_objects);
 
 cudaError_t ConstSimpleRadialSensorFromRigCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t FullOpenCVPoseStackedToCaspar(const float *stacked_data,
+                                          float *cas_data,
+                                          const unsigned int cas_stride,
+                                          const unsigned int cas_offset,
+                                          const unsigned int num_objects);
+
+cudaError_t FullOpenCVPoseCasparToStacked(const float *cas_data,
+                                          float *stacked_data,
+                                          const unsigned int cas_stride,
+                                          const unsigned int cas_offset,
+                                          const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyeCalibStackedToCaspar(const float *stacked_data,
+                                              float *cas_data,
+                                              const unsigned int cas_stride,
+                                              const unsigned int cas_offset,
+                                              const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyeCalibCasparToStacked(const float *cas_data,
+                                              float *stacked_data,
+                                              const unsigned int cas_stride,
+                                              const unsigned int cas_offset,
+                                              const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyeFocalAndExtraStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyeFocalAndExtraCasparToStacked(
+    const float *cas_data, float *stacked_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyePoseStackedToCaspar(const float *stacked_data,
+                                             float *cas_data,
+                                             const unsigned int cas_stride,
+                                             const unsigned int cas_offset,
+                                             const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyePoseCasparToStacked(const float *cas_data,
+                                             float *stacked_data,
+                                             const unsigned int cas_stride,
+                                             const unsigned int cas_offset,
+                                             const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyePrincipalPointStackedToCaspar(
+    const float *stacked_data, float *cas_data, const unsigned int cas_stride,
+    const unsigned int cas_offset, const unsigned int num_objects);
+
+cudaError_t OpenCVFisheyePrincipalPointCasparToStacked(
     const float *cas_data, float *stacked_data, const unsigned int cas_stride,
     const unsigned int cas_offset, const unsigned int num_objects);
 

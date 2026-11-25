@@ -1,0 +1,14 @@
+#pragma once
+
+#include <cuda_runtime.h>
+
+#include "shared_indices.h"
+
+namespace caspar {
+
+void FullOpenCVPoseAlphaDenominatorOrBetaNumerator(
+    float *FullOpenCVPose_p_kp1, unsigned int FullOpenCVPose_p_kp1_num_alloc,
+    float *FullOpenCVPose_w, unsigned int FullOpenCVPose_w_num_alloc,
+    float *const FullOpenCVPose_out, size_t problem_size);
+
+} // namespace caspar

@@ -9,6 +9,71 @@
 #include "solver_tools.h"
 #include "sort_indices.h"
 
+#include "kernel_FullOpenCVPose_alpha_denominator_or_beta_numerator.h"
+#include "kernel_FullOpenCVPose_alpha_numerator_denominator.h"
+#include "kernel_FullOpenCVPose_normalize.h"
+#include "kernel_FullOpenCVPose_pred_decrease_times_two.h"
+#include "kernel_FullOpenCVPose_retract.h"
+#include "kernel_FullOpenCVPose_start_w.h"
+#include "kernel_FullOpenCVPose_start_w_contribute.h"
+#include "kernel_FullOpenCVPose_update_Mp.h"
+#include "kernel_FullOpenCVPose_update_p.h"
+#include "kernel_FullOpenCVPose_update_r.h"
+#include "kernel_FullOpenCVPose_update_r_first.h"
+#include "kernel_FullOpenCVPose_update_step.h"
+#include "kernel_FullOpenCVPose_update_step_first.h"
+#include "kernel_OpenCVFisheyeCalib_alpha_denominator_or_beta_numerator.h"
+#include "kernel_OpenCVFisheyeCalib_alpha_numerator_denominator.h"
+#include "kernel_OpenCVFisheyeCalib_normalize.h"
+#include "kernel_OpenCVFisheyeCalib_pred_decrease_times_two.h"
+#include "kernel_OpenCVFisheyeCalib_retract.h"
+#include "kernel_OpenCVFisheyeCalib_start_w.h"
+#include "kernel_OpenCVFisheyeCalib_start_w_contribute.h"
+#include "kernel_OpenCVFisheyeCalib_update_Mp.h"
+#include "kernel_OpenCVFisheyeCalib_update_p.h"
+#include "kernel_OpenCVFisheyeCalib_update_r.h"
+#include "kernel_OpenCVFisheyeCalib_update_r_first.h"
+#include "kernel_OpenCVFisheyeCalib_update_step.h"
+#include "kernel_OpenCVFisheyeCalib_update_step_first.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_alpha_denominator_or_beta_numerator.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_alpha_numerator_denominator.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_normalize.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_pred_decrease_times_two.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_retract.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_start_w.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_start_w_contribute.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_update_Mp.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_update_p.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_update_r.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_update_r_first.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_update_step.h"
+#include "kernel_OpenCVFisheyeFocalAndExtra_update_step_first.h"
+#include "kernel_OpenCVFisheyePose_alpha_denominator_or_beta_numerator.h"
+#include "kernel_OpenCVFisheyePose_alpha_numerator_denominator.h"
+#include "kernel_OpenCVFisheyePose_normalize.h"
+#include "kernel_OpenCVFisheyePose_pred_decrease_times_two.h"
+#include "kernel_OpenCVFisheyePose_retract.h"
+#include "kernel_OpenCVFisheyePose_start_w.h"
+#include "kernel_OpenCVFisheyePose_start_w_contribute.h"
+#include "kernel_OpenCVFisheyePose_update_Mp.h"
+#include "kernel_OpenCVFisheyePose_update_p.h"
+#include "kernel_OpenCVFisheyePose_update_r.h"
+#include "kernel_OpenCVFisheyePose_update_r_first.h"
+#include "kernel_OpenCVFisheyePose_update_step.h"
+#include "kernel_OpenCVFisheyePose_update_step_first.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_alpha_denominator_or_beta_numerator.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_alpha_numerator_denominator.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_normalize.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_pred_decrease_times_two.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_retract.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_start_w.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_start_w_contribute.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_update_Mp.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_update_p.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_update_r.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_update_r_first.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_update_step.h"
+#include "kernel_OpenCVFisheyePrincipalPoint_update_step_first.h"
 #include "kernel_PinholeCalib_alpha_denominator_or_beta_numerator.h"
 #include "kernel_PinholeCalib_alpha_numerator_denominator.h"
 #include "kernel_PinholeCalib_normalize.h"
@@ -126,6 +191,74 @@
 #include "kernel_SimpleRadialPrincipalPoint_update_r_first.h"
 #include "kernel_SimpleRadialPrincipalPoint_update_step.h"
 #include "kernel_SimpleRadialPrincipalPoint_update_step_first.h"
+#include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_full_opencv_split_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_fixed_point_score.h"
+#include "kernel_opencv_fisheye_fixed_pose_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_fixed_pose_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_fixed_pose_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_fixed_pose_fixed_point_score.h"
+#include "kernel_opencv_fisheye_fixed_pose_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_fixed_pose_res_jac.h"
+#include "kernel_opencv_fisheye_fixed_pose_res_jac_first.h"
+#include "kernel_opencv_fisheye_fixed_pose_score.h"
+#include "kernel_opencv_fisheye_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_res_jac.h"
+#include "kernel_opencv_fisheye_res_jac_first.h"
+#include "kernel_opencv_fisheye_score.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_focal_and_extra_score.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_score.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_pose_fixed_principal_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_fixed_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_fixed_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_fixed_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_fixed_point_score.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_jtjnjtr_direct.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_res_jac.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_res_jac_first.h"
+#include "kernel_opencv_fisheye_split_fixed_principal_point_score.h"
 #include "kernel_pinhole_fixed_point_jtjnjtr_direct.h"
 #include "kernel_pinhole_fixed_point_res_jac.h"
 #include "kernel_pinhole_fixed_point_res_jac_first.h"
@@ -274,7 +407,10 @@ T *assign_and_increment(uint8_t *origin_ptr, size_t &offset,
 namespace caspar {
 
 GraphSolver::GraphSolver(
-    const SolverParams<double> &params, size_t PinholeCalib_num_max,
+    const SolverParams<double> &params, size_t FullOpenCVPose_num_max,
+    size_t OpenCVFisheyeCalib_num_max,
+    size_t OpenCVFisheyeFocalAndExtra_num_max, size_t OpenCVFisheyePose_num_max,
+    size_t OpenCVFisheyePrincipalPoint_num_max, size_t PinholeCalib_num_max,
     size_t PinholeFocal_num_max, size_t PinholePose_num_max,
     size_t PinholePrincipalPoint_num_max, size_t Point_num_max,
     size_t SimpleRadialCalib_num_max, size_t SimpleRadialFocalAndExtra_num_max,
@@ -284,6 +420,9 @@ GraphSolver::GraphSolver(
     size_t simple_radial_fixed_pose_fixed_point_num_max, size_t pinhole_num_max,
     size_t pinhole_fixed_pose_num_max, size_t pinhole_fixed_point_num_max,
     size_t pinhole_fixed_pose_fixed_point_num_max,
+    size_t opencv_fisheye_num_max, size_t opencv_fisheye_fixed_pose_num_max,
+    size_t opencv_fisheye_fixed_point_num_max,
+    size_t opencv_fisheye_fixed_pose_fixed_point_num_max,
     size_t simple_radial_split_fixed_focal_and_extra_num_max,
     size_t simple_radial_split_fixed_principal_point_num_max,
     size_t simple_radial_split_fixed_pose_fixed_focal_and_extra_num_max,
@@ -311,8 +450,38 @@ GraphSolver::GraphSolver(
     size_t pinhole_split_fixed_pose_fixed_focal_fixed_point_num_max,
     size_t pinhole_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
     size_t pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max,
+    size_t opencv_fisheye_split_fixed_focal_and_extra_num_max,
+    size_t opencv_fisheye_split_fixed_principal_point_num_max,
+    size_t opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max,
+    size_t opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max,
+    size_t
+        opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max,
+    size_t opencv_fisheye_split_fixed_principal_point_fixed_point_num_max,
+    size_t
+        opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max,
+    size_t
+        opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max,
+    size_t
+        opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max,
+    size_t
+        full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max,
+    size_t
+        full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max,
     int device_id)
     : params_(params), device_id_(device_id),
+      FullOpenCVPose_num_(FullOpenCVPose_num_max),
+      FullOpenCVPose_num_max_(FullOpenCVPose_num_max),
+      OpenCVFisheyeCalib_num_(OpenCVFisheyeCalib_num_max),
+      OpenCVFisheyeCalib_num_max_(OpenCVFisheyeCalib_num_max),
+      OpenCVFisheyeFocalAndExtra_num_(OpenCVFisheyeFocalAndExtra_num_max),
+      OpenCVFisheyeFocalAndExtra_num_max_(OpenCVFisheyeFocalAndExtra_num_max),
+      OpenCVFisheyePose_num_(OpenCVFisheyePose_num_max),
+      OpenCVFisheyePose_num_max_(OpenCVFisheyePose_num_max),
+      OpenCVFisheyePrincipalPoint_num_(OpenCVFisheyePrincipalPoint_num_max),
+      OpenCVFisheyePrincipalPoint_num_max_(OpenCVFisheyePrincipalPoint_num_max),
       PinholeCalib_num_(PinholeCalib_num_max),
       PinholeCalib_num_max_(PinholeCalib_num_max),
       PinholeFocal_num_(PinholeFocal_num_max),
@@ -349,6 +518,16 @@ GraphSolver::GraphSolver(
           pinhole_fixed_pose_fixed_point_num_max),
       pinhole_fixed_pose_fixed_point_num_max_(
           pinhole_fixed_pose_fixed_point_num_max),
+      opencv_fisheye_num_(opencv_fisheye_num_max),
+      opencv_fisheye_num_max_(opencv_fisheye_num_max),
+      opencv_fisheye_fixed_pose_num_(opencv_fisheye_fixed_pose_num_max),
+      opencv_fisheye_fixed_pose_num_max_(opencv_fisheye_fixed_pose_num_max),
+      opencv_fisheye_fixed_point_num_(opencv_fisheye_fixed_point_num_max),
+      opencv_fisheye_fixed_point_num_max_(opencv_fisheye_fixed_point_num_max),
+      opencv_fisheye_fixed_pose_fixed_point_num_(
+          opencv_fisheye_fixed_pose_fixed_point_num_max),
+      opencv_fisheye_fixed_pose_fixed_point_num_max_(
+          opencv_fisheye_fixed_pose_fixed_point_num_max),
       simple_radial_split_fixed_focal_and_extra_num_(
           simple_radial_split_fixed_focal_and_extra_num_max),
       simple_radial_split_fixed_focal_and_extra_num_max_(
@@ -434,7 +613,59 @@ GraphSolver::GraphSolver(
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_(
           pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max),
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max_(
-          pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max) {
+          pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_num_(
+          opencv_fisheye_split_fixed_focal_and_extra_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_(
+          opencv_fisheye_split_fixed_focal_and_extra_num_max),
+      opencv_fisheye_split_fixed_principal_point_num_(
+          opencv_fisheye_split_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_principal_point_num_max_(
+          opencv_fisheye_split_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_(
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_(
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_(
+          opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_(
+          opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_(
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_(
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_(
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max),
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_split_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_split_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_(
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_(
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_(
+          opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_(
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_(
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max),
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_(
+          full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_(
+          full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max),
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_(
+          full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max) {
   indices_valid_ = false;
   if (params.pcg_rel_error_exit <= 0.0f) {
     throw std::runtime_error("params.pcg_rel_error_exit must be positive");
@@ -463,6 +694,42 @@ GraphSolver::GraphSolver(
 
   size_t offset = 0;
   marker__start_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__storage_current_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVPose__storage_check_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVPose__storage_new_best_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * FullOpenCVPose_num_, 4);
+  nodes__OpenCVFisheyeCalib__storage_current_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeCalib__storage_check_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeCalib__storage_new_best_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__storage_current_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__storage_check_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__storage_new_best_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyePose__storage_current_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePose__storage_check_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePose__storage_new_best_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__storage_current_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__storage_check_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__storage_new_best_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__PinholeCalib__storage_current_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__storage_check_ = assign_and_increment<float>(
@@ -638,6 +905,70 @@ GraphSolver::GraphSolver(
   facs__pinhole_fixed_pose_fixed_point__args__point__data_ =
       assign_and_increment<float>(origin_ptr_, offset,
                                   4 * pinhole_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(origin_ptr_, offset, 8 * opencv_fisheye_num_,
+                                  4);
+  facs__opencv_fisheye__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye__args__pixel__data_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__pose__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  8 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(origin_ptr_, offset,
+                                        1 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__point__data_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  4 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 8 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset, 1 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 8 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 4 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
   facs__simple_radial_split_fixed_focal_and_extra__args__pose__idx_shared_ =
       assign_and_increment<SharedIndex>(
           origin_ptr_, offset,
@@ -1202,6 +1533,362 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           4 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_,
           4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          4 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_ =
+      assign_and_increment<SharedIndex>(
+          origin_ptr_, offset,
+          1 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          8 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
   marker__scratch_inout_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   facs__simple_radial__res_ = assign_and_increment<float>(
@@ -1222,6 +1909,16 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * pinhole_fixed_point_num_, 4);
   facs__pinhole_fixed_pose_fixed_point__res_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * pinhole_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye_fixed_pose__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_point__res_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
   facs__simple_radial_split_fixed_focal_and_extra__res_ =
       assign_and_increment<float>(
           origin_ptr_, offset,
@@ -1314,6 +2011,65 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           2 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_,
           4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
   facs__simple_radial__args__pose__jac_ = assign_and_increment<float>(
       origin_ptr_, offset, 12 * simple_radial_num_, 4);
   facs__simple_radial__args__calib__jac_ = assign_and_increment<float>(
@@ -1353,6 +2109,28 @@ GraphSolver::GraphSolver(
   facs__pinhole_fixed_pose_fixed_point__args__calib__jac_ =
       assign_and_increment<float>(origin_ptr_, offset,
                                   2 * pinhole_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye__args__pose__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 12 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye__args__calib__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 10 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye__args__point__jac_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  10 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_pose__args__point__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  12 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  10 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 10 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
   facs__simple_radial_split_fixed_focal_and_extra__args__pose__jac_ =
       assign_and_increment<float>(
           origin_ptr_, offset,
@@ -1519,6 +2297,131 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           12 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_,
           4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          0 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          0 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          0 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          0 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          10 *
+              opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          12 *
+              full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__jac_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          6 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  nodes__FullOpenCVPose__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVPose__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeCalib__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeCalib__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyePose__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePose__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyePrincipalPoint__z_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__z_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__PinholeCalib__z_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__z_end__ =
@@ -1555,6 +2458,26 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   nodes__SimpleRadialPrincipalPoint__z_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVPose__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeCalib__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeCalib__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyePose__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePose__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyePrincipalPoint__p_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__PinholeCalib__p_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__p_end__ =
@@ -1590,6 +2513,26 @@ GraphSolver::GraphSolver(
   nodes__SimpleRadialPrincipalPoint__p_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   nodes__SimpleRadialPrincipalPoint__p_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVPose__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeCalib__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeCalib__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyePose__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePose__step_end__ =
+      assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__OpenCVFisheyePrincipalPoint__step_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__step_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   nodes__PinholeCalib__step_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
@@ -1628,6 +2571,16 @@ GraphSolver::GraphSolver(
   nodes__SimpleRadialPrincipalPoint__step_end__ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__w_start_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__OpenCVFisheyeCalib__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyePose__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__w_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__PinholeCalib__w_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__w_ = assign_and_increment<float>(
@@ -1649,6 +2602,16 @@ GraphSolver::GraphSolver(
   marker__w_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 1);
   marker__r_0_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__OpenCVFisheyeCalib__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyePose__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__r_0_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__PinholeCalib__r_0_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__r_0_ = assign_and_increment<float>(
@@ -1670,6 +2633,16 @@ GraphSolver::GraphSolver(
   marker__r_0_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__r_k_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__OpenCVFisheyeCalib__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyePose__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__r_k_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__PinholeCalib__r_k_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__r_k_ = assign_and_increment<float>(
@@ -1691,6 +2664,16 @@ GraphSolver::GraphSolver(
   marker__r_k_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__Mp_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__OpenCVFisheyeCalib__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyePose__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__Mp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__PinholeCalib__Mp_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeFocal__Mp_ = assign_and_increment<float>(
@@ -1712,6 +2695,30 @@ GraphSolver::GraphSolver(
   marker__Mp_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
   marker__precond_start_ =
       assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 4);
+  nodes__FullOpenCVPose__precond_diag_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * FullOpenCVPose_num_, 4);
+  nodes__FullOpenCVPose__precond_tril_ = assign_and_increment<float>(
+      origin_ptr_, offset, 16 * FullOpenCVPose_num_, 4);
+  nodes__OpenCVFisheyeCalib__precond_diag_ = assign_and_increment<float>(
+      origin_ptr_, offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeCalib__precond_tril_ = assign_and_increment<float>(
+      origin_ptr_, offset, 28 * OpenCVFisheyeCalib_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__precond_diag_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyeFocalAndExtra__precond_tril_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  16 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  nodes__OpenCVFisheyePose__precond_diag_ = assign_and_increment<float>(
+      origin_ptr_, offset, 6 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePose__precond_tril_ = assign_and_increment<float>(
+      origin_ptr_, offset, 16 * OpenCVFisheyePose_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__precond_diag_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  nodes__OpenCVFisheyePrincipalPoint__precond_tril_ =
+      assign_and_increment<float>(origin_ptr_, offset,
+                                  1 * OpenCVFisheyePrincipalPoint_num_, 4);
   nodes__PinholeCalib__precond_diag_ = assign_and_increment<float>(
       origin_ptr_, offset, 4 * PinholeCalib_num_, 4);
   nodes__PinholeCalib__precond_tril_ = assign_and_increment<float>(
@@ -1770,6 +2777,16 @@ GraphSolver::GraphSolver(
       origin_ptr_, offset, 2 * pinhole_fixed_point_num_, 4);
   facs__pinhole_fixed_pose_fixed_point__jp_ = assign_and_increment<float>(
       origin_ptr_, offset, 2 * pinhole_fixed_pose_fixed_point_num_, 4);
+  facs__opencv_fisheye__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_num_, 4);
+  facs__opencv_fisheye_fixed_pose__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_fixed_pose_num_, 4);
+  facs__opencv_fisheye_fixed_point__jp_ = assign_and_increment<float>(
+      origin_ptr_, offset, 2 * opencv_fisheye_fixed_point_num_, 4);
+  facs__opencv_fisheye_fixed_pose_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset, 2 * opencv_fisheye_fixed_pose_fixed_point_num_,
+          4);
   facs__simple_radial_split_fixed_focal_and_extra__jp_ =
       assign_and_increment<float>(
           origin_ptr_, offset,
@@ -1860,6 +2877,65 @@ GraphSolver::GraphSolver(
           origin_ptr_, offset,
           2 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_,
           4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_, 4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+          4);
+  facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
+  facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__jp_ =
+      assign_and_increment<float>(
+          origin_ptr_, offset,
+          2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+          4);
   marker__jp_end_ = assign_and_increment<float>(origin_ptr_, offset, 0 * 0, 1);
   solver__current_diag_ =
       assign_and_increment<float>(origin_ptr_, offset, 1 * 1, 1);
@@ -1947,6 +3023,16 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
         if (!(score_new_pcg <= score_best_pcg * params_.pcg_rel_decrease_min)) {
           break;
         }
+        std::swap(nodes__FullOpenCVPose__storage_check_,
+                  nodes__FullOpenCVPose__storage_new_best_);
+        std::swap(nodes__OpenCVFisheyeCalib__storage_check_,
+                  nodes__OpenCVFisheyeCalib__storage_new_best_);
+        std::swap(nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+                  nodes__OpenCVFisheyeFocalAndExtra__storage_new_best_);
+        std::swap(nodes__OpenCVFisheyePose__storage_check_,
+                  nodes__OpenCVFisheyePose__storage_new_best_);
+        std::swap(nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+                  nodes__OpenCVFisheyePrincipalPoint__storage_new_best_);
         std::swap(nodes__PinholeCalib__storage_check_,
                   nodes__PinholeCalib__storage_new_best_);
         std::swap(nodes__PinholeFocal__storage_check_,
@@ -1980,6 +3066,16 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
     if (params_.pcg_rel_decrease_min == -1.0f &&
         params_.pcg_rel_score_exit == -1.0f) {
       score_best_pcg = DoRetractScore();
+      std::swap(nodes__FullOpenCVPose__storage_check_,
+                nodes__FullOpenCVPose__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyeCalib__storage_check_,
+                nodes__OpenCVFisheyeCalib__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+                nodes__OpenCVFisheyeFocalAndExtra__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyePose__storage_check_,
+                nodes__OpenCVFisheyePose__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+                nodes__OpenCVFisheyePrincipalPoint__storage_new_best_);
       std::swap(nodes__PinholeCalib__storage_check_,
                 nodes__PinholeCalib__storage_new_best_);
       std::swap(nodes__PinholeFocal__storage_check_,
@@ -2011,6 +3107,16 @@ SolveResult GraphSolver::solve(bool print_progress, bool verbose_logging) {
                  cudaMemcpyHostToDevice);
       up_scale = params_.diag_scaling_up;
       score_best = score_best_pcg;
+      std::swap(nodes__FullOpenCVPose__storage_current_,
+                nodes__FullOpenCVPose__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyeCalib__storage_current_,
+                nodes__OpenCVFisheyeCalib__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+                nodes__OpenCVFisheyeFocalAndExtra__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyePose__storage_current_,
+                nodes__OpenCVFisheyePose__storage_new_best_);
+      std::swap(nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+                nodes__OpenCVFisheyePrincipalPoint__storage_new_best_);
       std::swap(nodes__PinholeCalib__storage_current_,
                 nodes__PinholeCalib__storage_new_best_);
       std::swap(nodes__PinholeFocal__storage_current_,
@@ -2254,6 +3360,96 @@ float GraphSolver::DoResJacFirst() {
       nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
       nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
       pinhole_fixed_pose_fixed_point_num_);
+
+  OpencvFisheyeResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye__args__pose__idx_shared_,
+      facs__opencv_fisheye__args__sensor_from_rig__data_,
+      opencv_fisheye_num_max_, nodes__OpenCVFisheyeCalib__storage_current_,
+      OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye__args__point__idx_shared_,
+      facs__opencv_fisheye__args__pixel__data_, opencv_fisheye_num_max_,
+
+      facs__opencv_fisheye__res_, opencv_fisheye_num_, solver__res_tot_,
+      facs__opencv_fisheye__args__pose__jac_, opencv_fisheye_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye__args__calib__jac_, opencv_fisheye_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye__args__point__jac_, opencv_fisheye_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, opencv_fisheye_num_);
+
+  OpencvFisheyeFixedPoseResJacFirst(
+      facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_fixed_pose__args__pixel__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__pose__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+
+      facs__opencv_fisheye_fixed_pose__res_, opencv_fisheye_fixed_pose_num_,
+      solver__res_tot_, facs__opencv_fisheye_fixed_pose__args__calib__jac_,
+      opencv_fisheye_fixed_pose_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_fixed_pose__args__point__jac_,
+      opencv_fisheye_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, opencv_fisheye_fixed_pose_num_);
+
+  OpencvFisheyeFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_point_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_point_num_max_,
+
+      facs__opencv_fisheye_fixed_point__res_, opencv_fisheye_fixed_point_num_,
+      solver__res_tot_, facs__opencv_fisheye_fixed_point__args__pose__jac_,
+      opencv_fisheye_fixed_point_num_, nodes__OpenCVFisheyePose__r_k_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_diag_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_tril_,
+      OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_fixed_point__args__calib__jac_,
+      opencv_fisheye_fixed_point_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_, opencv_fisheye_fixed_point_num_);
+
+  OpencvFisheyeFixedPoseFixedPointResJacFirst(
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+
+      facs__opencv_fisheye_fixed_pose_fixed_point__res_,
+      opencv_fisheye_fixed_pose_fixed_point_num_, solver__res_tot_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      opencv_fisheye_fixed_pose_fixed_point_num_);
 
   SimpleRadialSplitFixedFocalAndExtraResJacFirst(
       nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
@@ -2851,6 +4047,374 @@ float GraphSolver::DoResJacFirst() {
       nodes__PinholePose__precond_diag_, PinholePose_num_,
       nodes__PinholePose__precond_tril_, PinholePose_num_,
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_, solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_);
+
+  OpencvFisheyeSplitFixedPrincipalPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_principal_point_num_, solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraResJacFirst(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__res_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointResJacFirst(
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedPrincipalPointFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointResJacFirst(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      solver__res_tot_, nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointResJacFirst(
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_, nodes__OpenCVFisheyeFocalAndExtra__r_k_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJacFirst(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      solver__res_tot_, nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  FullOpencvSplitFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__FullOpenCVPose__storage_current_, FullOpenCVPose_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJacFirst(
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      solver__res_tot_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__r_0_start_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__Mp_start_);
   return 0.5 * ReadCuMem(solver__res_tot_);
@@ -3033,6 +4597,100 @@ void GraphSolver::DoResJac() {
       nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
       nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
       pinhole_fixed_pose_fixed_point_num_);
+
+  OpencvFisheyeResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye__args__pose__idx_shared_,
+      facs__opencv_fisheye__args__sensor_from_rig__data_,
+      opencv_fisheye_num_max_, nodes__OpenCVFisheyeCalib__storage_current_,
+      OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye__args__point__idx_shared_,
+      facs__opencv_fisheye__args__pixel__data_, opencv_fisheye_num_max_,
+
+      facs__opencv_fisheye__res_, opencv_fisheye_num_,
+
+      facs__opencv_fisheye__args__pose__jac_, opencv_fisheye_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye__args__calib__jac_, opencv_fisheye_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye__args__point__jac_, opencv_fisheye_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_, opencv_fisheye_num_);
+
+  OpencvFisheyeFixedPoseResJac(
+      facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_fixed_pose__args__pixel__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__pose__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+
+      facs__opencv_fisheye_fixed_pose__res_, opencv_fisheye_fixed_pose_num_,
+
+      facs__opencv_fisheye_fixed_pose__args__calib__jac_,
+      opencv_fisheye_fixed_pose_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_fixed_pose__args__point__jac_,
+      opencv_fisheye_fixed_pose_num_, nodes__Point__r_k_, Point_num_,
+      nodes__Point__precond_diag_, Point_num_, nodes__Point__precond_tril_,
+      Point_num_, opencv_fisheye_fixed_pose_num_);
+
+  OpencvFisheyeFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_point_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_point_num_max_,
+
+      facs__opencv_fisheye_fixed_point__res_, opencv_fisheye_fixed_point_num_,
+
+      facs__opencv_fisheye_fixed_point__args__pose__jac_,
+      opencv_fisheye_fixed_point_num_, nodes__OpenCVFisheyePose__r_k_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_diag_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyePose__precond_tril_,
+      OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_fixed_point__args__calib__jac_,
+      opencv_fisheye_fixed_point_num_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_diag_,
+      OpenCVFisheyeCalib_num_, nodes__OpenCVFisheyeCalib__precond_tril_,
+      OpenCVFisheyeCalib_num_, opencv_fisheye_fixed_point_num_);
+
+  OpencvFisheyeFixedPoseFixedPointResJac(
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+
+      facs__opencv_fisheye_fixed_pose_fixed_point__res_,
+      opencv_fisheye_fixed_pose_fixed_point_num_,
+
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      opencv_fisheye_fixed_pose_fixed_point_num_);
 
   SimpleRadialSplitFixedFocalAndExtraResJac(
       nodes__SimpleRadialPose__storage_current_, SimpleRadialPose_num_max_,
@@ -3643,6 +5301,378 @@ void GraphSolver::DoResJac() {
       nodes__PinholePose__precond_diag_, PinholePose_num_,
       nodes__PinholePose__precond_tril_, PinholePose_num_,
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_);
+
+  OpencvFisheyeSplitFixedPrincipalPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_, nodes__Point__r_k_,
+      Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraResJac(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__res_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointResJac(
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedPrincipalPointFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJac(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointResJac(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointResJac(
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointResJac(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__res_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+
+  FullOpencvSplitFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__FullOpenCVPose__storage_current_, FullOpenCVPose_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_);
+
+  FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointResJac(
+      nodes__Point__storage_current_, Point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__res_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+
+      nodes__Point__r_k_, Point_num_, nodes__Point__precond_diag_, Point_num_,
+      nodes__Point__precond_tril_, Point_num_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__r_0_start_);
   Copy(marker__r_k_start_, marker__r_k_end_, marker__Mp_start_);
 }
@@ -3650,6 +5680,46 @@ void GraphSolver::DoResJac() {
 void GraphSolver::DoNormalize() {
   float *r_k;
   float *z;
+  z = pcg_iter_ == 0 ? nodes__FullOpenCVPose__p_ : nodes__FullOpenCVPose__z_;
+  FullOpenCVPoseNormalize(
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_tril_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_, solver__current_diag_,
+      z, FullOpenCVPose_num_, FullOpenCVPose_num_);
+  z = pcg_iter_ == 0 ? nodes__OpenCVFisheyeCalib__p_
+                     : nodes__OpenCVFisheyeCalib__z_;
+  OpenCVFisheyeCalibNormalize(
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_tril_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      solver__current_diag_, z, OpenCVFisheyeCalib_num_,
+      OpenCVFisheyeCalib_num_);
+  z = pcg_iter_ == 0 ? nodes__OpenCVFisheyeFocalAndExtra__p_
+                     : nodes__OpenCVFisheyeFocalAndExtra__z_;
+  OpenCVFisheyeFocalAndExtraNormalize(
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_tril_,
+      OpenCVFisheyeFocalAndExtra_num_, nodes__OpenCVFisheyeFocalAndExtra__r_k_,
+      OpenCVFisheyeFocalAndExtra_num_, solver__current_diag_, z,
+      OpenCVFisheyeFocalAndExtra_num_, OpenCVFisheyeFocalAndExtra_num_);
+  z = pcg_iter_ == 0 ? nodes__OpenCVFisheyePose__p_
+                     : nodes__OpenCVFisheyePose__z_;
+  OpenCVFisheyePoseNormalize(
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_tril_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      solver__current_diag_, z, OpenCVFisheyePose_num_, OpenCVFisheyePose_num_);
+  z = pcg_iter_ == 0 ? nodes__OpenCVFisheyePrincipalPoint__p_
+                     : nodes__OpenCVFisheyePrincipalPoint__z_;
+  OpenCVFisheyePrincipalPointNormalize(
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_tril_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, solver__current_diag_, z,
+      OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
   z = pcg_iter_ == 0 ? nodes__PinholeCalib__p_ : nodes__PinholeCalib__z_;
   PinholeCalibNormalize(nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
                         nodes__PinholeCalib__precond_tril_, PinholeCalib_num_,
@@ -3715,6 +5785,36 @@ void GraphSolver::DoNormalize() {
 }
 
 void GraphSolver::DoUpdateMp() {
+  FullOpenCVPoseUpdateMp(nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+                         nodes__FullOpenCVPose__Mp_, FullOpenCVPose_num_,
+                         solver__beta_, nodes__FullOpenCVPose__Mp_,
+                         FullOpenCVPose_num_, nodes__FullOpenCVPose__w_,
+                         FullOpenCVPose_num_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibUpdateMp(
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__Mp_, OpenCVFisheyeCalib_num_, solver__beta_,
+      nodes__OpenCVFisheyeCalib__Mp_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraUpdateMp(
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__Mp_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__beta_, nodes__OpenCVFisheyeFocalAndExtra__Mp_,
+      OpenCVFisheyeFocalAndExtra_num_, nodes__OpenCVFisheyeFocalAndExtra__w_,
+      OpenCVFisheyeFocalAndExtra_num_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseUpdateMp(
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__Mp_, OpenCVFisheyePose_num_, solver__beta_,
+      nodes__OpenCVFisheyePose__Mp_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointUpdateMp(
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__Mp_,
+      OpenCVFisheyePrincipalPoint_num_, solver__beta_,
+      nodes__OpenCVFisheyePrincipalPoint__Mp_, OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
+      OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibUpdateMp(nodes__PinholeCalib__r_k_, PinholeCalib_num_,
                        nodes__PinholeCalib__Mp_, PinholeCalib_num_,
                        solver__beta_, nodes__PinholeCalib__Mp_,
@@ -3827,6 +5927,40 @@ void GraphSolver::DoJtjpDirect() {
       facs__pinhole_fixed_point__args__calib__jac_, pinhole_fixed_point_num_,
       nodes__PinholePose__w_, PinholePose_num_, nodes__PinholeCalib__w_,
       PinholeCalib_num_, pinhole_fixed_point_num_);
+  OpencvFisheyeJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye__args__pose__idx_shared_,
+      facs__opencv_fisheye__args__pose__jac_, opencv_fisheye_num_,
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye__args__calib__idx_shared_,
+      facs__opencv_fisheye__args__calib__jac_, opencv_fisheye_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye__args__point__idx_shared_,
+      facs__opencv_fisheye__args__point__jac_, opencv_fisheye_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_, nodes__Point__w_,
+      Point_num_, opencv_fisheye_num_);
+  OpencvFisheyeFixedPoseJtjnjtrDirect(
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_pose__args__calib__jac_,
+      opencv_fisheye_fixed_pose_num_, nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_fixed_pose__args__point__jac_,
+      opencv_fisheye_fixed_pose_num_, nodes__OpenCVFisheyeCalib__w_,
+      OpenCVFisheyeCalib_num_, nodes__Point__w_, Point_num_,
+      opencv_fisheye_fixed_pose_num_);
+  OpencvFisheyeFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__pose__jac_,
+      opencv_fisheye_fixed_point_num_, nodes__OpenCVFisheyeCalib__p_,
+      OpenCVFisheyeCalib_num_,
+      facs__opencv_fisheye_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__calib__jac_,
+      opencv_fisheye_fixed_point_num_, nodes__OpenCVFisheyePose__w_,
+      OpenCVFisheyePose_num_, nodes__OpenCVFisheyeCalib__w_,
+      OpenCVFisheyeCalib_num_, opencv_fisheye_fixed_point_num_);
   SimpleRadialSplitFixedFocalAndExtraJtjnjtrDirect(
       nodes__SimpleRadialPose__p_, SimpleRadialPose_num_,
       facs__simple_radial_split_fixed_focal_and_extra__args__pose__idx_shared_,
@@ -4003,12 +6137,147 @@ void GraphSolver::DoJtjpDirect() {
       pinhole_split_fixed_principal_point_fixed_point_num_,
       nodes__PinholePose__w_, PinholePose_num_, nodes__PinholeFocal__w_,
       PinholeFocal_num_, pinhole_split_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_, nodes__Point__p_,
+      Point_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_);
+  OpencvFisheyeSplitFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_, nodes__Point__p_,
+      Point_num_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_split_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraJtjnjtrDirect(
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_);
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__Point__w_, Point_num_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_, nodes__Point__w_,
+      Point_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__jac_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_);
+  OpencvFisheyeSplitFixedPrincipalPointFixedPointJtjnjtrDirect(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__jac_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__jac_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_);
+  FullOpencvSplitFixedFocalAndExtraFixedPrincipalPointJtjnjtrDirect(
+      nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__jac_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__Point__p_, Point_num_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__jac_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      nodes__FullOpenCVPose__w_, FullOpenCVPose_num_, nodes__Point__w_,
+      Point_num_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_);
 }
 
 void GraphSolver::DoAlphaFirst() {
   Zero(solver__alpha_numerator_, solver__alpha_denominator_ + 1);
   float *p_kp1;
   float *r_k;
+  FullOpenCVPoseAlphaNumeratorDenominator(
+      nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__w_, FullOpenCVPose_num_, solver__alpha_numerator_,
+      solver__alpha_denominator_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibAlphaNumeratorDenominator(
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraAlphaNumeratorDenominator(
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseAlphaNumeratorDenominator(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      solver__alpha_numerator_, solver__alpha_denominator_,
+      OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointAlphaNumeratorDenominator(
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__w_,
+      OpenCVFisheyePrincipalPoint_num_, solver__alpha_numerator_,
+      solver__alpha_denominator_, OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibAlphaNumeratorDenominator(
       nodes__PinholeCalib__p_, PinholeCalib_num_, nodes__PinholeCalib__r_k_,
       PinholeCalib_num_, nodes__PinholeCalib__w_, PinholeCalib_num_,
@@ -4062,6 +6331,25 @@ void GraphSolver::DoAlphaFirst() {
 
 void GraphSolver::DoAlpha() {
   Zero(solver__alpha_denominator_, solver__alpha_denominator_ + 1);
+  FullOpenCVPoseAlphaDenominatorOrBetaNumerator(
+      nodes__FullOpenCVPose__p_, FullOpenCVPose_num_, nodes__FullOpenCVPose__w_,
+      FullOpenCVPose_num_, solver__alpha_denominator_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
+      solver__alpha_denominator_, OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__alpha_denominator_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_,
+      solver__alpha_denominator_, OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__w_, OpenCVFisheyePrincipalPoint_num_,
+      solver__alpha_denominator_, OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibAlphaDenominatorOrBetaNumerator(
       nodes__PinholeCalib__p_, PinholeCalib_num_, nodes__PinholeCalib__w_,
       PinholeCalib_num_, solver__alpha_denominator_, PinholeCalib_num_);
@@ -4100,6 +6388,25 @@ void GraphSolver::DoAlpha() {
 }
 
 void GraphSolver::DoUpdateStepFirst() {
+  FullOpenCVPoseUpdateStepFirst(nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+                                solver__alpha_, nodes__FullOpenCVPose__step_,
+                                FullOpenCVPose_num_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibUpdateStepFirst(
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_, solver__alpha_,
+      nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraUpdateStepFirst(
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__alpha_, nodes__OpenCVFisheyeFocalAndExtra__step_,
+      OpenCVFisheyeFocalAndExtra_num_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseUpdateStepFirst(
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_, solver__alpha_,
+      nodes__OpenCVFisheyePose__step_, OpenCVFisheyePose_num_,
+      OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointUpdateStepFirst(
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      solver__alpha_, nodes__OpenCVFisheyePrincipalPoint__step_,
+      OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibUpdateStepFirst(nodes__PinholeCalib__p_, PinholeCalib_num_,
                               solver__alpha_, nodes__PinholeCalib__step_,
                               PinholeCalib_num_, PinholeCalib_num_);
@@ -4134,6 +6441,31 @@ void GraphSolver::DoUpdateStepFirst() {
 }
 
 void GraphSolver::DoUpdateStep() {
+  FullOpenCVPoseUpdateStep(nodes__FullOpenCVPose__step_, FullOpenCVPose_num_,
+                           nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+                           solver__alpha_, nodes__FullOpenCVPose__step_,
+                           FullOpenCVPose_num_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibUpdateStep(
+      nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_, solver__alpha_,
+      nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraUpdateStep(
+      nodes__OpenCVFisheyeFocalAndExtra__step_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__alpha_, nodes__OpenCVFisheyeFocalAndExtra__step_,
+      OpenCVFisheyeFocalAndExtra_num_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseUpdateStep(
+      nodes__OpenCVFisheyePose__step_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_, solver__alpha_,
+      nodes__OpenCVFisheyePose__step_, OpenCVFisheyePose_num_,
+      OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointUpdateStep(
+      nodes__OpenCVFisheyePrincipalPoint__step_,
+      OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__p_,
+      OpenCVFisheyePrincipalPoint_num_, solver__alpha_,
+      nodes__OpenCVFisheyePrincipalPoint__step_,
+      OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibUpdateStep(nodes__PinholeCalib__step_, PinholeCalib_num_,
                          nodes__PinholeCalib__p_, PinholeCalib_num_,
                          solver__alpha_, nodes__PinholeCalib__step_,
@@ -4177,6 +6509,40 @@ void GraphSolver::DoUpdateStep() {
 
 void GraphSolver::DoUpdateRFirst() {
   Zero(solver__r_0_norm2_tot_, solver__r_0_norm2_tot_ + 1);
+
+  FullOpenCVPoseUpdateRFirst(nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+                             nodes__FullOpenCVPose__w_, FullOpenCVPose_num_,
+                             solver__neg_alpha_, nodes__FullOpenCVPose__r_k_,
+                             FullOpenCVPose_num_, solver__r_0_norm2_tot_,
+                             solver__r_kp1_norm2_tot_, FullOpenCVPose_num_);
+
+  OpenCVFisheyeCalibUpdateRFirst(
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
+      solver__neg_alpha_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, solver__r_0_norm2_tot_, solver__r_kp1_norm2_tot_,
+      OpenCVFisheyeCalib_num_);
+
+  OpenCVFisheyeFocalAndExtraUpdateRFirst(
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__neg_alpha_, nodes__OpenCVFisheyeFocalAndExtra__r_k_,
+      OpenCVFisheyeFocalAndExtra_num_, solver__r_0_norm2_tot_,
+      solver__r_kp1_norm2_tot_, OpenCVFisheyeFocalAndExtra_num_);
+
+  OpenCVFisheyePoseUpdateRFirst(
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_, solver__neg_alpha_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      solver__r_0_norm2_tot_, solver__r_kp1_norm2_tot_, OpenCVFisheyePose_num_);
+
+  OpenCVFisheyePrincipalPointUpdateRFirst(
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__w_,
+      OpenCVFisheyePrincipalPoint_num_, solver__neg_alpha_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, solver__r_0_norm2_tot_,
+      solver__r_kp1_norm2_tot_, OpenCVFisheyePrincipalPoint_num_);
 
   PinholeCalibUpdateRFirst(nodes__PinholeCalib__r_k_, PinholeCalib_num_,
                            nodes__PinholeCalib__w_, PinholeCalib_num_,
@@ -4241,6 +6607,35 @@ void GraphSolver::DoUpdateRFirst() {
 void GraphSolver::DoUpdateR() {
   Zero(solver__r_kp1_norm2_tot_, solver__r_kp1_norm2_tot_ + 1);
 
+  FullOpenCVPoseUpdateR(nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+                        nodes__FullOpenCVPose__w_, FullOpenCVPose_num_,
+                        solver__neg_alpha_, nodes__FullOpenCVPose__r_k_,
+                        FullOpenCVPose_num_, solver__r_kp1_norm2_tot_,
+                        FullOpenCVPose_num_);
+  OpenCVFisheyeCalibUpdateR(
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__w_, OpenCVFisheyeCalib_num_,
+      solver__neg_alpha_, nodes__OpenCVFisheyeCalib__r_k_,
+      OpenCVFisheyeCalib_num_, solver__r_kp1_norm2_tot_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraUpdateR(
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__w_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__neg_alpha_, nodes__OpenCVFisheyeFocalAndExtra__r_k_,
+      OpenCVFisheyeFocalAndExtra_num_, solver__r_kp1_norm2_tot_,
+      OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseUpdateR(
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__w_, OpenCVFisheyePose_num_, solver__neg_alpha_,
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      solver__r_kp1_norm2_tot_, OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointUpdateR(
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__w_,
+      OpenCVFisheyePrincipalPoint_num_, solver__neg_alpha_,
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, solver__r_kp1_norm2_tot_,
+      OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibUpdateR(
       nodes__PinholeCalib__r_k_, PinholeCalib_num_, nodes__PinholeCalib__w_,
       PinholeCalib_num_, solver__neg_alpha_, nodes__PinholeCalib__r_k_,
@@ -4288,6 +6683,34 @@ void GraphSolver::DoUpdateR() {
 }
 
 float GraphSolver::DoRetractScore() {
+  FullOpenCVPoseRetract(nodes__FullOpenCVPose__storage_current_,
+                        FullOpenCVPose_num_max_, nodes__FullOpenCVPose__step_,
+                        FullOpenCVPose_num_,
+                        nodes__FullOpenCVPose__storage_check_,
+                        FullOpenCVPose_num_max_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibRetract(
+      nodes__OpenCVFisheyeCalib__storage_current_, OpenCVFisheyeCalib_num_max_,
+      nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraRetract(
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__step_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseRetract(
+      nodes__OpenCVFisheyePose__storage_current_, OpenCVFisheyePose_num_max_,
+      nodes__OpenCVFisheyePose__step_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointRetract(
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__step_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+      OpenCVFisheyePrincipalPoint_num_max_, OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibRetract(nodes__PinholeCalib__storage_current_,
                       PinholeCalib_num_max_, nodes__PinholeCalib__step_,
                       PinholeCalib_num_, nodes__PinholeCalib__storage_check_,
@@ -4418,6 +6841,53 @@ float GraphSolver::DoRetractScore() {
       facs__pinhole_fixed_pose_fixed_point__args__point__data_,
       pinhole_fixed_pose_fixed_point_num_max_, solver__res_tot_,
       pinhole_fixed_pose_fixed_point_num_);
+  OpencvFisheyeScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye__args__pose__idx_shared_,
+      facs__opencv_fisheye__args__sensor_from_rig__data_,
+      opencv_fisheye_num_max_, nodes__OpenCVFisheyeCalib__storage_check_,
+      OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye__args__point__idx_shared_,
+      facs__opencv_fisheye__args__pixel__data_, opencv_fisheye_num_max_,
+      solver__res_tot_, opencv_fisheye_num_);
+  OpencvFisheyeFixedPoseScore(
+      facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__point__idx_shared_,
+      facs__opencv_fisheye_fixed_pose__args__pixel__data_,
+      opencv_fisheye_fixed_pose_num_max_,
+      facs__opencv_fisheye_fixed_pose__args__pose__data_,
+      opencv_fisheye_fixed_pose_num_max_, solver__res_tot_,
+      opencv_fisheye_fixed_pose_num_);
+  OpencvFisheyeFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_point_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_point_num_max_, solver__res_tot_,
+      opencv_fisheye_fixed_point_num_);
+  OpencvFisheyeFixedPoseFixedPointScore(
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      nodes__OpenCVFisheyeCalib__storage_check_, OpenCVFisheyeCalib_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__idx_shared_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, solver__res_tot_,
+      opencv_fisheye_fixed_pose_fixed_point_num_);
   SimpleRadialSplitFixedFocalAndExtraScore(
       nodes__SimpleRadialPose__storage_check_, SimpleRadialPose_num_max_,
       facs__simple_radial_split_fixed_focal_and_extra__args__pose__idx_shared_,
@@ -4750,11 +7220,238 @@ float GraphSolver::DoRetractScore() {
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
       solver__res_tot_,
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, solver__res_tot_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_);
+  OpencvFisheyeSplitFixedPrincipalPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, solver__res_tot_,
+      opencv_fisheye_split_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraScore(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_);
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointScore(
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_);
+  OpencvFisheyeSplitFixedPrincipalPointFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointScore(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
+  OpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointScore(
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_check_,
+      OpenCVFisheyePrincipalPoint_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_);
+  OpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointScore(
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_check_,
+      OpenCVFisheyeFocalAndExtra_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_);
+  OpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointScore(
+      nodes__OpenCVFisheyePose__storage_check_, OpenCVFisheyePose_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      solver__res_tot_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_);
+  FullOpencvSplitFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__FullOpenCVPose__storage_check_, FullOpenCVPose_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_);
+  FullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointScore(
+      nodes__Point__storage_check_, Point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      solver__res_tot_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_);
   return 0.5 * ReadCuMem(solver__res_tot_);
 }
 
 void GraphSolver::DoBeta() {
   Zero(solver__beta_numerator_, solver__beta_numerator_ + 1);
+
+  FullOpenCVPoseAlphaDenominatorOrBetaNumerator(
+      nodes__FullOpenCVPose__r_k_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__z_, FullOpenCVPose_num_, solver__beta_numerator_,
+      FullOpenCVPose_num_);
+
+  OpenCVFisheyeCalibAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyeCalib__r_k_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__z_, OpenCVFisheyeCalib_num_,
+      solver__beta_numerator_, OpenCVFisheyeCalib_num_);
+
+  OpenCVFisheyeFocalAndExtraAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyeFocalAndExtra__r_k_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__z_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__beta_numerator_, OpenCVFisheyeFocalAndExtra_num_);
+
+  OpenCVFisheyePoseAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyePose__r_k_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__z_, OpenCVFisheyePose_num_,
+      solver__beta_numerator_, OpenCVFisheyePose_num_);
+
+  OpenCVFisheyePrincipalPointAlphaDenominatorOrBetaNumerator(
+      nodes__OpenCVFisheyePrincipalPoint__r_k_,
+      OpenCVFisheyePrincipalPoint_num_, nodes__OpenCVFisheyePrincipalPoint__z_,
+      OpenCVFisheyePrincipalPoint_num_, solver__beta_numerator_,
+      OpenCVFisheyePrincipalPoint_num_);
 
   PinholeCalibAlphaDenominatorOrBetaNumerator(
       nodes__PinholeCalib__r_k_, PinholeCalib_num_, nodes__PinholeCalib__z_,
@@ -4801,6 +7498,29 @@ void GraphSolver::DoBeta() {
 }
 
 void GraphSolver::DoUpdateP() {
+  FullOpenCVPoseUpdateP(nodes__FullOpenCVPose__z_, FullOpenCVPose_num_,
+                        nodes__FullOpenCVPose__p_, FullOpenCVPose_num_,
+                        solver__beta_, nodes__FullOpenCVPose__p_,
+                        FullOpenCVPose_num_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibUpdateP(
+      nodes__OpenCVFisheyeCalib__z_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_, solver__beta_,
+      nodes__OpenCVFisheyeCalib__p_, OpenCVFisheyeCalib_num_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraUpdateP(
+      nodes__OpenCVFisheyeFocalAndExtra__z_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__p_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__beta_, nodes__OpenCVFisheyeFocalAndExtra__p_,
+      OpenCVFisheyeFocalAndExtra_num_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePoseUpdateP(nodes__OpenCVFisheyePose__z_, OpenCVFisheyePose_num_,
+                           nodes__OpenCVFisheyePose__p_, OpenCVFisheyePose_num_,
+                           solver__beta_, nodes__OpenCVFisheyePose__p_,
+                           OpenCVFisheyePose_num_, OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointUpdateP(
+      nodes__OpenCVFisheyePrincipalPoint__z_, OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__p_, OpenCVFisheyePrincipalPoint_num_,
+      solver__beta_, nodes__OpenCVFisheyePrincipalPoint__p_,
+      OpenCVFisheyePrincipalPoint_num_, OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibUpdateP(nodes__PinholeCalib__z_, PinholeCalib_num_,
                       nodes__PinholeCalib__p_, PinholeCalib_num_, solver__beta_,
                       nodes__PinholeCalib__p_, PinholeCalib_num_,
@@ -4842,6 +7562,37 @@ void GraphSolver::DoUpdateP() {
 
 float GraphSolver::GetPredDecrease() {
   Zero(solver__pred_decrease_tot_, solver__pred_decrease_tot_ + 1);
+  FullOpenCVPosePredDecreaseTimesTwo(
+      nodes__FullOpenCVPose__step_, FullOpenCVPose_num_,
+      nodes__FullOpenCVPose__precond_diag_, FullOpenCVPose_num_,
+      solver__current_diag_, nodes__FullOpenCVPose__r_0_, FullOpenCVPose_num_,
+      solver__pred_decrease_tot_, FullOpenCVPose_num_);
+  OpenCVFisheyeCalibPredDecreaseTimesTwo(
+      nodes__OpenCVFisheyeCalib__step_, OpenCVFisheyeCalib_num_,
+      nodes__OpenCVFisheyeCalib__precond_diag_, OpenCVFisheyeCalib_num_,
+      solver__current_diag_, nodes__OpenCVFisheyeCalib__r_0_,
+      OpenCVFisheyeCalib_num_, solver__pred_decrease_tot_,
+      OpenCVFisheyeCalib_num_);
+  OpenCVFisheyeFocalAndExtraPredDecreaseTimesTwo(
+      nodes__OpenCVFisheyeFocalAndExtra__step_, OpenCVFisheyeFocalAndExtra_num_,
+      nodes__OpenCVFisheyeFocalAndExtra__precond_diag_,
+      OpenCVFisheyeFocalAndExtra_num_, solver__current_diag_,
+      nodes__OpenCVFisheyeFocalAndExtra__r_0_, OpenCVFisheyeFocalAndExtra_num_,
+      solver__pred_decrease_tot_, OpenCVFisheyeFocalAndExtra_num_);
+  OpenCVFisheyePosePredDecreaseTimesTwo(
+      nodes__OpenCVFisheyePose__step_, OpenCVFisheyePose_num_,
+      nodes__OpenCVFisheyePose__precond_diag_, OpenCVFisheyePose_num_,
+      solver__current_diag_, nodes__OpenCVFisheyePose__r_0_,
+      OpenCVFisheyePose_num_, solver__pred_decrease_tot_,
+      OpenCVFisheyePose_num_);
+  OpenCVFisheyePrincipalPointPredDecreaseTimesTwo(
+      nodes__OpenCVFisheyePrincipalPoint__step_,
+      OpenCVFisheyePrincipalPoint_num_,
+      nodes__OpenCVFisheyePrincipalPoint__precond_diag_,
+      OpenCVFisheyePrincipalPoint_num_, solver__current_diag_,
+      nodes__OpenCVFisheyePrincipalPoint__r_0_,
+      OpenCVFisheyePrincipalPoint_num_, solver__pred_decrease_tot_,
+      OpenCVFisheyePrincipalPoint_num_);
   PinholeCalibPredDecreaseTimesTwo(
       nodes__PinholeCalib__step_, PinholeCalib_num_,
       nodes__PinholeCalib__precond_diag_, PinholeCalib_num_,
@@ -4894,6 +7645,319 @@ float GraphSolver::GetPredDecrease() {
 }
 
 void GraphSolver::finish_indices() { indices_valid_ = true; }
+
+void GraphSolver::SetFullOpenCVPoseNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > FullOpenCVPose_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > FullOpenCVPose_num_max_");
+  }
+  FullOpenCVPose_num_ = num;
+}
+
+void GraphSolver::SetFullOpenCVPoseNodesFromStackedHost(const float *const data,
+                                                        const size_t offset,
+                                                        const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVPose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVPose_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  FullOpenCVPoseStackedToCaspar(marker__scratch_inout_,
+                                nodes__FullOpenCVPose__storage_current_,
+                                FullOpenCVPose_num_max_, offset, num);
+}
+
+void GraphSolver::SetFullOpenCVPoseNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVPose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVPose_num_");
+  }
+  FullOpenCVPoseStackedToCaspar(data, nodes__FullOpenCVPose__storage_current_,
+                                FullOpenCVPose_num_max_, offset, num);
+}
+
+void GraphSolver::GetFullOpenCVPoseNodesToStackedHost(float *const data,
+                                                      const size_t offset,
+                                                      const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVPose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVPose_num_");
+  }
+  FullOpenCVPoseCasparToStacked(nodes__FullOpenCVPose__storage_current_,
+                                marker__scratch_inout_, FullOpenCVPose_num_max_,
+                                offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 7 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetFullOpenCVPoseNodesToStackedDevice(float *const data,
+                                                        const size_t offset,
+                                                        const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > FullOpenCVPose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > FullOpenCVPose_num_");
+  }
+  FullOpenCVPoseCasparToStacked(nodes__FullOpenCVPose__storage_current_, data,
+                                FullOpenCVPose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyeCalibNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > OpenCVFisheyeCalib_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > OpenCVFisheyeCalib_num_max_");
+  }
+  OpenCVFisheyeCalib_num_ = num;
+}
+
+void GraphSolver::SetOpenCVFisheyeCalibNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeCalib_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeCalib_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 8 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  OpenCVFisheyeCalibStackedToCaspar(marker__scratch_inout_,
+                                    nodes__OpenCVFisheyeCalib__storage_current_,
+                                    OpenCVFisheyeCalib_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyeCalibNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeCalib_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeCalib_num_");
+  }
+  OpenCVFisheyeCalibStackedToCaspar(data,
+                                    nodes__OpenCVFisheyeCalib__storage_current_,
+                                    OpenCVFisheyeCalib_num_max_, offset, num);
+}
+
+void GraphSolver::GetOpenCVFisheyeCalibNodesToStackedHost(float *const data,
+                                                          const size_t offset,
+                                                          const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeCalib_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeCalib_num_");
+  }
+  OpenCVFisheyeCalibCasparToStacked(nodes__OpenCVFisheyeCalib__storage_current_,
+                                    marker__scratch_inout_,
+                                    OpenCVFisheyeCalib_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 8 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetOpenCVFisheyeCalibNodesToStackedDevice(float *const data,
+                                                            const size_t offset,
+                                                            const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeCalib_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeCalib_num_");
+  }
+  OpenCVFisheyeCalibCasparToStacked(nodes__OpenCVFisheyeCalib__storage_current_,
+                                    data, OpenCVFisheyeCalib_num_max_, offset,
+                                    num);
+}
+
+void GraphSolver::SetOpenCVFisheyeFocalAndExtraNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > OpenCVFisheyeFocalAndExtra_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > OpenCVFisheyeFocalAndExtra_num_max_");
+  }
+  OpenCVFisheyeFocalAndExtra_num_ = num;
+}
+
+void GraphSolver::SetOpenCVFisheyeFocalAndExtraNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeFocalAndExtra_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeFocalAndExtra_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  OpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyeFocalAndExtraNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeFocalAndExtra_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeFocalAndExtra_num_");
+  }
+  OpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data, nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      OpenCVFisheyeFocalAndExtra_num_max_, offset, num);
+}
+
+void GraphSolver::GetOpenCVFisheyeFocalAndExtraNodesToStackedHost(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeFocalAndExtra_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeFocalAndExtra_num_");
+  }
+  OpenCVFisheyeFocalAndExtraCasparToStacked(
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_,
+      marker__scratch_inout_, OpenCVFisheyeFocalAndExtra_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 6 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetOpenCVFisheyeFocalAndExtraNodesToStackedDevice(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyeFocalAndExtra_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyeFocalAndExtra_num_");
+  }
+  OpenCVFisheyeFocalAndExtraCasparToStacked(
+      nodes__OpenCVFisheyeFocalAndExtra__storage_current_, data,
+      OpenCVFisheyeFocalAndExtra_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyePoseNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > OpenCVFisheyePose_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > OpenCVFisheyePose_num_max_");
+  }
+  OpenCVFisheyePose_num_ = num;
+}
+
+void GraphSolver::SetOpenCVFisheyePoseNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePose_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  OpenCVFisheyePoseStackedToCaspar(marker__scratch_inout_,
+                                   nodes__OpenCVFisheyePose__storage_current_,
+                                   OpenCVFisheyePose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyePoseNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePose_num_");
+  }
+  OpenCVFisheyePoseStackedToCaspar(data,
+                                   nodes__OpenCVFisheyePose__storage_current_,
+                                   OpenCVFisheyePose_num_max_, offset, num);
+}
+
+void GraphSolver::GetOpenCVFisheyePoseNodesToStackedHost(float *const data,
+                                                         const size_t offset,
+                                                         const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePose_num_");
+  }
+  OpenCVFisheyePoseCasparToStacked(nodes__OpenCVFisheyePose__storage_current_,
+                                   marker__scratch_inout_,
+                                   OpenCVFisheyePose_num_max_, offset, num);
+  cudaMemcpy(data, marker__scratch_inout_, 7 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetOpenCVFisheyePoseNodesToStackedDevice(float *const data,
+                                                           const size_t offset,
+                                                           const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePose_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePose_num_");
+  }
+  OpenCVFisheyePoseCasparToStacked(nodes__OpenCVFisheyePose__storage_current_,
+                                   data, OpenCVFisheyePose_num_max_, offset,
+                                   num);
+}
+
+void GraphSolver::SetOpenCVFisheyePrincipalPointNum(const size_t num) {
+  cudaSetDevice(device_id_);
+  if (num > OpenCVFisheyePrincipalPoint_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > OpenCVFisheyePrincipalPoint_num_max_");
+  }
+  OpenCVFisheyePrincipalPoint_num_ = num;
+}
+
+void GraphSolver::SetOpenCVFisheyePrincipalPointNodesFromStackedHost(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePrincipalPoint_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePrincipalPoint_num_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  OpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpenCVFisheyePrincipalPointNodesFromStackedDevice(
+    const float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePrincipalPoint_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePrincipalPoint_num_");
+  }
+  OpenCVFisheyePrincipalPointStackedToCaspar(
+      data, nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      OpenCVFisheyePrincipalPoint_num_max_, offset, num);
+}
+
+void GraphSolver::GetOpenCVFisheyePrincipalPointNodesToStackedHost(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePrincipalPoint_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePrincipalPoint_num_");
+  }
+  OpenCVFisheyePrincipalPointCasparToStacked(
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_,
+      marker__scratch_inout_, OpenCVFisheyePrincipalPoint_num_max_, offset,
+      num);
+  cudaMemcpy(data, marker__scratch_inout_, 2 * num * sizeof(float),
+             cudaMemcpyDeviceToHost);
+}
+
+void GraphSolver::GetOpenCVFisheyePrincipalPointNodesToStackedDevice(
+    float *const data, const size_t offset, const size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > OpenCVFisheyePrincipalPoint_num_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > OpenCVFisheyePrincipalPoint_num_");
+  }
+  OpenCVFisheyePrincipalPointCasparToStacked(
+      nodes__OpenCVFisheyePrincipalPoint__storage_current_, data,
+      OpenCVFisheyePrincipalPoint_num_max_, offset, num);
+}
 
 void GraphSolver::SetPinholeCalibNum(const size_t num) {
   cudaSetDevice(device_id_);
@@ -6696,6 +9760,644 @@ void GraphSolver::SetPinholeFixedPoseFixedPointPointDataFromStackedDevice(
   ConstPointStackedToCaspar(
       data, facs__pinhole_fixed_pose_fixed_point__args__point__data_,
       pinhole_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeNum(const size_t num) {
+  if (num > opencv_fisheye_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > opencv_fisheye_num_max_");
+  }
+  opencv_fisheye_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyePoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != opencv_fisheye_num_. Use "
+                             "Setopencv_fisheyeNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyePoseIndicesFromDevice((unsigned int *)marker__scratch_inout_,
+                                        num);
+}
+
+void GraphSolver::SetOpencvFisheyePoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != opencv_fisheye_num_. Use "
+                             "Setopencv_fisheyeNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__opencv_fisheye__args__pose__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyeCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != opencv_fisheye_num_. Use "
+                             "Setopencv_fisheyeNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeCalibIndicesFromDevice((unsigned int *)marker__scratch_inout_,
+                                         num);
+}
+
+void GraphSolver::SetOpencvFisheyeCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != opencv_fisheye_num_. Use "
+                             "Setopencv_fisheyeNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__opencv_fisheye__args__calib__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyePointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != opencv_fisheye_num_. Use "
+                             "Setopencv_fisheyeNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyePointIndicesFromDevice((unsigned int *)marker__scratch_inout_,
+                                         num);
+}
+
+void GraphSolver::SetOpencvFisheyePointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != opencv_fisheye_num_. Use "
+                             "Setopencv_fisheyeNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices, facs__opencv_fisheye__args__point__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyeSensorFromRigDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye__args__sensor_from_rig__data_,
+      opencv_fisheye_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeSensorFromRigDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data, facs__opencv_fisheye__args__sensor_from_rig__data_,
+      opencv_fisheye_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyePixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__opencv_fisheye__args__pixel__data_,
+                            opencv_fisheye_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyePixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_num_max_");
+  }
+  ConstPixelStackedToCaspar(data, facs__opencv_fisheye__args__pixel__data_,
+                            opencv_fisheye_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseNum(const size_t num) {
+  if (num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  opencv_fisheye_fixed_pose_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_pose_num_. Use "
+        "Setopencv_fisheye_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeFixedPoseCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPoseCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_pose_num_. Use "
+        "Setopencv_fisheye_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_fixed_pose__args__calib__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPosePointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_pose_num_. Use "
+        "Setopencv_fisheye_fixed_poseNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeFixedPosePointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPosePointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_fixed_pose_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_pose_num_. Use "
+        "Setopencv_fisheye_fixed_poseNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_fixed_pose__args__point__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseSensorFromRigDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPoseSensorFromRigDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_pose__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPosePixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(marker__scratch_inout_,
+                            facs__opencv_fisheye_fixed_pose__args__pixel__data_,
+                            opencv_fisheye_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPosePixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  ConstPixelStackedToCaspar(data,
+                            facs__opencv_fisheye_fixed_pose__args__pixel__data_,
+                            opencv_fisheye_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPosePoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_pose__args__pose__data_,
+      opencv_fisheye_fixed_pose_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPosePoseDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_pose_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_pose__args__pose__data_,
+      opencv_fisheye_fixed_pose_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPointNum(const size_t num) {
+  if (num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  opencv_fisheye_fixed_point_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeFixedPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_point_num_. Use "
+        "Setopencv_fisheye_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPointPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_point_num_. Use "
+        "Setopencv_fisheye_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(indices,
+                facs__opencv_fisheye_fixed_point__args__pose__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_point_num_. Use "
+        "Setopencv_fisheye_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_point_num_. Use "
+        "Setopencv_fisheye_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices, facs__opencv_fisheye_fixed_point__args__calib__idx_shared_, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPointSensorFromRigDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPointSensorFromRigDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPointPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPointPointDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > opencv_fisheye_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointNum(const size_t num) {
+  if (num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  opencv_fisheye_fixed_pose_fixed_point_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointCalibIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_pose_fixed_point_num_. Use "
+        "Setopencv_fisheye_fixed_pose_fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeFixedPoseFixedPointCalibIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointCalibIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_fixed_pose_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_fixed_pose_fixed_point_num_. Use "
+        "Setopencv_fisheye_fixed_pose_fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__calib__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeFixedPoseFixedPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeFixedPoseFixedPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointPixelDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointPixelDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_pose_fixed_point__args__pixel__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointPoseDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointPoseDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_pose_fixed_point__args__pose__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointPointDataFromStackedHost(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
+}
+
+void GraphSolver::SetOpencvFisheyeFixedPoseFixedPointPointDataFromStackedDevice(
+    const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_fixed_pose_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_fixed_pose_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data, facs__opencv_fisheye_fixed_pose_fixed_point__args__point__data_,
+      opencv_fisheye_fixed_pose_fixed_point_num_max_, offset, num);
 }
 void GraphSolver::SetSimpleRadialSplitFixedFocalAndExtraNum(const size_t num) {
   if (num > simple_radial_split_fixed_focal_and_extra_num_max_) {
@@ -11726,11 +15428,3162 @@ void GraphSolver::
       pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_max_,
       offset, num);
 }
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraNum(const size_t num) {
+  if (num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  opencv_fisheye_split_fixed_focal_and_extra_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extraNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extraNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraPrincipalPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extraNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraPrincipalPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraPrincipalPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extraNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraPointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extraNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraPointIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extraNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_principal_point_num_ = num;
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPrincipalPointPoseIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::SetOpencvFisheyeSplitFixedPrincipalPointPoseIndicesFromDevice(
+    const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPrincipalPointPointIndicesFromHost(
+    const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_pointNum before setting "
+        "indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num > opencv_fisheye_split_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_num_max_, offset, num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraNum(
+    const size_t num) {
+  if (num > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPrincipalPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extraNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPrincipalPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPrincipalPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extraNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__principal_point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extraNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extraNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_max_, offset,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointNum(
+    const size_t num) {
+  if (num > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_pose_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_pose_fixed_principal_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_principal_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_num_max_, offset,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointNum(
+    const size_t num) {
+  if (num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_."
+        " Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_."
+        " Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_."
+        " Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_."
+        " Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointNum(
+    const size_t num) {
+  if (num > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPrincipalPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPrincipalPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPrincipalPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPrincipalPointFixedPointNum(
+    const size_t num) {
+  if (num > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num != opencv_fisheye_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num != opencv_fisheye_split_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != opencv_fisheye_split_fixed_principal_point_fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_principal_point_fixed_pointNum before "
+        "setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(
+        std::to_string(offset + num) +
+        " > opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_principal_point_fixed_point_num_max_, offset,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_"
+        "point_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_"
+        "point_num_. Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointNum(
+    const size_t num) {
+  if (num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPrincipalPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_"
+        ". Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPrincipalPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPrincipalPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_"
+        ". Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__principal_point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedFocalAndExtraFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_ = num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_"
+        ". Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointFocalAndExtraIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_"
+        ". Use "
+        "Setopencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__focal_and_extra__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePoseStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__pose__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedPoseFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_pose_fixed_principal_"
+                             "point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointNum(
+        const size_t num) {
+  if (num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_point_num_. Use "
+        "Setopencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_"
+        "fixed_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeSensorFromRigStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__sensor_from_rig__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__pixel__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 6 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyeFocalAndExtraStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__focal_and_extra__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstOpenCVFisheyePrincipalPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__principal_point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 3 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetOpencvFisheyeSplitFixedFocalAndExtraFixedPrincipalPointFixedPointPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "opencv_fisheye_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_fixed_point_num_max_");
+  }
+  ConstPointStackedToCaspar(
+      data,
+      facs__opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point__args__point__data_,
+      opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_max_,
+      offset, num);
+}
+void GraphSolver::SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointNum(
+    const size_t num) {
+  if (num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_ = num;
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_. Use "
+                             "Setfull_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPoseIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_. Use "
+                             "Setfull_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pose__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_. Use "
+                             "Setfull_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " != "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_. Use "
+                             "Setfull_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstFullOpenCVSensorFromRigStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 10 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_focal_and_extra_fixed_"
+                             "principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointNum(
+        const size_t num) {
+  if (num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_ =
+      num;
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromHost(
+        const unsigned int *const indices, size_t num) {
+  cudaSetDevice(device_id_);
+  if (num !=
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_"
+        "point_num_. Use "
+        "Setfull_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+  cudaMemcpy((unsigned int *)marker__scratch_inout_, indices,
+             num * sizeof(unsigned int), cudaMemcpyHostToDevice);
+  SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+      (unsigned int *)marker__scratch_inout_, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPointIndicesFromDevice(
+        const unsigned int *const indices, size_t num) {
+  indices_valid_ = false;
+  cudaSetDevice(device_id_);
+
+  if (num !=
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_) {
+    throw std::runtime_error(
+        std::to_string(num) +
+        " != "
+        "full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_"
+        "point_num_. Use "
+        "Setfull_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_"
+        "pointNum before setting indices.");
+  }
+
+  size_t tmp_size = SortIndicesGetTmpNbytes(num);
+  if (tmp_size + num > scratch_inout_size_) {
+    throw std::runtime_error(
+        "Scratch_inout_size too small. tmp_size: " + std::to_string(tmp_size) +
+        ", num: " + std::to_string(num) +
+        ", scratch_inout_size_: " + std::to_string(scratch_inout_size_));
+  }
+  SharedIndices(
+      indices,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__point__idx_shared_,
+      num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVSensorFromRigStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointSensorFromRigDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVSensorFromRigStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__sensor_from_rig__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 7 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPoseStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPoseDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVPoseStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pose__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 10 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointFocalAndExtraDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVFocalAndExtraStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__focal_and_extra__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPrincipalPointDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstFullOpenCVPrincipalPointStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__principal_point__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedHost(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  cudaMemcpy(marker__scratch_inout_, data, 2 * num * sizeof(float),
+             cudaMemcpyHostToDevice);
+  ConstPixelStackedToCaspar(
+      marker__scratch_inout_,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
+
+void GraphSolver::
+    SetFullOpencvSplitFixedPoseFixedFocalAndExtraFixedPrincipalPointPixelDataFromStackedDevice(
+        const float *const data, size_t offset, size_t num) {
+  cudaSetDevice(device_id_);
+  if (offset + num >
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_) {
+    throw std::runtime_error(std::to_string(offset + num) +
+                             " > "
+                             "full_opencv_split_fixed_pose_fixed_focal_and_"
+                             "extra_fixed_principal_point_num_max_");
+  }
+  ConstPixelStackedToCaspar(
+      data,
+      facs__full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point__args__pixel__data_,
+      full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_max_,
+      offset, num);
+}
 
 size_t GraphSolver::get_nbytes() {
   size_t offset = 0;
   size_t at_least = 0;
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 8 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
@@ -11804,6 +18657,31 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * pinhole_fixed_pose_fixed_point_num_, 4);
   increment_offset<float>(offset, 8 * pinhole_fixed_pose_fixed_point_num_, 4);
   increment_offset<float>(offset, 4 * pinhole_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 8 * opencv_fisheye_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 8 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 8 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset, 8 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(offset, 1 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset, 4 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          8 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          8 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          4 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
   increment_offset<SharedIndex>(
       offset, 1 * simple_radial_split_fixed_focal_and_extra_num_, 4);
   increment_offset<float>(
@@ -12152,9 +19030,279 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(
       offset,
       4 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 4 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 8 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset, 1 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 4 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      4 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<SharedIndex>(
+      offset,
+      1 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      8 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
   at_least = std::max(
       at_least,
-      offset + std::max({4 * PinholeCalib_num_max_, 2 * PinholeFocal_num_max_,
+      offset + std::max({7 * FullOpenCVPose_num_max_,
+                         8 * OpenCVFisheyeCalib_num_max_,
+                         6 * OpenCVFisheyeFocalAndExtra_num_max_,
+                         7 * OpenCVFisheyePose_num_max_,
+                         2 * OpenCVFisheyePrincipalPoint_num_max_,
+                         4 * PinholeCalib_num_max_, 2 * PinholeFocal_num_max_,
                          7 * PinholePose_num_max_,
                          2 * PinholePrincipalPoint_num_max_, 3 * Point_num_max_,
                          4 * SimpleRadialCalib_num_max_,
@@ -12172,6 +19320,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * pinhole_fixed_pose_num_, 4);
   increment_offset<float>(offset, 2 * pinhole_fixed_point_num_, 4);
   increment_offset<float>(offset, 2 * pinhole_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
   increment_offset<float>(
       offset, 2 * simple_radial_split_fixed_focal_and_extra_num_, 4);
   increment_offset<float>(
@@ -12230,6 +19383,50 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(
       offset,
       2 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
   increment_offset<float>(offset, 12 * simple_radial_num_, 4);
   increment_offset<float>(offset, 4 * simple_radial_num_, 4);
   increment_offset<float>(offset, 6 * simple_radial_num_, 4);
@@ -12247,6 +19444,15 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 12 * pinhole_fixed_point_num_, 4);
   increment_offset<float>(offset, 2 * pinhole_fixed_point_num_, 4);
   increment_offset<float>(offset, 2 * pinhole_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 10 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 6 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 10 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 6 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 12 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset, 10 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          10 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
   increment_offset<float>(
       offset, 12 * simple_radial_split_fixed_focal_and_extra_num_, 4);
   increment_offset<float>(
@@ -12344,6 +19550,91 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(
       offset,
       12 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 0 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 10 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 0 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 10 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 6 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 0 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 12 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 10 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      0 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      10 *
+          opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 *
+          opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      12 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      6 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
@@ -12362,23 +19653,15 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 6 * PinholePose_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 4 * Point_num_, 4);
-  increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
-  increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 2 * SimpleRadialFocalAndExtra_num_, 4);
-  increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 6 * SimpleRadialPose_num_, 4);
-  increment_offset<float>(offset, 0 * 0, 4);
-  increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
@@ -12398,7 +19681,40 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * PinholePose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 2 * PinholePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 4 * Point_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 4 * SimpleRadialCalib_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 2 * SimpleRadialFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * SimpleRadialPose_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
@@ -12410,6 +19726,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 1);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
@@ -12421,6 +19742,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
@@ -12432,6 +19758,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
   increment_offset<float>(offset, 6 * PinholePose_num_, 4);
@@ -12443,6 +19774,16 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * SimpleRadialPrincipalPoint_num_, 4);
   increment_offset<float>(offset, 0 * 0, 4);
   increment_offset<float>(offset, 0 * 0, 4);
+  increment_offset<float>(offset, 6 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 16 * FullOpenCVPose_num_, 4);
+  increment_offset<float>(offset, 8 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 28 * OpenCVFisheyeCalib_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 16 * OpenCVFisheyeFocalAndExtra_num_, 4);
+  increment_offset<float>(offset, 6 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 16 * OpenCVFisheyePose_num_, 4);
+  increment_offset<float>(offset, 2 * OpenCVFisheyePrincipalPoint_num_, 4);
+  increment_offset<float>(offset, 1 * OpenCVFisheyePrincipalPoint_num_, 4);
   increment_offset<float>(offset, 4 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 6 * PinholeCalib_num_, 4);
   increment_offset<float>(offset, 2 * PinholeFocal_num_, 4);
@@ -12472,6 +19813,11 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(offset, 2 * pinhole_fixed_pose_num_, 4);
   increment_offset<float>(offset, 2 * pinhole_fixed_point_num_, 4);
   increment_offset<float>(offset, 2 * pinhole_fixed_pose_fixed_point_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_fixed_pose_num_, 4);
+  increment_offset<float>(offset, 2 * opencv_fisheye_fixed_point_num_, 4);
+  increment_offset<float>(offset,
+                          2 * opencv_fisheye_fixed_pose_fixed_point_num_, 4);
   increment_offset<float>(
       offset, 2 * simple_radial_split_fixed_focal_and_extra_num_, 4);
   increment_offset<float>(
@@ -12530,6 +19876,50 @@ size_t GraphSolver::get_nbytes() {
   increment_offset<float>(
       offset,
       2 * pinhole_split_fixed_focal_fixed_principal_point_fixed_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_focal_and_extra_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_num_, 4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset, 2 * opencv_fisheye_split_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_focal_and_extra_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_pose_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * opencv_fisheye_split_fixed_focal_and_extra_fixed_principal_point_fixed_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
+  increment_offset<float>(
+      offset,
+      2 * full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point_num_,
+      4);
   increment_offset<float>(offset, 0 * 0, 1);
   increment_offset<float>(offset, 1 * 1, 1);
   increment_offset<float>(offset, 1 * 1, 1);
