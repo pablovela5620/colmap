@@ -57,12 +57,13 @@ void AlphaFromNumDenom(const T* alpha_numerator, const T* alpha_denominator, T* 
 }
 
 template <typename T>
-__global__ void BetaFromNumDenomKernel(const T* beta_num, const T* beta_denum, T* beta) {
+__global__ void BetaFromNumDenomKernel(const T* beta_num, T* beta_denum, T* beta) {
   *beta = *beta_num / *beta_denum;
+  *beta_denum = *beta_num;
 }
 
 template <typename T>
-void BetaFromNumDenom(const T* beta_num, const T* beta_denum, T* beta) {
+void BetaFromNumDenom(const T* beta_num, T* beta_denum, T* beta) {
   BetaFromNumDenomKernel<T><<<1, 1>>>(beta_num, beta_denum, beta);
 }
 
@@ -79,9 +80,8 @@ template void AlphaFromNumDenom<double>(const double* alpha_numerator,
                                         const double* alpha_denominator, double* alpha,
                                         double* neg_alpha);
 
-template void BetaFromNumDenom<float>(const float* beta_num, const float* beta_denum, float* beta);
-template void BetaFromNumDenom<double>(const double* beta_num, const double* beta_denum,
-                                       double* beta);
+template void BetaFromNumDenom<float>(const float* beta_num, float* beta_denum, float* beta);
+template void BetaFromNumDenom<double>(const double* beta_num, double* beta_denum, double* beta);
 
 template float Sum<float>(const float* start, const float* end, float* target_ptr,
                           float* scratch_ptr, bool copy_to_host);

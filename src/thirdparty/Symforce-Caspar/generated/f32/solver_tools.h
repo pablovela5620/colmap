@@ -17,8 +17,9 @@ template <typename T>
 void AlphaFromNumDenom(const T* alpha_numerator, const T* alpha_denominator, T* alpha,
                        T* neg_alpha);
 
+// beta = beta_num / beta_denum, then beta_denum = beta_num: the next iteration divides by this one's r.z.
 template <typename T>
-void BetaFromNumDenom(const T* beta_num, const T* beta_denum, T* beta);
+void BetaFromNumDenom(const T* beta_num, T* beta_denum, T* beta);
 
 template <typename T>
 T Sum(const T* start, const T* end, T* target_ptr, T* scratch_ptr, bool copy_to_host = true);
@@ -40,10 +41,8 @@ extern template void AlphaFromNumDenom<double>(const double* alpha_numerator,
                                                const double* alpha_denominator, double* alpha,
                                                double* neg_alpha);
 
-extern template void BetaFromNumDenom<float>(const float* beta_num, const float* beta_denum,
-                                             float* beta);
-extern template void BetaFromNumDenom<double>(const double* beta_num, const double* beta_denum,
-                                              double* beta);
+extern template void BetaFromNumDenom<float>(const float* beta_num, float* beta_denum, float* beta);
+extern template void BetaFromNumDenom<double>(const double* beta_num, double* beta_denum, double* beta);
 
 extern template float Sum<float>(const float* start, const float* end, float* target_ptr,
                                  float* scratch_ptr, bool copy_to_host);
