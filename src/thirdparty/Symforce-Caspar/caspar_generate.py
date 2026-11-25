@@ -23,6 +23,54 @@ import symforce.symbolic as sf  # noqa: E402
 from symforce import typing as T  # noqa: E402
 from symforce.caspar import CasparLibrary  # noqa: E402
 from symforce.caspar import memory as mem  # noqa: E402
+from symforce.caspar.memory.accessors import Common  # noqa: E402
+
+
+# ---------------------------------------------------------------------------
+# Generator fix: guard the SumStore argument against padding threads.
+#
+# symforce 0.12.0's `AddSum.write_template`
+# (symforce/caspar/memory/accessors.py) closes the
+# `if (global_thread_idx < problem_size)` guard and only then emits
+#
+#     SumStore<float>(out_rTr_local, shared, 0, global_thread_idx < problem_size, r4);
+#
+# `r4` is a plain register assigned inside the guard, so the padding threads of
+# the last block pass an uninitialised value by value.  `SumStore` masks the
+# data (`valid ? data : 0`) but only after the argument has been evaluated, so
+# every score kernel reads an uninitialised register -- the hazard reported on
+# upstream COLMAP PR #4611.  Evaluating the argument conditionally removes the
+# read without changing the summed value: inactive threads already contribute
+# zero.
+#
+# The template lives in the symforce wheel, not in this repository, so the fix
+# is applied here as a subclass-free method replacement.  That keeps
+# regeneration self-contained: an unmodified `symforce==0.12.0` from PyPI plus
+# this script reproduce the generated tree byte for byte.
+def _add_sum_write_template(self: mem.AddSum, idx: int) -> str:
+    """Return the `SumStore` call with every summed argument guarded.
+
+    Args:
+        self: The `AddSum` (or `WriteSum`) accessor being written.
+        idx: Index of the chunk of the accessor's storage being written.
+
+    Returns:
+        The CUDA template text for this chunk.
+    """
+    common: Common = Common(self, idx)
+    guarded_args: str = ", ".join(
+        f"(global_thread_idx < problem_size ? {{arg_{i}}} : static_cast<{common.storage_t}>(0))"
+        for i in range(common.dim)
+    )
+    return f"""
+    }}}};
+    SumStore<{common.storage_t}>({self.name}_local, ({common.SharedT}*)inout_shared, {self.chunk_indices[idx][0]}, global_thread_idx < problem_size, {guarded_args});
+    if (global_thread_idx < problem_size) {{{{
+    """.strip()
+
+
+# `WriteSum` inherits `write_template` from `AddSum`, so both are covered.
+mem.AddSum.write_template = _add_sum_write_template
 
 
 # Point and ConstPoint are shared across camera models so that different
@@ -121,6 +169,85 @@ class ConstPinholeFocal(sf.V2):
     pass
 
 
+# OpenCVFisheye: camera.params = [fx, fy, cx, cy, k1, k2, k3, k4] (COLMAP's own
+# OpenCVFisheyeCameraModel param order, sensor/models.h:554), but Caspar's
+# merged Calib node packs [focal_and_extra..., principal_point...], the same
+# convention SimpleRadial's merged calib=[f,k,cx,cy] already follows.
+# refine_focal_length and refine_extra_params are always refined together (the
+# merged focal_and_extra block, enforced in bundle_adjustment_caspar.cc's
+# AddFactors), so focal_and_extra = [fx, fy, k1, k2, k3, k4] (6 floats),
+# principal_point = [cx, cy] (2 floats), merged calib = [fx, fy, k1, k2, k3,
+# k4, cx, cy] (8 floats, NOT camera.params' order).
+#
+# 8 floats vs Pinhole/SimpleRadial's 4-float merged calib -- double the
+# per-factor shared-memory footprint of the existing merged Calib node.  This
+# is the same arity as OPENCV (also 2 focal + 2 pp + 4 extra), which is the
+# largest model Caspar has been shown to fit; THIN_PRISM_FISHEYE's 12 params
+# are the ones that do not fit.  Codegen exits loudly if the 48 KB budget is
+# exceeded.
+class OpenCVFisheyePose(sf.Pose3):
+    pass
+
+
+class ConstOpenCVFisheyePose(sf.Pose3):
+    pass
+
+
+class OpenCVFisheyeCalib(sf.V8):
+    pass  # [fx, fy, k1, k2, k3, k4, cx, cy]  (merged)
+
+
+class ConstOpenCVFisheyeCalib(sf.V8):
+    pass
+
+
+class OpenCVFisheyePrincipalPoint(sf.V2):
+    pass  # [cx, cy]  (split: pp tunable)
+
+
+class ConstOpenCVFisheyePrincipalPoint(sf.V2):
+    pass
+
+
+class OpenCVFisheyeFocalAndExtra(sf.V6):
+    pass  # [fx, fy, k1, k2, k3, k4]  (split: focal+extra tunable)
+
+
+class ConstOpenCVFisheyeFocalAndExtra(sf.V6):
+    pass
+
+
+# FullOpenCV: camera.params = [fx, fy, cx, cy, k1, k2, p1, p2, k3, k4, k5, k6]
+# (COLMAP's FullOpenCVCameraModel, sensor/models.h).  Twelve parameters: like
+# THIN_PRISM_FISHEYE (upstream PR #4657), a merged or split *tunable* calib of
+# this size does not fit the 48 KB shared-memory budget, so only the
+# fixed-calibration factors are generated, with the calib passed as constant
+# sequential data:
+#   focal_and_extra = [fx, fy, k1, k2, p1, p2, k3, k4, k5, k6]
+#   principal_point = [cx, cy]
+# That is the calibrated-rig case (fixed intrinsics, fixed sensor_from_rig,
+# variable points, fixed or variable rig poses), which is what a rig with an
+# 8-coefficient OpenCV calibration runs.
+class FullOpenCVPose(sf.Pose3):
+    pass
+
+
+class ConstFullOpenCVPose(sf.Pose3):
+    pass
+
+
+class ConstFullOpenCVSensorFromRig(sf.Pose3):
+    pass
+
+
+class ConstFullOpenCVPrincipalPoint(sf.V2):
+    pass  # [cx, cy]
+
+
+class ConstFullOpenCVFocalAndExtra(sf.Matrix(10, 1).__class__):
+    pass  # [fx, fy, k1, k2, p1, p2, k3, k4, k5, k6]
+
+
 # Constant sensor-from-rig calibration, stored as ConstantSequential
 # (7 floats = 28 B f32 / 56 B f64 loaded from global memory per factor).
 # ConstantShared would deduplicate to one slot per unique sensor per block,
@@ -135,6 +262,10 @@ class ConstSimpleRadialSensorFromRig(sf.Pose3):
 
 
 class ConstPinholeSensorFromRig(sf.Pose3):
+    pass
+
+
+class ConstOpenCVFisheyeSensorFromRig(sf.Pose3):
     pass
 
 
@@ -267,6 +398,66 @@ def pinhole_core(
     return sf.V2([fx * p[0] + cx, fy * p[1] + cy]) - pixel
 
 
+def opencv_fisheye_core(
+    pose: T.Annotated[OpenCVFisheyePose, mem.TunableShared],
+    sensor_from_rig: T.Annotated[
+        ConstOpenCVFisheyeSensorFromRig, mem.ConstantSequential
+    ],
+    # [fx, fy, k1, k2, k3, k4, cx, cy]
+    calib: T.Annotated[OpenCVFisheyeCalib, mem.TunableShared],
+    point: T.Annotated[Point, mem.TunableShared],
+    pixel: T.Annotated[ConstPixel, mem.ConstantSequential],
+) -> sf.V2:
+    """Reprojection residual for COLMAP's OPENCV_FISHEYE model.
+
+    calib = [fx, fy, k1, k2, k3, k4, cx, cy] (focal_and_extra then
+    principal_point, per the merged-calib packing convention -- see
+    OpenCVFisheyeCalib's comment above; NOT camera.params'
+    [fx, fy, cx, cy, k1, k2, k3, k4] order).
+
+    Mirrors OpenCVFisheyeCameraModel in sensor/models.h, which composes
+    BasePerspectiveFisheyeCameraModel::FisheyeFromNormal (models.h:429-438),
+    Distortion (models.h:1660-1675) and ImgFromFisheye (models.h:1601-1611):
+
+        r     = |(u, v)|                      # u = X/Z, v = Y/Z
+        theta = atan(r)                       # here atan2(|(X, Y)|, Z)
+        (uu, vv) = (u, v) * theta / r         # FisheyeFromNormal
+        theta2   = uu^2 + vv^2                # already theta^2
+        radial   = k1*theta2 + k2*theta2^2 + k3*theta2^3 + k4*theta2^4
+        (x, y)   = (uu, vv) * (1 + radial)    # Distortion adds uu*radial
+        (X, Y)   = (fx*x + cx, fy*y + cy)     # ImgFromFisheye
+
+    i.e. the Kannala-Brandt polynomial
+    theta_d = theta * (1 + k1 theta^2 + k2 theta^4 + k3 theta^6 + k4 theta^8).
+
+    models.h guards the theta/r division with `if (r > epsilon)`; a branch does
+    not survive symbolic codegen, so `Matrix.norm(sf.epsilon())` is used
+    instead -- it computes sqrt(r^2 + epsilon), which keeps theta/r finite and
+    tends to 1 as r -> 0, the same limit the branch takes.  epsilon is 1e-6 for
+    f32 and 1e-15 for f64 (set at module load).
+
+    pose holds rig_from_world; sensor_from_rig is identity for single-camera
+    rigs (cam_from_world == rig_from_world in that case).
+    """
+    cam_T_world = sensor_from_rig * pose
+    fx, fy, k1, k2, k3, k4, cx, cy = calib
+    point_cam = cam_T_world * point
+    # theta from the ray: equal to atan(|XY/Z|) for Z > 0 and continuous through
+    # Z = 0, where XY/Z mirrors the point and a rim observation stalls the LM.
+    # The ray is normalised first, so the epsilons act on a unit ray, not on
+    # metric X^2 + Y^2 and Z: the residual does not depend on the scene scale.
+    ray = point_cam / point_cam.norm(sf.epsilon())
+    xy = sf.V2(ray[:2])
+    rho = xy.norm(sf.epsilon())
+    theta = sf.atan2(rho, ray[2], sf.epsilon())
+    theta2 = theta * theta
+    radial = theta2 * (k1 + theta2 * (k2 + theta2 * (k3 + theta2 * k4)))
+    scale = theta * (1 + radial) / rho
+    return (
+        sf.V2([fx * scale * xy[0] + cx, fy * scale * xy[1] + cy]) - pixel
+    )
+
+
 # Split cores delegate to merged cores to avoid duplicating projection math.
 
 
@@ -318,6 +509,117 @@ def pinhole_split_core(
     return pinhole_core(pose, sensor_from_rig, calib, point, pixel)
 
 
+def opencv_fisheye_split_core(
+    pose: T.Annotated[OpenCVFisheyePose, mem.TunableShared],
+    sensor_from_rig: T.Annotated[
+        ConstOpenCVFisheyeSensorFromRig, mem.ConstantSequential
+    ],
+    focal_and_extra: T.Annotated[OpenCVFisheyeFocalAndExtra, mem.TunableShared],
+    principal_point: T.Annotated[
+        OpenCVFisheyePrincipalPoint, mem.TunableShared
+    ],
+    point: T.Annotated[Point, mem.TunableShared],
+    pixel: T.Annotated[ConstPixel, mem.ConstantSequential],
+) -> sf.V2:
+    """Split-calib variant of opencv_fisheye_core.
+
+    Used whenever refine_principal_point disagrees with
+    refine_focal_length/refine_extra_params -- including COLMAP's own default
+    (refine_focal_length=True, refine_extra_params=True,
+    refine_principal_point=False), and the pre-calibrated rig case
+    (everything fixed), which is what a fisheye rig actually runs.
+    focal_and_extra = [fx, fy, k1, k2, k3, k4], principal_point = [cx, cy].
+    """
+    calib = sf.V8(
+        [
+            focal_and_extra[0],
+            focal_and_extra[1],
+            focal_and_extra[2],
+            focal_and_extra[3],
+            focal_and_extra[4],
+            focal_and_extra[5],
+            principal_point[0],
+            principal_point[1],
+        ]
+    )
+    return opencv_fisheye_core(pose, sensor_from_rig, calib, point, pixel)
+
+
+def full_opencv_project(point_cam, focal_and_extra, principal_point) -> sf.V2:
+    """COLMAP FULL_OPENCV projection (FullOpenCVCameraModel, sensor/models.h).
+
+    With (u, v) = (X/Z, Y/Z) and r2 = u^2 + v^2:
+
+        radial = (1 + k1 r2 + k2 r2^2 + k3 r2^3) / (1 + k4 r2 + k5 r2^2 + k6 r2^3)
+        x = u * radial + 2 p1 u v + p2 (r2 + 2 u^2)
+        y = v * radial + 2 p2 u v + p1 (r2 + 2 v^2)
+        (X, Y) = (fx x + cx, fy y + cy)
+
+    i.e. COLMAP's Distortion() adds (du, dv) = (x - u, y - v) to (u, v).
+    Bundle adjustment needs only this forward map, so the regions where the
+    rational model does not invert play no part.
+    """
+    fx, fy, k1, k2, p1, p2, k3, k4, k5, k6 = focal_and_extra
+    cx, cy = principal_point
+    depth = point_cam[2]
+    p = sf.V2(point_cam[:2]) / (depth + sf.epsilon() * sf.sign_no_zero(depth))
+    u, v = p[0], p[1]
+    u2 = u * u
+    uv = u * v
+    v2 = v * v
+    r2 = u2 + v2
+    r4 = r2 * r2
+    r6 = r4 * r2
+    radial = (1 + k1 * r2 + k2 * r4 + k3 * r6) / (1 + k4 * r2 + k5 * r4 + k6 * r6)
+    x = u * radial + 2 * p1 * uv + p2 * (r2 + 2 * u2)
+    y = v * radial + 2 * p2 * uv + p1 * (r2 + 2 * v2)
+    return sf.V2([fx * x + cx, fy * y + cy])
+
+
+def full_opencv_split_fixed_focal_and_extra_fixed_principal_point(
+    pose: T.Annotated[FullOpenCVPose, mem.TunableShared],
+    sensor_from_rig: T.Annotated[
+        ConstFullOpenCVSensorFromRig, mem.ConstantSequential
+    ],
+    focal_and_extra: T.Annotated[
+        ConstFullOpenCVFocalAndExtra, mem.ConstantSequential
+    ],
+    principal_point: T.Annotated[
+        ConstFullOpenCVPrincipalPoint, mem.ConstantSequential
+    ],
+    point: T.Annotated[Point, mem.TunableShared],
+    pixel: T.Annotated[ConstPixel, mem.ConstantSequential],
+) -> sf.V2:
+    """FULL_OPENCV fixed-calib pose+point BA residual."""
+    cam_T_world = sensor_from_rig * pose
+    return (
+        full_opencv_project(cam_T_world * point, focal_and_extra, principal_point)
+        - pixel
+    )
+
+
+def full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point(
+    point: T.Annotated[Point, mem.TunableShared],
+    sensor_from_rig: T.Annotated[
+        ConstFullOpenCVSensorFromRig, mem.ConstantSequential
+    ],
+    pose: T.Annotated[ConstFullOpenCVPose, mem.ConstantSequential],
+    focal_and_extra: T.Annotated[
+        ConstFullOpenCVFocalAndExtra, mem.ConstantSequential
+    ],
+    principal_point: T.Annotated[
+        ConstFullOpenCVPrincipalPoint, mem.ConstantSequential
+    ],
+    pixel: T.Annotated[ConstPixel, mem.ConstantSequential],
+) -> sf.V2:
+    """FULL_OPENCV fixed-pose/fixed-calib point BA residual."""
+    cam_T_world = sensor_from_rig * pose
+    return (
+        full_opencv_project(cam_T_world * point, focal_and_extra, principal_point)
+        - pixel
+    )
+
+
 dtype = mem.DType.DOUBLE if precision == "f64" else mem.DType.FLOAT
 caslib = CasparLibrary(name="caspar_lib", dtype=dtype)
 
@@ -355,6 +657,11 @@ FIXABLE_PINHOLE = {
     "point": ConstPoint,
 }
 
+FIXABLE_OPENCV_FISHEYE = {
+    "pose": ConstOpenCVFisheyePose,
+    "point": ConstPoint,
+}
+
 FIXABLE_SIMPLE_RADIAL_SPLIT = {
     "pose": ConstSimpleRadialPose,
     "focal_and_extra": ConstSimpleRadialFocalAndExtra,
@@ -369,6 +676,13 @@ FIXABLE_PINHOLE_SPLIT = {
     "point": ConstPoint,
 }
 
+FIXABLE_OPENCV_FISHEYE_SPLIT = {
+    "pose": ConstOpenCVFisheyePose,
+    "focal_and_extra": ConstOpenCVFisheyeFocalAndExtra,
+    "principal_point": ConstOpenCVFisheyePrincipalPoint,
+    "point": ConstPoint,
+}
+
 # Merged: BASE, FIXED_POSE, FIXED_POINT, FIXED_POSE_FIXED_POINT (4 variants).
 register_camera_model(
     caslib,
@@ -379,6 +693,13 @@ register_camera_model(
 )
 register_camera_model(
     caslib, "pinhole", pinhole_core, FIXABLE_PINHOLE, include_all_fixed=True
+)
+register_camera_model(
+    caslib,
+    "opencv_fisheye",
+    opencv_fisheye_core,
+    FIXABLE_OPENCV_FISHEYE,
+    include_all_fixed=True,
 )
 
 # Split: all variants where at least one of
@@ -396,6 +717,34 @@ register_camera_model(
     pinhole_split_core,
     FIXABLE_PINHOLE_SPLIT,
     must_fix_one_of={"focal", "principal_point"},
+)
+register_camera_model(
+    caslib,
+    "opencv_fisheye_split",
+    opencv_fisheye_split_core,
+    FIXABLE_OPENCV_FISHEYE_SPLIT,
+    must_fix_one_of={"focal_and_extra", "principal_point"},
+)
+
+# ---------------------------------------------------------------------------
+# Deliberate side effect of regenerating solver.{h,cc}: `initial_score`.
+#
+# COLMAP 4.2.0 vendors a solver.cc whose `GraphSolver::solve` never assigns
+# `SolveResult::initial_score`, while `CasparBundleAdjustmentSummary::Create`
+# reads it (src/colmap/estimators/bundle_adjustment_caspar.cc).  The struct is
+# default-initialised, so the reported initial score is whatever was on the
+# stack.  symforce 0.12.0 emits `result.initial_score = score_best;` right after
+# the first residual/Jacobian pass, which fixes that read.
+#
+# The four regenerated aggregates (solver.{h,cc}, caspar_mappings.{h,cu}) carry
+# this change into the built library.  It is wanted, not an accident: keep it in
+# mind when comparing initial scores against a stock CASPAR build, where the
+# number is meaningless.  Everything else in the regenerated aggregates is the
+# OPENCV_FISHEYE wiring added below.
+# ---------------------------------------------------------------------------
+caslib.add_factor(full_opencv_split_fixed_focal_and_extra_fixed_principal_point)
+caslib.add_factor(
+    full_opencv_split_fixed_pose_fixed_focal_and_extra_fixed_principal_point
 )
 
 out_dir = Path(f"{sys.argv[1]}")

@@ -672,8 +672,9 @@ The following describes practical ways to reduce bundle adjustment runtime.
   (default ``-1`` auto-selects the best CUDA device).
 
   .. Attention:: Caspar is experimental and currently supports only the
-     ``SIMPLE_RADIAL`` and ``PINHOLE`` camera models; observations using other
-     camera models are skipped. It does not support pose priors or refining
+     ``SIMPLE_RADIAL``, ``PINHOLE`` and ``OPENCV_FISHEYE`` camera models, and
+     ``FULL_OPENCV`` with fixed intrinsics and fixed ``sensor_from_rig``;
+     observations using other camera models are skipped. It does not support pose priors or refining
      ``sensor_from_rig`` for non-reference rig sensors, and requires
      ``refine_focal_length`` and ``refine_extra_params`` to be equal. The
      ``global_mapper`` does not expose a Caspar backend selector.

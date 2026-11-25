@@ -882,6 +882,14 @@ class CasparBundleAdjuster : public BundleAdjuster {
         it != num_poses_per_model_.end()) {
       sz.num_pinhole_poses = it->second;
     }
+    if (auto it = num_poses_per_model_.find(CameraModelId::kOpenCVFisheye);
+        it != num_poses_per_model_.end()) {
+      sz.num_opencv_fisheye_poses = it->second;
+    }
+    if (auto it = num_poses_per_model_.find(CameraModelId::kFullOpenCV);
+        it != num_poses_per_model_.end()) {
+      sz.num_full_opencv_poses = it->second;
+    }
     auto get_md = [&](CameraModelId id) -> const ModelData* {
       auto it = model_data_per_model_.find(id);
       return it != model_data_per_model_.end() ? &it->second : nullptr;
@@ -900,6 +908,14 @@ class CasparBundleAdjuster : public BundleAdjuster {
       sz.num_pinhole_calibs = get_n(CameraModelId::kPinhole);
       adapters_.at(CameraModelId::kPinhole)
           ->FillSizing(sz, *md, sz.num_pinhole_calibs);
+    }
+    if (const ModelData* md = get_md(CameraModelId::kOpenCVFisheye)) {
+      sz.num_opencv_fisheye_calibs = get_n(CameraModelId::kOpenCVFisheye);
+      adapters_.at(CameraModelId::kOpenCVFisheye)
+          ->FillSizing(sz, *md, sz.num_opencv_fisheye_calibs);
+    }
+    if (const ModelData* md = get_md(CameraModelId::kFullOpenCV)) {
+      adapters_.at(CameraModelId::kFullOpenCV)->FillSizing(sz, *md, 0);
     }
     return sz;
   }
@@ -1008,6 +1024,11 @@ CasparBundleAdjustmentSummary::Create(
     const caspar::SolveResult& caspar_summary) {
   auto summary = std::make_shared<CasparBundleAdjustmentSummary>();
   summary->iteration_count = caspar_summary.iteration_count;
+  // Stock COLMAP 4.2.0 vendors a solver.cc that never assigns
+  // SolveResult::initial_score, so this read picks up an indeterminate value.
+  // The regenerated solver.cc in this branch assigns it from the first
+  // residual/Jacobian pass (symforce 0.12.0); see the note next to the
+  // generate() call in src/thirdparty/Symforce-Caspar/caspar_generate.py.
   summary->initial_score = caspar_summary.initial_score;
   summary->iterations = caspar_summary.iterations;
   switch (caspar_summary.exit_reason) {
